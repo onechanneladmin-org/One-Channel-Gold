@@ -10,10 +10,13 @@
     "build": "next build",
     "start": "next start --port 3000",
     "lint": "tsc --noEmit",
-    "kubernet-deploy": "gcloud builds submit --config=cloudbuild.yaml --project=gentle-epoch-277301 . && kubectl rollout restart deployment/onechanneladmin-gold && kubectl rollout status deployment/onechanneladmin-gold"
+    "kubernet-deploy": "gcloud builds submit --config=cloudbuild.yaml --project=gentle-epoch-277301 . && kubectl rollout restart deployment/onechanneladmin-gold && kubectl rollout status deployment/onechanneladmin-gold",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview"
   },
   "dependencies": {
     "@google-cloud/secret-manager": "^6.3.0",
+    "@opennextjs/cloudflare": "^1.14.0",
     "@reduxjs/toolkit": "^2.12.0",
     "firebase": "^12.16.0",
     "jwt-decode": "^4.0.0",
@@ -37,6 +40,7 @@
     "@types/react-dom": "^19.2.3",
     "autoprefixer": "^10.4.21",
     "postcss": "^8.5.23",
-    "typescript": "~5.8.2"
+    "typescript": "~5.8.2",
+    "wrangler": "^4.129.0"
   }
 }
