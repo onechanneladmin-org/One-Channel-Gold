@@ -26,6 +26,23 @@ App runs at [http://localhost:3000](http://localhost:3000).
 - Tailwind CSS 4
 - Redux Toolkit + Firebase Auth
 
+## 1CA Website Builder (code site)
+
+The home page is a 1CA "code site": the design stays in this repo, the owner edits the text in the 1CA Website Builder. Contract: `docs/code-sites.md` in `1ca-website-os`.
+
+- `src/lib/site-kit.ts` — synced copy of the builder contract. Do not edit; update with `node scripts/sync-site-kit.mjs <this repo>` from `1ca-website-os`.
+- `src/sections/registry.ts` — the home sections the builder can edit (key, fields, defaults). Served at `/1ca-site.json` (`app/1ca-site.json/route.ts`).
+- `src/sections/content.tsx`, `src/sections/useSitePage.ts` — read the published page from the BFF and hand its sections to `src/components/HomePage.tsx`. With no published page (or on any error) the built-in page renders.
+- `app/%5F%5F1ca/preview/` — live preview framed by the builder (`/__1ca/preview`). Allowed builder origins: `NEXT_PUBLIC_1CA_BUILDER_ORIGINS` (default `https://admin.onechanneladmin.com`).
+
+Rules:
+
+- Never rename a section key (`gold-hero`, `gold-prices`, …) or a field key: published pages store them, and a renamed key loses its content.
+- The defaults in `registry.ts` must equal the text hard-coded in `HomePage.tsx`.
+- Every field is optional and builder text is rendered as text only.
+
+How the owner edits: 1CA admin › Website Builder › Site design › Custom code › enter the site URL (`https://gold.onechanneladmin.com`) › Refresh. Then edit the Home page and Publish. Press Refresh again after a deploy that adds or changes sections.
+
 ## Deploy (GCR + GKE + hybrid LB)
 
 Infra lives in the `onechanneladmin-latest` repo (`deploymentsAll/ui/deployment-onechanneladmin-gold.yaml`, `infra/loadbalancer/`).

@@ -8,6 +8,7 @@ import {
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import HomePage from '@/components/HomePage';
+import { useSitePage } from '@/sections/useSitePage';
 import AuthModal from '@/components/AuthModal';
 import GoldCalculator from '@/components/GoldCalculator';
 import GoldPriceChart from '@/components/GoldPriceChart';
@@ -62,6 +63,8 @@ export default function App() {
   // Re-render every page when the visitor switches RM/USD or grams/ounces.
   useWeightUnit();
   useCurrency();
+  // Home page as published in the 1CA Website Builder (undefined = built-in page).
+  const homeSections = useSitePage('/');
   useEffect(() => {
     initWeightUnitFromStorage();
     initCurrencyFromStorage();
@@ -236,6 +239,7 @@ export default function App() {
             setCurrentTab={setCurrentTab}
             setActiveWorkflow={setActiveWorkflow}
             openAuth={executeAuthOpen}
+            sections={homeSections}
           />
         )}
 
