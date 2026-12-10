@@ -6,6 +6,7 @@ import { AccountLayout } from '@/components/account/AccountLayout';
 import { fetchUserDetails, getAccountProfile, updateUserProfile } from '@/services/authService';
 import { useAppSelector } from '@/store/hooks';
 import type { AccountProfile } from '@/types/api';
+import { money } from '@/components/shared/CurrencyFormat';
 
 type FormState = {
   firstname: string;
@@ -189,7 +190,7 @@ export default function AccountInfoPage({
                     )}
                   </p>
                   <p className="text-[12px] text-[#AEB4C0] mt-0.5">
-                    Credit: ${Number(c.b2bData?.creditLeft ?? c.creditLeft ?? 0).toFixed(2)}
+                    Credit: {money(Number(c.b2bData?.creditLeft ?? c.creditLeft ?? 0))}
                   </p>
                 </div>
               </li>

@@ -2,6 +2,10 @@ import { useState, useEffect, useMemo } from 'react';
 import { Gavel, Heart, Clock, ShieldCheck, HelpCircle, BadgeCheck, Trophy, AlertTriangle, Play, CheckCircle2, ArrowLeft, ArrowUpRight, X } from 'lucide-react';
 import { AuctionLot } from '../types';
 import { INITIAL_LOTS } from '../data/mockData';
+import { money } from '@/components/shared/CurrencyFormat';
+import { SITE_CURRENCY } from '@/adapters/Constants';
+import { AUCTION_RULE_TEXT } from '@/lib/islamicAuction';
+import { purityLabel } from '@/data/mockData';
 
 interface AuctionsViewProps {
   onPlaceBid: (lotId: string, amount: number) => void;
@@ -203,7 +207,7 @@ export default function AuctionsView({
                     <div key={i} className="flex justify-between items-center text-xs py-2 border-b border-[rgba(255,255,255,0.03)] last:border-0">
                       <span className="font-semibold text-[#F7F4EC]">{bid.bidder}</span>
                       <div className="text-right">
-                        <p className="font-bold text-[#E3C27A]">${bid.amount.toLocaleString()}</p>
+                        <p className="font-bold text-[#E3C27A]">{money(bid.amount)}</p>
                         <p className="text-xs text-[#AEB4C0]/60">Assay Log Verified</p>
                       </div>
                     </div>
@@ -229,11 +233,11 @@ export default function AuctionsView({
                 {/* Specs */}
                 <div className="grid grid-cols-2 gap-4 pt-2">
                   <div className="bg-[#11141A] p-3 rounded border border-white/5 text-center">
-                    <span className="text-xs text-[#AEB4C0] uppercase tracking-wider block">Tested Karatage</span>
-                    <span className="text-sm font-bold text-[#F7F4EC]">{selectedLot.karat} pure</span>
+                    <span className="text-xs text-[#AEB4C0] uppercase tracking-wider block">Tested Purity</span>
+                    <span className="text-sm font-bold text-[#F7F4EC]">{purityLabel(selectedLot.karat)}</span>
                   </div>
                   <div className="bg-[#11141A] p-3 rounded border border-white/5 text-center">
-                    <span className="text-xs text-[#AEB4C0] uppercase tracking-wider block">Total Mass (Gross)</span>
+                    <span className="text-xs text-[#AEB4C0] uppercase tracking-wider block">Total Weight</span>
                     <span className="text-sm font-bold text-[#F7F4EC]">{selectedLot.weight} grams</span>
                   </div>
                 </div>
@@ -244,13 +248,13 @@ export default function AuctionsView({
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <span className="text-[13px] text-[#AEB4C0] uppercase">Current High Bid</span>
-                    <p className="text-3xl font-black text-[#E3C27A] mt-1">${selectedLot.currentBid.toLocaleString()}</p>
+                    <p className="text-3xl font-black text-[#E3C27A] mt-1">{money(selectedLot.currentBid)}</p>
                     <p className="text-xs text-[#2F9D70] font-bold mt-1">Reserve Status: {selectedLot.reserveStatus}</p>
                   </div>
                   <div className="text-right border-l border-[rgba(255,255,255,0.06)] pl-4">
                     <span className="text-[13px] text-[#AEB4C0] uppercase">Total Bids Placed</span>
                     <p className="text-2xl font-black text-[#F7F4EC] mt-1">{selectedLot.bidsCount}</p>
-                    <p className="text-xs text-[#AEB4C0] mt-1">Starting Bid: ${selectedLot.startingBid.toLocaleString()}</p>
+                    <p className="text-xs text-[#AEB4C0] mt-1">Starting Bid: {money(selectedLot.startingBid)}</p>
                   </div>
                 </div>
 
@@ -296,6 +300,11 @@ export default function AuctionsView({
                 </button>
               ))}
             </div>
+          </div>
+
+          <div className="mb-6 p-4 rounded-lg border border-[#C8A45D]/30 bg-[#C8A45D]/5 text-sm text-[#AEB4C0] leading-relaxed">
+            <span className="font-bold text-[#E3C27A] uppercase tracking-wider text-xs block mb-1">Islamic auction rule (Ar-Rahnu)</span>
+            {AUCTION_RULE_TEXT}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -356,7 +365,7 @@ export default function AuctionsView({
                     <div className="pt-3 border-t border-[rgba(255,255,255,0.06)] flex justify-between items-center">
                       <div>
                         <span className="text-xs text-[#AEB4C0] uppercase">High bid ({lot.bidsCount})</span>
-                        <p className="text-base font-black text-[#E3C27A]">${lot.currentBid.toLocaleString()}</p>
+                        <p className="text-base font-black text-[#E3C27A]">{money(lot.currentBid)}</p>
                       </div>
 
                       <button
@@ -399,7 +408,7 @@ export default function AuctionsView({
                 <CheckCircle2 className="w-16 h-16 text-[#2F9D70]" />
                 <div>
                   <h4 className="text-lg font-black text-[#F7F4EC] uppercase">Bid Recorded Successfully</h4>
-                  <p className="text-xs text-[#AEB4C0] max-w-sm mx-auto mt-1">Your bid of <strong>${bidAmountInput.toLocaleString()}</strong> has been timestamped and locked in the 1CA secure escrow ledger.</p>
+                  <p className="text-xs text-[#AEB4C0] max-w-sm mx-auto mt-1">Your bid of <strong>{money(bidAmountInput)}</strong> has been timestamped and locked in the 1CA secure escrow ledger.</p>
                 </div>
                 <div className="text-[13px] bg-white/5 text-[#E3C27A] font-mono px-3 py-1 border border-white/5 rounded uppercase">
                   Hash Locked: 1CA-BID-{targetLot.id}-{Date.now().toString().slice(-4)}
@@ -421,19 +430,19 @@ export default function AuctionsView({
               <div className="space-y-3">
                 <div className="flex justify-between items-center">
                   <span className="text-[13px] text-[#AEB4C0] uppercase font-bold">Current Bid</span>
-                  <span className="text-sm font-bold text-[#F7F4EC]">${targetLot.currentBid.toLocaleString()}</span>
+                  <span className="text-sm font-bold text-[#F7F4EC]">{money(targetLot.currentBid)}</span>
                 </div>
                 <div className="flex justify-between items-center pb-2 border-b border-[rgba(255,255,255,0.06)]">
                   <span className="text-[13px] text-[#C8A45D] uppercase font-bold">Minimum Next Bid (5%)</span>
-                  <span className="text-sm font-bold text-[#C8A45D]">${Math.ceil(targetLot.currentBid * 1.05).toLocaleString()}</span>
+                  <span className="text-sm font-bold text-[#C8A45D]">{money(Math.ceil(targetLot.currentBid * 1.05))}</span>
                 </div>
 
                 <div className="space-y-1.5 pt-1">
-                  <label className="block text-[13px] uppercase text-[#AEB4C0] font-bold">Your Custom Bid (USD)</label>
+                  <label className="block text-[13px] uppercase text-[#AEB4C0] font-bold">Your Custom Bid ({SITE_CURRENCY.symbol})</label>
                   <input
                     type="number"
                     min={Math.ceil(targetLot.currentBid * 1.05)}
-                    value={bidAmountInput}
+                    value={Math.round(bidAmountInput)}
                     onChange={(e) => setBidAmountInput(Math.max(0, parseInt(e.target.value) || 0))}
                     className="w-full bg-[#080A0D] border border-[rgba(255,255,255,0.1)] focus:border-[#C8A45D] focus:outline-none p-3 rounded font-black text-lg text-[#E3C27A]"
                   />
@@ -468,7 +477,7 @@ export default function AuctionsView({
                       className="w-full bg-[#11141A] border border-[rgba(255,255,255,0.06)] focus:border-[#C8A45D] focus:outline-none p-2 rounded text-sm text-[#F7F4EC] font-bold"
                     />
                     <p className="text-xs text-[#AEB4C0]/70 leading-relaxed">
-                      Our secure proxy algorithm will bid on your behalf in $50 increments up to your maximum limit to maintain your leading position.
+                      Our secure proxy algorithm will bid on your behalf in {money(200, { decimals: 0 })} increments up to your maximum limit to maintain your leading position.
                     </p>
                   </div>
                 )}
@@ -479,23 +488,23 @@ export default function AuctionsView({
                 <h5 className="text-xs text-[#F7F4EC] uppercase tracking-wider font-bold mb-1">Financial Breakdown Ledger</h5>
                 <div className="flex justify-between">
                   <span>Gross Placed Bid:</span>
-                  <span className="font-bold text-[#F7F4EC]">${bidAmountInput.toLocaleString()}</span>
+                  <span className="font-bold text-[#F7F4EC]">{money(bidAmountInput)}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Buyer Premium (15%):</span>
-                  <span>${premiumAmount.toLocaleString('en-US', { maximumFractionDigits: 2 })}</span>
+                  <span>{money(premiumAmount)}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Insured Shipping Fee:</span>
-                  <span>${shippingAmount.toLocaleString()}</span>
+                  <span>{money(shippingAmount)}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Est Sales Tax (8.25%):</span>
-                  <span>${taxAmount.toLocaleString('en-US', { maximumFractionDigits: 2 })}</span>
+                  <span>{money(taxAmount)}</span>
                 </div>
                 <div className="flex justify-between pt-2 border-t border-[rgba(255,255,255,0.06)] font-bold text-sm text-[#E3C27A]">
                   <span>Total Liability Estimate:</span>
-                  <span>${totalEstimate.toLocaleString('en-US', { maximumFractionDigits: 2 })}</span>
+                  <span>{money(totalEstimate)}</span>
                 </div>
               </div>
 

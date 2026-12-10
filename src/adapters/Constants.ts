@@ -8,6 +8,20 @@ import {
 export { PRODUCT_BASE_URL, APP_LABEL, USE_GUEST_CART, isB2B, SetIsB2B, getIsB2B } from '@/utils/constants';
 export const Client_Name = CLIENT_NAME;
 export const dyanamicLabel = 'OneGold';
+
+/** A currency the shop sells in (same shape as Rangoli Canada's ICurrency). */
+export interface ICurrency {
+  code: string;
+  symbol: string;
+  name: string;
+  rate: number;
+}
+
+/**
+ * OneGold sells in Malaysia: every price is stored and shown in Malaysian Ringgit.
+ * Like Rangoli Canada (CAD), there is no currency switch and no conversion (rate 1).
+ */
+export const SITE_CURRENCY: ICurrency = { code: 'MYR', symbol: 'RM', name: 'Malaysian Ringgit', rate: 1 };
 export const affirmExtraPercentage = 0;
 export const squareExtraPercentage = 0;
 export const isAffirmEnabled = false;
@@ -19,56 +33,77 @@ export const appTheme = {
   secondaryColor: '#080A0D',
 };
 
+// Malaysia checkout data (meeting 2026-12-10): states, main cities and postcodes.
+export const COUNTRY_NAME = 'Malaysia';
+
 export const stateOptions = [
-  { label: 'Alabama', value: 'Alabama' },
-  { label: 'Alaska', value: 'Alaska' },
-  { label: 'Arizona', value: 'Arizona' },
-  { label: 'Arkansas', value: 'Arkansas' },
-  { label: 'California', value: 'California' },
-  { label: 'Colorado', value: 'Colorado' },
-  { label: 'Connecticut', value: 'Connecticut' },
-  { label: 'Delaware', value: 'Delaware' },
-  { label: 'District Of Columbia', value: 'District Of Columbia' },
-  { label: 'Florida', value: 'Florida' },
-  { label: 'Georgia', value: 'Georgia' },
-  { label: 'Hawaii', value: 'Hawaii' },
-  { label: 'Idaho', value: 'Idaho' },
-  { label: 'Illinois', value: 'Illinois' },
-  { label: 'Indiana', value: 'Indiana' },
-  { label: 'Iowa', value: 'Iowa' },
-  { label: 'Kansas', value: 'Kansas' },
-  { label: 'Kentucky', value: 'Kentucky' },
-  { label: 'Louisiana', value: 'Louisiana' },
-  { label: 'Maine', value: 'Maine' },
-  { label: 'Maryland', value: 'Maryland' },
-  { label: 'Massachusetts', value: 'Massachusetts' },
-  { label: 'Michigan', value: 'Michigan' },
-  { label: 'Minnesota', value: 'Minnesota' },
-  { label: 'Mississippi', value: 'Mississippi' },
-  { label: 'Missouri', value: 'Missouri' },
-  { label: 'Montana', value: 'Montana' },
-  { label: 'Nebraska', value: 'Nebraska' },
-  { label: 'Nevada', value: 'Nevada' },
-  { label: 'New Hampshire', value: 'New Hampshire' },
-  { label: 'New Jersey', value: 'New Jersey' },
-  { label: 'New Mexico', value: 'New Mexico' },
-  { label: 'New York', value: 'New York' },
-  { label: 'North Carolina', value: 'North Carolina' },
-  { label: 'North Dakota', value: 'North Dakota' },
-  { label: 'Ohio', value: 'Ohio' },
-  { label: 'Oklahoma', value: 'Oklahoma' },
-  { label: 'Oregon', value: 'Oregon' },
-  { label: 'Pennsylvania', value: 'Pennsylvania' },
-  { label: 'Rhode Island', value: 'Rhode Island' },
-  { label: 'South Carolina', value: 'South Carolina' },
-  { label: 'South Dakota', value: 'South Dakota' },
-  { label: 'Tennessee', value: 'Tennessee' },
-  { label: 'Texas', value: 'Texas' },
-  { label: 'Utah', value: 'Utah' },
-  { label: 'Vermont', value: 'Vermont' },
-  { label: 'Virginia', value: 'Virginia' },
-  { label: 'Washington', value: 'Washington' },
-  { label: 'West Virginia', value: 'West Virginia' },
-  { label: 'Wisconsin', value: 'Wisconsin' },
-  { label: 'Wyoming', value: 'Wyoming' },
+  { label: 'Johor', value: 'Johor' },
+  { label: 'Kedah', value: 'Kedah' },
+  { label: 'Kelantan', value: 'Kelantan' },
+  { label: 'Melaka', value: 'Melaka' },
+  { label: 'Negeri Sembilan', value: 'Negeri Sembilan' },
+  { label: 'Pahang', value: 'Pahang' },
+  { label: 'Perak', value: 'Perak' },
+  { label: 'Perlis', value: 'Perlis' },
+  { label: 'Pulau Pinang', value: 'Pulau Pinang' },
+  { label: 'Sabah', value: 'Sabah' },
+  { label: 'Sarawak', value: 'Sarawak' },
+  { label: 'Selangor', value: 'Selangor' },
+  { label: 'Terengganu', value: 'Terengganu' },
+  { label: 'W.P. Kuala Lumpur', value: 'W.P. Kuala Lumpur' },
+  { label: 'W.P. Labuan', value: 'W.P. Labuan' },
+  { label: 'W.P. Putrajaya', value: 'W.P. Putrajaya' },
 ];
+
+/** Main towns per state, offered as suggestions in the City field (any city can still be typed). */
+export const MALAYSIA_CITIES: Record<string, string[]> = {
+  Johor: ['Johor Bahru', 'Iskandar Puteri', 'Batu Pahat', 'Muar', 'Kluang', 'Segamat', 'Pontian', 'Kota Tinggi', 'Kulai', 'Pasir Gudang'],
+  Kedah: ['Alor Setar', 'Sungai Petani', 'Kulim', 'Langkawi', 'Jitra', 'Baling'],
+  Kelantan: ['Kota Bharu', 'Pasir Mas', 'Tanah Merah', 'Machang', 'Kuala Krai', 'Gua Musang'],
+  Melaka: ['Melaka', 'Alor Gajah', 'Jasin', 'Ayer Keroh'],
+  'Negeri Sembilan': ['Seremban', 'Nilai', 'Port Dickson', 'Bahau', 'Kuala Pilah', 'Rembau'],
+  Pahang: ['Kuantan', 'Temerloh', 'Bentong', 'Raub', 'Pekan', 'Jerantut', 'Cameron Highlands'],
+  Perak: ['Ipoh', 'Taiping', 'Teluk Intan', 'Sitiawan', 'Kampar', 'Lumut', 'Batu Gajah', 'Kuala Kangsar'],
+  Perlis: ['Kangar', 'Arau', 'Padang Besar'],
+  'Pulau Pinang': ['George Town', 'Butterworth', 'Bukit Mertajam', 'Bayan Lepas', 'Nibong Tebal', 'Balik Pulau'],
+  Sabah: ['Kota Kinabalu', 'Sandakan', 'Tawau', 'Lahad Datu', 'Keningau', 'Semporna', 'Penampang'],
+  Sarawak: ['Kuching', 'Miri', 'Sibu', 'Bintulu', 'Sri Aman', 'Kota Samarahan', 'Limbang'],
+  Selangor: ['Shah Alam', 'Petaling Jaya', 'Subang Jaya', 'Klang', 'Kajang', 'Puchong', 'Ampang', 'Seri Kembangan', 'Selayang', 'Rawang', 'Sepang', 'Cyberjaya', 'Bangi'],
+  Terengganu: ['Kuala Terengganu', 'Kemaman', 'Dungun', 'Marang', 'Besut', 'Kuala Nerus'],
+  'W.P. Kuala Lumpur': ['Kuala Lumpur'],
+  'W.P. Labuan': ['Labuan'],
+  'W.P. Putrajaya': ['Putrajaya'],
+};
+
+/**
+ * State for a 5-digit Malaysian postcode, from its first two digits.
+ * Used only to pre-fill the State field; the customer can still change it.
+ */
+export function stateFromPostcode(postcode: string): string | null {
+  if (!/^\d{5}$/.test(postcode)) return null;
+  const p = Number(postcode.slice(0, 2));
+  const n = Number(postcode);
+  if (n >= 62000 && n <= 62988) return 'W.P. Putrajaya';
+  if (p >= 50 && p <= 60) return 'W.P. Kuala Lumpur';
+  if (p === 87) return 'W.P. Labuan';
+  if (p >= 1 && p <= 2) return 'Perlis';
+  if (p >= 5 && p <= 9) return 'Kedah';
+  if (p >= 10 && p <= 14) return 'Pulau Pinang';
+  if (p >= 15 && p <= 18) return 'Kelantan';
+  if (p >= 20 && p <= 24) return 'Terengganu';
+  if ((p >= 25 && p <= 28) || p === 39 || p === 49 || p === 69) return 'Pahang';
+  if (p >= 30 && p <= 36) return 'Perak';
+  if ((p >= 40 && p <= 48) || (p >= 63 && p <= 68)) return 'Selangor';
+  if (p >= 70 && p <= 73) return 'Negeri Sembilan';
+  if (p >= 75 && p <= 78) return 'Melaka';
+  if (p >= 79 && p <= 86) return 'Johor';
+  if (p >= 88 && p <= 91) return 'Sabah';
+  if (p >= 93 && p <= 98) return 'Sarawak';
+  return null;
+}
+
+/** Malaysian phone numbers: 9 to 11 digits without the +60 (e.g. 0123456789, 01123456789). */
+export const isValidMalaysianPhone = (phone: string): boolean => {
+  const digits = phone.replace(/\D/g, '').replace(/^60/, '0');
+  return digits.length >= 9 && digits.length <= 11;
+};

@@ -4,7 +4,10 @@ import {
   Eye, Gavel, HandCoins, Truck, Scale, ChevronRight, BadgeCheck, Clock, ShieldCheck,
   Banknote, Landmark, Microscope, Gem, type LucideIcon,
 } from 'lucide-react';
-import { DEMO_SPOT_PRICE_OUNCE, DEMO_SPOT_PRICE_GRAM, INITIAL_LOTS, IMAGES, GOLD_PRICE_HISTORY_30D } from '../data/mockData';
+import { DEMO_SPOT_PRICE_OUNCE, DEMO_SPOT_PRICE_GRAM, INITIAL_LOTS, IMAGES, PRICE_RANGES, demoGoldHistory, type PriceRange } from '../data/mockData';
+import { money } from '@/components/shared/CurrencyFormat';
+import { SITE_CURRENCY } from '@/adapters/Constants';
+import { getWeightUnit, pricePerUnit, unitLabel, GRAMS_PER_TROY_OZ } from '@/lib/weightUnit';
 
 interface HomePageProps {
   setCurrentTab: (tab: string) => void;
@@ -29,18 +32,27 @@ function FeatureIcon({ icon: Icon }: { icon: LucideIcon }) {
 }
 
 export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }: HomePageProps) {
-  const [timeframe, setTimeframe] = useState('1M');
+  const [timeframe, setTimeframe] = useState<PriceRange>('1M');
   const [buyAmount, setBuyAmount] = useState('1');
   const [loanGrams, setLoanGrams] = useState(50);
   const [loanMonths, setLoanMonths] = useState(6);
 
   const spot = DEMO_SPOT_PRICE_OUNCE;
-  const buyTotal = parseFloat(buyAmount || '0') * spot;
+  // Malaysia trades gold by the gram; the header switch can change it to ounces.
+  const weightUnit = getWeightUnit();
+  const unit = unitLabel(weightUnit);
+  const spotPerUnit = pricePerUnit(spot, weightUnit);
+  const buyTotal = parseFloat(buyAmount || '0') * spotPerUnit;
   const loanPrincipal = Math.round(loanGrams * DEMO_SPOT_PRICE_GRAM * 0.7);
   const monthlyPayment = Math.round((loanPrincipal * (1 + 0.024 * loanMonths)) / loanMonths);
 
-  const chartData = GOLD_PRICE_HISTORY_30D;
+  const chartData = demoGoldHistory(timeframe, spot);
   const prices = chartData.map((d) => d.price);
+  const rangeOpen = chartData[0].price;
+  const rangeHigh = Math.max(...prices);
+  const rangeLow = Math.min(...prices);
+  const rangeChange = spot - rangeOpen;
+  const rangeChangePct = (rangeChange / rangeOpen) * 100;
   const minP = Math.min(...prices) * 0.997;
   const maxP = Math.max(...prices) * 1.003;
   const chartW = 560;
@@ -165,7 +177,7 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
               </div>
               <div className="absolute top-[28%] right-[2%] md:right-[6%] bg-[#141414]/90 backdrop-blur border border-white/10 rounded-xl px-3.5 py-2.5 shadow-xl animate-float-delayed">
                 <p className="text-[13px] uppercase tracking-wider text-[#9CA3AF]">Weight</p>
-                <p className="text-[14px] font-semibold text-white">1 oz</p>
+                <p className="text-[14px] font-semibold text-white">{weightUnit === 'g' ? `${GRAMS_PER_TROY_OZ.toFixed(1)} g` : '1 oz'}</p>
               </div>
               <div className="absolute bottom-[22%] left-[6%] bg-[#141414]/90 backdrop-blur border border-white/10 rounded-xl px-3.5 py-2.5 shadow-xl animate-float">
                 <div className="flex items-center gap-1.5">
@@ -175,7 +187,7 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
               </div>
               <div className="absolute bottom-[10%] right-[10%] bg-[#141414]/90 backdrop-blur border border-white/10 rounded-xl px-3.5 py-2.5 shadow-xl animate-float-delayed">
                 <p className="text-[13px] uppercase tracking-wider text-[#9CA3AF]">Location</p>
-                <p className="text-[14px] font-semibold text-white">Zurich Vault</p>
+                <p className="text-[14px] font-semibold text-white">Malaysia Vault</p>
               </div>
             </div>
           </div>
@@ -211,16 +223,16 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
             <div className="lg:col-span-8 bg-[#111111] border border-white/[0.08] rounded-2xl p-5 md:p-6">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
                 <div>
-                  <p className="text-[12px] text-[#9CA3AF] mb-1">XAU / USD Spot</p>
+                  <p className="text-[12px] text-[#9CA3AF] mb-1">XAU / {SITE_CURRENCY.code} Spot (per {unit})</p>
                   <div className="flex items-baseline gap-3">
                     <span className="text-[32px] font-semibold text-white tracking-tight">
-                      ${spot.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+                      {money(spotPerUnit)}
                     </span>
-                    <span className="text-[14px] font-medium text-[#2F9D70]">+$14.40 (0.59%)</span>
+                    <span className="text-[14px] font-medium text-[#2F9D70]">{money(pricePerUnit(rangeChange, weightUnit), { signed: true })} ({rangeChangePct >= 0 ? '+' : ''}{rangeChangePct.toFixed(2)}%)</span>
                   </div>
                 </div>
-                <div className="flex gap-1 p-1 bg-[#0A0A0A] rounded-lg border border-white/[0.06]">
-                  {['1D', '1W', '1M', '1Y', 'ALL'].map((t) => (
+                <div className="flex flex-wrap gap-1 p-1 bg-[#0A0A0A] rounded-lg border border-white/[0.06]">
+                  {PRICE_RANGES.map((t) => (
                     <button
                       key={t}
                       onClick={() => setTimeframe(t)}
@@ -249,10 +261,10 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-5 border-t border-white/[0.06]">
                 {[
-                  { label: 'Open', value: '$2,428.45' },
-                  { label: 'High', value: '$2,451.20' },
-                  { label: 'Low', value: '$2,419.80' },
-                  { label: 'Volume', value: '1.2M oz' },
+                  { label: 'Open', value: money(pricePerUnit(rangeOpen, weightUnit)) },
+                  { label: 'High', value: money(pricePerUnit(rangeHigh, weightUnit)) },
+                  { label: 'Low', value: money(pricePerUnit(rangeLow, weightUnit)) },
+                  { label: 'Volume', value: weightUnit === 'g' ? `${(1.2 * GRAMS_PER_TROY_OZ).toFixed(1)}M g` : '1.2M oz' },
                 ].map((s) => (
                   <div key={s.label} className="bg-[#0A0A0A] rounded-xl px-3.5 py-3 border border-white/[0.04]">
                     <p className="text-sm text-[#6B7280] mb-0.5">{s.label}</p>
@@ -278,7 +290,7 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
 
               <div className="space-y-4 flex-1">
                 <div>
-                  <label className="block text-sm text-[#9CA3AF] mb-1.5 uppercase tracking-wider">Amount (oz)</label>
+                  <label className="block text-sm text-[#9CA3AF] mb-1.5 uppercase tracking-wider">Amount ({unit})</label>
                   <input
                     type="number"
                     min="0.01"
@@ -289,24 +301,24 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
                   />
                 </div>
                 <div>
-                  <label className="block text-sm text-[#9CA3AF] mb-1.5 uppercase tracking-wider">Price / oz</label>
+                  <label className="block text-sm text-[#9CA3AF] mb-1.5 uppercase tracking-wider">Price / {unit}</label>
                   <div className="w-full bg-[#0A0A0A] border border-white/[0.08] rounded-lg px-3.5 py-3 text-[15px] text-white">
-                    ${spot.toFixed(2)}
+                    {money(spotPerUnit)}
                   </div>
                 </div>
 
                 <div className="space-y-2 pt-2 border-t border-white/[0.06]">
                   <div className="flex justify-between text-[13px]">
                     <span className="text-[#9CA3AF]">Subtotal</span>
-                    <span className="text-white">${buyTotal.toLocaleString('en-US', { maximumFractionDigits: 2 })}</span>
+                    <span className="text-white">{money(buyTotal)}</span>
                   </div>
                   <div className="flex justify-between text-[13px]">
                     <span className="text-[#9CA3AF]">Fee (0.5%)</span>
-                    <span className="text-white">${(buyTotal * 0.005).toFixed(2)}</span>
+                    <span className="text-white">{money((buyTotal * 0.005))}</span>
                   </div>
                   <div className="flex justify-between text-[14px] font-semibold pt-1">
                     <span className="text-white">Total Value</span>
-                    <span className="text-[#E3C27A]">${(buyTotal * 1.005).toLocaleString('en-US', { maximumFractionDigits: 2 })}</span>
+                    <span className="text-[#E3C27A]">{money((buyTotal * 1.005))}</span>
                   </div>
                 </div>
               </div>
@@ -438,7 +450,7 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
                     <div>
                       <p className="text-[13px] uppercase tracking-wider text-[#6B7280]">Current Bid</p>
                       <p className="text-[18px] font-semibold text-[#E3C27A]">
-                        ${lot.currentBid.toLocaleString()}
+                        {money(lot.currentBid)}
                       </p>
                     </div>
                     <button
@@ -515,9 +527,9 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
                   { label: 'Weight', value: '42.5 g' },
                   { label: 'Purity', value: '75.0% (18K)' },
                   { label: 'Fine Gold', value: '31.88 g' },
-                  { label: 'Spot Rate', value: `$${DEMO_SPOT_PRICE_GRAM.toFixed(2)}/g` },
-                  { label: 'Gross Melt Value', value: '$2,503.66' },
-                  { label: 'Assay & Refining', value: '−$87.63' },
+                  { label: 'Spot Rate', value: `${money(DEMO_SPOT_PRICE_GRAM)}/g` },
+                  { label: 'Gross Melt Value', value: money(15883.24) },
+                  { label: 'Assay & Refining', value: money(-555.94) },
                   { label: 'Insured Shipping', value: 'Included' },
                 ].map((row) => (
                   <div key={row.label} className="flex justify-between py-1 border-b border-white/[0.04]">
@@ -528,7 +540,7 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
               </div>
               <div className="mt-5 p-4 rounded-xl bg-[#C8A45D]/10 border border-[#C8A45D]/20 flex justify-between items-center">
                 <span className="text-[13px] font-medium text-[#E3C27A]">Final Payout</span>
-                <span className="text-[24px] font-semibold text-[#E3C27A]">$2,416.03</span>
+                <span className="text-[24px] font-semibold text-[#E3C27A]">{money(15327.30)}</span>
               </div>
             </div>
           </div>
@@ -574,7 +586,7 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
                 <div className="grid grid-cols-2 gap-3 pt-2">
                   <div className="bg-[#0A0A0A] rounded-xl p-3.5 border border-white/[0.04]">
                     <p className="text-sm text-[#6B7280] mb-1">Loan Amount (70% LTV)</p>
-                    <p className="text-[18px] font-semibold text-white">${loanPrincipal.toLocaleString()}</p>
+                    <p className="text-[18px] font-semibold text-white">{money(loanPrincipal)}</p>
                   </div>
                   <div className="bg-[#0A0A0A] rounded-xl p-3.5 border border-white/[0.04]">
                     <p className="text-sm text-[#6B7280] mb-1">Interest Rate</p>
@@ -583,7 +595,7 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
                 </div>
                 <div className="p-4 rounded-xl bg-[#C8A45D]/10 border border-[#C8A45D]/20 flex justify-between items-center">
                   <span className="text-[13px] text-[#E3C27A]">Est. Monthly Payment</span>
-                  <span className="text-[22px] font-semibold text-[#E3C27A]">${monthlyPayment.toLocaleString()}</span>
+                  <span className="text-[22px] font-semibold text-[#E3C27A]">{money(monthlyPayment)}</span>
                 </div>
                 <button
                   onClick={() => setActiveWorkflow('pawn')}
@@ -677,9 +689,9 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
     "weight_g": 42.5,
     "purity": 0.750
   },
-  "spot_usd": ${DEMO_SPOT_PRICE_GRAM},
-  "payout_usd": 2416.03,
-  "vault": "ZH-01",
+  "spot_myr_per_g": ${DEMO_SPOT_PRICE_GRAM},
+  "payout_myr": 15327.30,
+  "vault": "MY-KL-01",
   "status": "settled",
   "insured": true,
   "ledger": "1CA"
@@ -809,8 +821,8 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
 
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                   {[
-                    { label: 'Portfolio Value', value: '$86,420', color: 'text-white' },
-                    { label: '24h Change', value: '+$1,240', color: 'text-[#2F9D70]' },
+                    { label: 'Portfolio Value', value: money(548250, { decimals: 0 }), color: 'text-white' },
+                    { label: '24h Change', value: money(7870, { decimals: 0, signed: true }), color: 'text-[#2F9D70]' },
                     { label: 'Active Loans', value: '2', color: 'text-white' },
                     { label: 'Open Bids', value: '5', color: 'text-white' },
                   ].map((s) => (
@@ -827,10 +839,10 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
                   </div>
                   <div className="divide-y divide-white/[0.04]">
                     {[
-                      { action: 'Sold 18K Chain', amount: '+$2,416.03', status: 'Settled', ok: true },
-                      { action: 'Bid on LOT #4092', amount: '$3,400.00', status: 'Active', ok: true },
-                      { action: 'Pawn Loan LN-0042', amount: '−$8,200.00', status: 'Funded', ok: true },
-                      { action: 'Buy 1oz Bar', amount: '−$2,442.85', status: 'Shipped', ok: true },
+                      { action: 'Sold 18K Chain', amount: money(15327.30, { signed: true }), status: 'Settled', ok: true },
+                      { action: 'Bid on LOT #4092', amount: money(21570), status: 'Active', ok: true },
+                      { action: 'Pawn Loan LN-0042', amount: money(-52020), status: 'Funded', ok: true },
+                      { action: 'Buy 31.1g Bar', amount: money(-15497.04), status: 'Shipped', ok: true },
                     ].map((row) => (
                       <div key={row.action} className="flex items-center justify-between px-4 py-3 text-[13px]">
                         <span className="text-white font-medium">{row.action}</span>

@@ -76,8 +76,8 @@ function demoSeries30d(): ChartPoint[] {
   }));
 }
 
-async function fetchSpot() {
-  const res = await fetch('https://api.goldprice.dev/v1/prices?symbol=XAU-USD-SPOT', {
+async function fetchSpot(symbol: 'XAU-MYR-SPOT' | 'XAU-USD-SPOT' = 'XAU-MYR-SPOT') {
+  const res = await fetch(`https://api.goldprice.dev/v1/prices?symbol=${symbol}`, {
     headers: { Accept: 'application/json' },
     cache: 'no-store',
   });
@@ -161,6 +161,21 @@ export async function GET() {
       bars30 = await fetchBars(29);
     } catch (e: any) {
       errors.push(String(e?.message || e));
+    }
+
+    // The feed only keeps daily bars in USD on this plan. Put them in ringgit using the
+    // feed's own current XAU/MYR and XAU/USD prices (no fixed exchange rate).
+    if (bars30) {
+      try {
+        const usd = spot ? await fetchSpot('XAU-USD-SPOT') : null;
+        const ratio = spot && usd ? spot.price / usd.price : null;
+        bars30 = ratio
+          ? bars30.map((b: any) => ({ ...b, close: Number(b.close) * ratio }))
+          : null;
+      } catch (e: any) {
+        errors.push(String(e?.message || e));
+        bars30 = null;
+      }
     }
 
     if (!spot && !bars30) {

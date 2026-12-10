@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Search, PenTool, Sparkles, Hammer, Scissors, Layers, CheckCircle, Clock, ShieldCheck, ArrowRight, HelpCircle } from 'lucide-react';
 import { ServiceOrder } from '../types';
 import { INITIAL_SERVICE_ORDERS, IMAGES } from '../data/mockData';
+import { money } from '@/components/shared/CurrencyFormat';
 
 export default function ServicesView() {
   const [trackingId, setTrackingId] = useState<string>('SRV-9081');
@@ -16,7 +17,7 @@ export default function ServicesView() {
     cleaning: {
       title: 'Ultrasonic Polishing & Deep Cleaning',
       desc: 'Restores the vivid, high-reflectivity mirror shine of raw yellow gold, platinum, and diamonds using automated frequency-swept ultrasonic basins and specialized chemical flushes.',
-      price: '$45 starting',
+      price: `${money(180, { decimals: 0 })} starting`,
       time: 'Same-day execution',
       warranty: '6-Month Sparkle Lock',
       steps: [
@@ -31,7 +32,7 @@ export default function ServicesView() {
     repair: {
       title: 'Micro-Laser Soldering & Re-shaping',
       desc: 'Precision structural restoration of hairline fractures, split ring shanks, weak lock clasps, and broken prongs under a 40x micro-camera viewport using matching-purity wire solder.',
-      price: '$85 starting',
+      price: `${money(350, { decimals: 0 })} starting`,
       time: '2–4 business days',
       warranty: '12-Month Mechanical Warranty',
       steps: [
@@ -46,7 +47,7 @@ export default function ServicesView() {
     custom: {
       title: 'Bespoke Jewelry CAD & Creation',
       desc: 'Translate sketches or existing family heirlooms into a masterpiece. Work with master designers to draft 3D CAD renders, construct 3D wax models, vacuum-cast matching-purity alloys, and master-set handpicked stones.',
-      price: '$1,200 starting',
+      price: `${money(5000, { decimals: 0 })} starting`,
       time: '4–6 weeks',
       warranty: 'Lifetime structural warranty with certified pedigree documents',
       steps: [
@@ -114,7 +115,7 @@ export default function ServicesView() {
               </div>
               <div>
                 <p className="text-[13px] text-[#AEB4C0] uppercase">Order Total</p>
-                <p className="font-bold text-[#F7F4EC]">${foundOrder.cost.toFixed(2)}</p>
+                <p className="font-bold text-[#F7F4EC]">{money(foundOrder.cost)}</p>
               </div>
               <div>
                 <p className="text-[13px] text-[#AEB4C0] uppercase">Est Completion</p>

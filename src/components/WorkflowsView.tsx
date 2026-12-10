@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Upload, X, ShieldCheck, Scale, FileText, CheckCircle2, ChevronRight, ChevronLeft, Calendar, MapPin, Calculator, AlertCircle, Loader2 } from 'lucide-react';
-import { DEMO_SPOT_PRICE_GRAM, KARAT_FACTORS } from '../data/mockData';
+import { DEMO_SPOT_PRICE_GRAM, KARAT_FACTORS, purityLabel } from '../data/mockData';
 import { useAppSelector } from '@/store/hooks';
 import { createIntakeQueue } from '@/services/productService';
+import { money } from '@/components/shared/CurrencyFormat';
+import { getWeightUnit, setWeightUnit, GRAMS_PER_TROY_OZ } from '@/lib/weightUnit';
 
 export type SellEstimatePrefill = {
   weight?: number;
@@ -60,7 +62,7 @@ export default function WorkflowsView({
 
   // Appraisal Booking States
   const [appraisalService, setAppraisalService] = useState('XRF Assay Lab Certificate');
-  const [location, setLocation] = useState('NYC Manhattan Safe Vault');
+  const [location, setLocation] = useState('Malaysia Vault - Kuala Lumpur');
   const [bookingDate, setBookingDate] = useState('2026-07-25');
   const [bookingTime, setBookingTime] = useState('11:00 AM');
 
@@ -405,23 +407,35 @@ export default function WorkflowsView({
             <div className="space-y-6">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[13px] text-[#AEB4C0] uppercase tracking-wider mb-2 font-bold">Estimated Mass (Grams)</label>
+                  <label className="block text-[13px] text-[#AEB4C0] uppercase tracking-wider mb-2 font-bold">Total Weight <span className="inline-flex ml-2 gap-1 normal-case">
+                      {(['g', 'oz'] as const).map((u) => (
+                        <button key={u} type="button" onClick={() => setWeightUnit(u)}
+                          className={`px-1.5 rounded text-[11px] cursor-pointer ${getWeightUnit() === u ? 'bg-[#C8A45D] text-black' : 'text-[#AEB4C0] border border-white/10'}`}>
+                          {u}
+                        </button>
+                      ))}
+                    </span></label>
                   <input
                     type="number"
-                    value={weight || ''}
-                    onChange={(e) => setWeight(Math.max(0.1, parseFloat(e.target.value) || 0))}
+                    step="any"
+                    value={weight ? (getWeightUnit() === 'oz' ? Number((weight / GRAMS_PER_TROY_OZ).toFixed(3)) : weight) : ''}
+                    onChange={(e) => {
+                      const typed = parseFloat(e.target.value) || 0;
+                      const grams = getWeightUnit() === 'oz' ? typed * GRAMS_PER_TROY_OZ : typed;
+                      setWeight(Math.max(0.1, Number(grams.toFixed(3))));
+                    }}
                     className="w-full bg-[#11141A] border border-[rgba(255,255,255,0.08)] rounded p-2.5 text-xs text-[#F7F4EC] focus:border-[#C8A45D] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[13px] text-[#AEB4C0] uppercase tracking-wider mb-2 font-bold">Assumed Karatage</label>
+                  <label className="block text-[13px] text-[#AEB4C0] uppercase tracking-wider mb-2 font-bold">Purity</label>
                   <select
                     value={karat}
                     onChange={(e) => setKarat(e.target.value)}
                     className="w-full bg-[#11141A] border border-[rgba(255,255,255,0.08)] rounded p-2.5 text-xs text-[#F7F4EC] focus:border-[#C8A45D] focus:outline-none"
                   >
                     {Object.keys(KARAT_FACTORS).map((k) => (
-                      <option key={k} value={k}>{k} ({(KARAT_FACTORS[k] * 100).toFixed(1)}% pure)</option>
+                      <option key={k} value={k}>{purityLabel(k)} &middot; {(KARAT_FACTORS[k] * 100).toFixed(1)}% pure</option>
                     ))}
                   </select>
                 </div>
@@ -440,11 +454,11 @@ export default function WorkflowsView({
                 <div className="grid grid-cols-2 gap-4 text-xs">
                   <div>
                     <span className="text-[#AEB4C0] uppercase text-xs">Melt Value</span>
-                    <p className="text-xl font-bold text-[#F7F4EC]">${calcMeltValue.toLocaleString()}</p>
+                    <p className="text-xl font-bold text-[#F7F4EC]">{money(calcMeltValue)}</p>
                   </div>
                   <div className="text-right">
                     <span className="text-[#AEB4C0] uppercase text-xs">Indicative Offer Range</span>
-                    <p className="text-xl font-bold text-[#E3C27A]">${calcMinOffer.toLocaleString()} – ${calcMaxOffer.toLocaleString()}</p>
+                    <p className="text-xl font-bold text-[#E3C27A]">{money(calcMinOffer)} – {money(calcMaxOffer)}</p>
                   </div>
                 </div>
               </div>
@@ -461,12 +475,12 @@ export default function WorkflowsView({
                   {
                     id: 'Insured Mail-In',
                     title: 'Secure Insured Mail-In Package',
-                    desc: 'We mail you an armored, tamper-evident packing container with prepaid next-day delivery labels and automatic insurance (up to $150,000 per shipment).'
+                    desc: `We mail you an armored, tamper-evident packing container with prepaid next-day delivery labels and automatic insurance (up to ${money(500000, { decimals: 0 })} per shipment).`
                   },
                   {
                     id: 'Secure Pickup',
                     title: 'Direct Armored Courier Pickup',
-                    desc: 'Scheduled physical retrieval by our certified security associates (only available in NYC, Chicago, Zurich, London, and Miami metro areas).'
+                    desc: 'Scheduled physical retrieval by our certified security associates (available in Kuala Lumpur, Selangor, Penang and Johor Bahru).'
                   },
                   {
                     id: 'Store Visit',
@@ -499,7 +513,7 @@ export default function WorkflowsView({
               <div className="bg-[#11141A] border border-[rgba(255,255,255,0.06)] rounded-lg p-5 space-y-4 text-xs">
                 <div className="flex justify-between border-b border-white/5 pb-2">
                   <span className="text-[#AEB4C0]">Maximum Loan Principal:</span>
-                  <span className="font-bold text-[#F7F4EC]">${Math.round(calcMinOffer * 0.75).toLocaleString()}</span>
+                  <span className="font-bold text-[#F7F4EC]">{money(Math.round(calcMinOffer * 0.75))}</span>
                 </div>
                 <div className="flex justify-between border-b border-white/5 pb-2">
                   <span className="text-[#AEB4C0]">Fixed Monthly finance fee:</span>
@@ -578,7 +592,7 @@ export default function WorkflowsView({
                 <input
                   type="text"
                   required
-                  placeholder="123 Financial Row, Manhattan, NY"
+                  placeholder="No. 12, Jalan Ampang, 50450 Kuala Lumpur"
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   className="w-full bg-[#11141A] border border-[rgba(255,255,255,0.08)] rounded p-2 text-xs text-[#F7F4EC]"
@@ -629,11 +643,11 @@ export default function WorkflowsView({
                 </div>
                 <div className="flex justify-between">
                   <span>Tested Purity:</span>
-                  <span className="font-bold text-[#F7F4EC]">{karat} ({((KARAT_FACTORS[karat] || 0.75)*100).toFixed(0)}% gold)</span>
+                  <span className="font-bold text-[#F7F4EC]">{purityLabel(karat)} &middot; {((KARAT_FACTORS[karat] || 0.75)*100).toFixed(1)}% gold</span>
                 </div>
                 <div className="flex justify-between pt-2 border-t border-[rgba(255,255,255,0.05)] text-[#E3C27A] font-bold">
                   <span>Estimated Valuation:</span>
-                  <span>${calcMinOffer.toLocaleString()} – ${calcMaxOffer.toLocaleString()} USD</span>
+                  <span>{money(calcMinOffer)} – {money(calcMaxOffer)}</span>
                 </div>
               </div>
 
@@ -708,23 +722,35 @@ export default function WorkflowsView({
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[13px] text-[#AEB4C0] uppercase tracking-wider mb-2 font-bold font-bold">Weight Estimate (g)</label>
+                  <label className="block text-[13px] text-[#AEB4C0] uppercase tracking-wider mb-2 font-bold">Total Weight <span className="inline-flex ml-2 gap-1 normal-case">
+                      {(['g', 'oz'] as const).map((u) => (
+                        <button key={u} type="button" onClick={() => setWeightUnit(u)}
+                          className={`px-1.5 rounded text-[11px] cursor-pointer ${getWeightUnit() === u ? 'bg-[#C8A45D] text-black' : 'text-[#AEB4C0] border border-white/10'}`}>
+                          {u}
+                        </button>
+                      ))}
+                    </span></label>
                   <input
                     type="number"
-                    value={weight || ''}
-                    onChange={(e) => setWeight(Math.max(0.1, parseFloat(e.target.value) || 0))}
+                    step="any"
+                    value={weight ? (getWeightUnit() === 'oz' ? Number((weight / GRAMS_PER_TROY_OZ).toFixed(3)) : weight) : ''}
+                    onChange={(e) => {
+                      const typed = parseFloat(e.target.value) || 0;
+                      const grams = getWeightUnit() === 'oz' ? typed * GRAMS_PER_TROY_OZ : typed;
+                      setWeight(Math.max(0.1, Number(grams.toFixed(3))));
+                    }}
                     className="w-full bg-[#11141A] border border-[rgba(255,255,255,0.08)] rounded p-2.5 text-xs text-[#F7F4EC]"
                   />
                 </div>
                 <div>
-                  <label className="block text-[13px] text-[#AEB4C0] uppercase tracking-wider mb-2 font-bold font-bold">Expected Karatage</label>
+                  <label className="block text-[13px] text-[#AEB4C0] uppercase tracking-wider mb-2 font-bold font-bold">Expected Purity</label>
                   <select
                     value={karat}
                     onChange={(e) => setKarat(e.target.value)}
                     className="w-full bg-[#11141A] border border-[rgba(255,255,255,0.08)] rounded p-2.5 text-xs text-[#F7F4EC]"
                   >
                     {Object.keys(KARAT_FACTORS).map((k) => (
-                      <option key={k} value={k}>{k}</option>
+                      <option key={k} value={k}>{purityLabel(k)}</option>
                     ))}
                   </select>
                 </div>
@@ -737,7 +763,7 @@ export default function WorkflowsView({
               <div>
                 <label className="block text-[13px] text-[#AEB4C0] uppercase tracking-wider mb-2 font-bold">Laboratory Location</label>
                 <div className="space-y-2">
-                  {['NYC Manhattan Safe Vault', 'Zurich Central Laboratory', 'Chicago Loop Deposit Lobby'].map((loc) => (
+                  {['Malaysia Vault - Kuala Lumpur', 'Malaysia Vault - Penang', 'Malaysia Vault - Johor Bahru'].map((loc) => (
                     <button
                       key={loc}
                       onClick={() => setLocation(loc)}

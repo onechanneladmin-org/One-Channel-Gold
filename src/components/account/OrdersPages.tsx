@@ -22,6 +22,8 @@ import {
   type StoreOrder,
   type StoreOrderItem,
 } from '@/services/orderService';
+import { money as siteMoney } from '@/components/shared/CurrencyFormat';
+import { SITE_CURRENCY } from '@/adapters/Constants';
 
 const TABS = [
   { to: '/my-orders', label: 'Orders' },
@@ -38,7 +40,7 @@ const VARIANT_META: Record<OrdersListVariant, { title: string; empty: string; fi
 };
 
 function money(value?: number) {
-  return `$${(Number(value) || 0).toFixed(2)}`;
+  return siteMoney(Number(value) || 0);
 }
 
 function formatDate(value?: string, withTime = false) {
@@ -171,6 +173,21 @@ export function OrdersListPage({
   const [certificateOrder, setCertificateOrder] = useState<StoreOrder | null>(null);
   const [certificateLoadingId, setCertificateLoadingId] = useState<string | null>(null);
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
+  // Order history filters (meeting 2026-12-10): by date and by value.
+  const [dateFrom, setDateFrom] = useState('');
+  const [dateTo, setDateTo] = useState('');
+  const [minTotal, setMinTotal] = useState('');
+  const [maxTotal, setMaxTotal] = useState('');
+  const filtersActive = Boolean(dateFrom || dateTo || minTotal || maxTotal);
+  const visibleOrders = orders.filter((order) => {
+    const created = order.created ? new Date(order.created) : null;
+    if (dateFrom && (!created || created < new Date(`${dateFrom}T00:00:00`))) return false;
+    if (dateTo && (!created || created > new Date(`${dateTo}T23:59:59`))) return false;
+    const total = Number(order.orderTotal) || 0;
+    if (minTotal && total < Number(minTotal)) return false;
+    if (maxTotal && total > Number(maxTotal)) return false;
+    return true;
+  });
 
   useEffect(() => {
     if (!user?.token) return;
@@ -334,15 +351,46 @@ export function OrdersListPage({
         </div>
       }
     >
+      <div className="mb-4 bg-[#171A21] rounded-2xl border border-white/10 p-4 grid grid-cols-2 md:grid-cols-5 gap-3 items-end">
+        <label className="text-xs text-[#AEB4C0] font-semibold">
+          From date
+          <input type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)}
+            className="mt-1 w-full h-10 px-2 rounded-lg border border-white/10 bg-[#11141A] text-white text-sm" />
+        </label>
+        <label className="text-xs text-[#AEB4C0] font-semibold">
+          To date
+          <input type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)}
+            className="mt-1 w-full h-10 px-2 rounded-lg border border-white/10 bg-[#11141A] text-white text-sm" />
+        </label>
+        <label className="text-xs text-[#AEB4C0] font-semibold">
+          Min total ({SITE_CURRENCY.symbol})
+          <input type="number" min="0" value={minTotal} onChange={(e) => setMinTotal(e.target.value)}
+            className="mt-1 w-full h-10 px-2 rounded-lg border border-white/10 bg-[#11141A] text-white text-sm" />
+        </label>
+        <label className="text-xs text-[#AEB4C0] font-semibold">
+          Max total ({SITE_CURRENCY.symbol})
+          <input type="number" min="0" value={maxTotal} onChange={(e) => setMaxTotal(e.target.value)}
+            className="mt-1 w-full h-10 px-2 rounded-lg border border-white/10 bg-[#11141A] text-white text-sm" />
+        </label>
+        <div className="flex items-center justify-between gap-2 col-span-2 md:col-span-1">
+          <span className="text-xs text-[#AEB4C0]">{visibleOrders.length} of {orders.length} orders</span>
+          {filtersActive && (
+            <button type="button" onClick={() => { setDateFrom(''); setDateTo(''); setMinTotal(''); setMaxTotal(''); }}
+              className="text-xs font-bold text-[#C8A45D] cursor-pointer">
+              Clear
+            </button>
+          )}
+        </div>
+      </div>
       <div className="bg-[#171A21] rounded-2xl border border-white/10 overflow-hidden">
         {loading ? (
           <div className="p-16 text-center text-[#AEB4C0]">Loading orders…</div>
         ) : error ? (
           <div className="p-8 text-red-400 text-sm">{error}</div>
-        ) : orders.length === 0 ? (
+        ) : visibleOrders.length === 0 ? (
           <div className="p-12 text-center">
             <Package className="w-10 h-10 text-[#C8A45D] mx-auto mb-3" />
-            <p className="text-[#AEB4C0]">{meta.empty}</p>
+            <p className="text-[#AEB4C0]">{filtersActive && orders.length ? 'No orders match these filters.' : meta.empty}</p>
           </div>
         ) : (
           <>
@@ -358,7 +406,7 @@ export function OrdersListPage({
                   </tr>
                 </thead>
                 <tbody>
-                  {orders.map((order) => {
+                  {visibleOrders.map((order) => {
                     const itemCount = order.items?.length || 0;
                     const canExpand = itemCount > 1;
                     const expanded = Boolean(expandedIds[order.orderId || '']);
@@ -432,7 +480,7 @@ export function OrdersListPage({
             </div>
 
             <div className="md:hidden p-4 space-y-4">
-              {orders.map((order) => (
+              {visibleOrders.map((order) => (
                 <div key={order.orderId} className="rounded-xl p-4 border border-white/10">
                   <div className="flex justify-between gap-3 mb-2">
                     <button type="button" onClick={() => router.push(`/orders/${encodeURIComponent(String(order.orderId || ''))}`)} className="text-[#C8A45D] font-semibold cursor-pointer">

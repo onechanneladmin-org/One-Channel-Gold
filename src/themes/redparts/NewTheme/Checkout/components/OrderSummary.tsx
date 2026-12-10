@@ -1,4 +1,5 @@
 import { Truck } from "lucide-react";
+import { money } from '@/components/shared/CurrencyFormat';
 
 interface CartItem {
   sku?: string;
@@ -106,20 +107,20 @@ export default function OrderSummary({
                     <span className="text-[13px] font-semibold text-gray-900">
                       {item.total !== item.original__Total && item.original__Total && (
                         <span className="text-gray-400 line-through mr-1">
-                          ${(parseFloat(String(item.original__Total)) || 0).toFixed(2)}
+                          {money((parseFloat(String(item.original__Total)) || 0))}
                         </span>
                       )}
-                      ${(parseFloat(String(item.price)) || 0).toFixed(2)}
+                      {money((parseFloat(String(item.price)) || 0))}
                     </span>
                   </div>
                   {/* Show tax and shipping if available */}
                   {(item.tax !== undefined || item.totalShipping !== undefined || (item.extraCharges && Object.keys(item.extraCharges).length > 0)) && (
                     <div className="flex flex-wrap gap-2 mt-1 text-[11px] text-gray-600">
                       {item.tax !== undefined && item.tax > 0 && (
-                        <span>Tax: ${(item.tax || 0).toFixed(2)}</span>
+                        <span>Tax: {money((item.tax || 0))}</span>
                       )}
                       {item.totalShipping !== undefined && item.totalShipping > 0 && (
-                        <span>Ship: ${(item.totalShipping || 0).toFixed(2)}</span>
+                        <span>Ship: {money((item.totalShipping || 0))}</span>
                       )}
                       {item.extraCharges &&
                         Object.keys(item.extraCharges).length > 0 && (
@@ -156,7 +157,7 @@ export default function OrderSummary({
             Subtotal ({itemsCount} items)
           </span>
           <span className="text-black font-medium">
-            ${subtotal.toFixed(2)}
+            {money(subtotal)}
           </span>
         </div>
         <div className="flex justify-between text-[14px]">
@@ -166,13 +167,13 @@ export default function OrderSummary({
               shipping === 0 ? "text-green-600" : "text-black"
             }`}
           >
-            {shipping === 0 ? "FREE" : `$${shipping.toFixed(2)}`}
+            {shipping === 0 ? "FREE" : money(shipping)}
           </span>
         </div>
         <div className="flex justify-between text-[14px]">
           <span className="text-gray-600">Estimated Tax</span>
           <span className="text-black font-medium">
-            ${tax.toFixed(2)}
+            {money(tax)}
           </span>
         </div>
         {paymentMethod === "paybyaffirm" && affirmExtraPercentage > 0 && (
@@ -181,7 +182,7 @@ export default function OrderSummary({
               Affirm Charges ({`${(affirmExtraPercentage * 100).toFixed(0)}%`} extra):
             </span>
             <span className="text-black font-medium">
-              ${(subtotal * affirmExtraPercentage).toFixed(2)}
+              {money((subtotal * affirmExtraPercentage))}
             </span>
           </div>
         )}
@@ -191,7 +192,7 @@ export default function OrderSummary({
               Payment processing fee{squareExtraPercentage > 0 ? ` (${squareExtraPercentage}%)` : ""}:
             </span>
             <span className="text-black font-medium">
-              ${squareFees.toFixed(2)}
+              {money(squareFees)}
             </span>
           </div>
         )}
@@ -250,13 +251,13 @@ export default function OrderSummary({
       <div className="flex justify-between mb-4">
         <span className="font-bold text-black text-[18px]">Total</span>
         <span className="font-bold text-[#f21f1f] text-[24px]">
-          ${total.toFixed(2)}
+          {money(total)}
         </span>
       </div>
 
       {/* {shipping > 0 && (
         <div className="bg-blue-50 border-l-4 border-blue-400 p-3 rounded text-[13px] text-blue-800">
-          Add ${(99 - subtotal).toFixed(2)} more to qualify for FREE shipping!
+          Add {money((99 - subtotal))} more to qualify for FREE shipping!
         </div>
       )}
 

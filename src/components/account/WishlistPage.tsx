@@ -12,6 +12,7 @@ import {
   type SavedProduct,
 } from '@/services/wishlistService';
 import type { Product } from '@/types';
+import { money } from '@/components/shared/CurrencyFormat';
 
 export default function WishlistPage({
   onNotify,
@@ -127,7 +128,7 @@ export default function WishlistPage({
                 <div className="flex-1 min-w-0">
                   <p className="text-xs uppercase text-[#AEB4C0]">{product.brand}</p>
                   <p className="font-bold text-[#F7F4EC] truncate">{product.title || product.name || sku}</p>
-                  <p className="text-[#E3C27A] font-bold mt-1">${Number(product.price || 0).toLocaleString()}</p>
+                  <p className="text-[#E3C27A] font-bold mt-1">{money(Number(product.price || 0))}</p>
                 </div>
                 <div className="flex gap-2">
                   <button

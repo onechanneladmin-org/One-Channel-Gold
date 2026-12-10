@@ -19,7 +19,7 @@ let cache: { at: number; data: GoldPricePayload } | null = null;
 const CACHE_MS = 60_000;
 
 async function fetchLiveSpot(): Promise<GoldPricePayload | null> {
-  const res = await fetch('https://api.goldprice.dev/v1/prices?symbol=XAU-USD-SPOT', {
+  const res = await fetch('https://api.goldprice.dev/v1/prices?symbol=XAU-MYR-SPOT', {
     headers: { Accept: 'application/json' },
     next: { revalidate: 0 },
   });
@@ -42,7 +42,7 @@ async function fetchLiveSpot(): Promise<GoldPricePayload | null> {
     price,
     previousPrice,
     changePercent,
-    currency: 'USD',
+    currency: 'MYR',
     unit: 'troy_ounce',
     source: 'goldprice.dev',
     updatedAt: row?.computed_at || new Date().toISOString(),
@@ -55,7 +55,7 @@ function fallbackPayload(): GoldPricePayload {
     price: DEMO_SPOT_PRICE_OUNCE,
     previousPrice: null,
     changePercent: 0.18,
-    currency: 'USD',
+    currency: 'MYR',
     unit: 'troy_ounce',
     source: 'demo',
     updatedAt: new Date().toISOString(),

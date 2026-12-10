@@ -6,6 +6,9 @@ import {
 } from 'lucide-react';
 import { DEMO_SPOT_PRICE_OUNCE } from '../data/mockData';
 import HeaderSearch from '@/components/HeaderSearch';
+import { money } from '@/components/shared/CurrencyFormat';
+import { SITE_CURRENCY } from '@/adapters/Constants';
+import { getWeightUnit, setWeightUnit, pricePerUnit, unitLabel } from '@/lib/weightUnit';
 
 interface NavigationProps {
   currentTab: string;
@@ -96,10 +99,27 @@ export default function Navigation({
     change == null
       ? null
       : `${change >= 0 ? '+' : ''}${change.toFixed(2)}%`;
-  const priceLabel = `$${spot.price.toLocaleString('en-US', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })}`;
+  // Malaysia quotes gold per gram in ringgit; the visitor can switch to ounces.
+  const weightUnit = getWeightUnit();
+  const priceLabel = `${money(pricePerUnit(spot.price, weightUnit))}/${unitLabel(weightUnit)}`;
+  const pairLabel = `XAU/${SITE_CURRENCY.code}`;
+  const localeSwitch = (
+    <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
+      {(['g', 'oz'] as const).map((u) => (
+        <button
+          key={u}
+          type="button"
+          onClick={() => setWeightUnit(u)}
+          className={`px-2 py-0.5 rounded text-[12px] font-semibold cursor-pointer transition-colors ${
+            weightUnit === u ? 'bg-[#C5A059] text-black' : 'text-[#9CA3AF] hover:text-white'
+          }`}
+          aria-pressed={weightUnit === u}
+        >
+          {u}
+        </button>
+      ))}
+    </div>
+  );
   const statusLabel = `${spot.live ? 'LIVE' : 'DEMO'} · Updated ${formatRelativeAge(spot.updatedAt)}`;
 
   const navItems = [
@@ -176,7 +196,10 @@ export default function Navigation({
 
           {/* Right: price ticker + search + Sign In + CTA */}
           <div className="flex items-center gap-3 md:gap-4 shrink-0">
-            {/* XAU/USD ticker — live spot */}
+            {/* Currency (RM/USD) and weight (g/oz) selection */}
+            <div className="hidden lg:block">{localeSwitch}</div>
+
+            {/* Spot ticker — live spot in the selected currency and unit */}
             <button
               type="button"
               onClick={() => handleNavClick('prices')}
@@ -184,7 +207,7 @@ export default function Navigation({
               title="View gold prices"
             >
               <div className="flex items-center gap-2">
-                <span className="text-sm text-[#9CA3AF] font-medium">XAU/USD</span>
+                <span className="text-sm text-[#9CA3AF] font-medium">{pairLabel}</span>
                 <span className="text-[15px] font-bold text-[#C5A059] tracking-tight tabular-nums">
                   {priceLabel}
                 </span>
@@ -354,8 +377,9 @@ export default function Navigation({
           <div className="mb-5 p-4 bg-[#111] rounded-xl border border-white/[0.06]">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-[#9CA3AF]">XAU/USD</p>
+                <p className="text-sm text-[#9CA3AF]">{pairLabel}</p>
                 <p className="text-[18px] font-bold text-[#C5A059] tabular-nums">{priceLabel}</p>
+                <div className="mt-2">{localeSwitch}</div>
               </div>
               {changeLabel && (
                 <span

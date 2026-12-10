@@ -7,12 +7,10 @@ import {
   type StoreOrder,
   type StoreOrderAddress,
 } from '@/services/orderService';
+import { money as siteMoney } from '@/components/shared/CurrencyFormat';
 
-function money(n?: number) {
-  return `$${(Number(n) || 0).toLocaleString(undefined, {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })}`;
+function money(value?: number) {
+  return siteMoney(Number(value) || 0);
 }
 
 function fmtDate(v?: string | null) {

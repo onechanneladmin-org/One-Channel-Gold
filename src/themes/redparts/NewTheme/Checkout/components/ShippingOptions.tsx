@@ -1,4 +1,5 @@
 import { AlertTriangle } from "lucide-react";
+import { money } from '@/components/shared/CurrencyFormat';
 
 interface ShippingRate {
   service: string;
@@ -168,7 +169,7 @@ export default function ShippingOptions({
                         )}
                       </div>
                       <div className="font-bold text-gray-900">
-                        ${rate.rate?.toFixed(2)}
+                        {money(rate.rate ?? 0)}
                       </div>
                     </label>
                   );

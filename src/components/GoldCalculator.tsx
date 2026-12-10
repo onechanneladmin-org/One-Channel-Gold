@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Info, Calculator, ArrowRight } from 'lucide-react';
-import { DEMO_SPOT_PRICE_GRAM, KARAT_FACTORS } from '../data/mockData';
+import { DEMO_SPOT_PRICE_GRAM, KARAT_FACTORS, purityLabel } from '../data/mockData';
+import { money } from '@/components/shared/CurrencyFormat';
 
 interface GoldCalculatorProps {
   onEstimateAction?: (estimate: any) => void;
@@ -133,7 +134,7 @@ export default function GoldCalculator({
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="sm:col-span-2">
               <label className="block text-sm font-bold text-[#AEB4C0] uppercase tracking-widest mb-3">
-                Total Metal Mass
+                Total Weight
               </label>
               <input
                 type="number"
@@ -163,7 +164,7 @@ export default function GoldCalculator({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-bold text-[#AEB4C0] uppercase tracking-widest mb-3">
-                Stated Karatage
+                Purity
               </label>
               <select
                 value={karat}
@@ -172,7 +173,7 @@ export default function GoldCalculator({
               >
                 {Object.keys(KARAT_FACTORS).map((k) => (
                   <option key={k} value={k}>
-                    {k} ({(KARAT_FACTORS[k] * 100).toFixed(1)}% pure)
+                    {purityLabel(k)} &middot; {(KARAT_FACTORS[k] * 100).toFixed(1)}% pure
                   </option>
                 ))}
               </select>
@@ -202,7 +203,7 @@ export default function GoldCalculator({
             <Info className="w-5 h-5 text-[#C8A45D] shrink-0 mt-0.5" />
             <p className="text-sm text-[#AEB4C0]/90 leading-relaxed">
               Melt computations are based on dynamic Spot price of{' '}
-              <strong className="text-[#F7F4EC]">${DEMO_SPOT_PRICE_GRAM.toFixed(2)}/g</strong> for fine
+              <strong className="text-[#F7F4EC]">{money(DEMO_SPOT_PRICE_GRAM)}/g</strong> for fine
               24K gold. Refinement deduction represents typical melting, slagging, and administrative fees.
             </p>
           </div>
@@ -227,7 +228,7 @@ export default function GoldCalculator({
                   Estimated Melt Value
                 </p>
                 <p className="text-2xl md:text-3xl font-semibold text-[#F7F4EC] tracking-tight">
-                  ${meltValue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                  {money(meltValue)}
                 </p>
               </div>
 
@@ -236,7 +237,7 @@ export default function GoldCalculator({
                   1CA Indicative Payout Range
                 </p>
                 <p className="text-3xl md:text-4xl font-light text-[#E3C27A] tracking-tight">
-                  ${offerMin.toLocaleString()} &ndash; ${offerMax.toLocaleString()}
+                  {money(offerMin)} &ndash; {money(offerMax)}
                 </p>
                 <span className="text-sm uppercase tracking-widest bg-[#2F9D70]/10 text-[#2F9D70] font-bold px-3 py-1 rounded-md mt-4 inline-block">
                   92-98% melt conversion

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import type { DeliveryType } from "../Checkout";
 import ShippingOptions from "./ShippingOptions";
-import { stateOptions } from "@src/utils/Constants";
+import { stateOptions, MALAYSIA_CITIES, stateFromPostcode } from "@src/utils/Constants";
 import Locations from "@src/themes/default/CheckOut/Locations";
 
 interface ShippingFormData {
@@ -143,7 +143,7 @@ export default function ShippingForm({
       city: address.city || "",
       postalCode: address.postalCode || "",
       region: address.region || "",
-      country: address.country || "USA",
+      country: address.country || "Malaysia",
       isDefault: false,
     };
 
@@ -241,7 +241,7 @@ export default function ShippingForm({
         city: updatedBillingForm.city.trim() || "",
         postalCode: updatedBillingForm.zipCode.trim() || "",
         region: updatedBillingForm.state || "",
-        country: "USA",
+        country: "Malaysia",
         isDefault: false,
       };
       onBillingAddressChange(billingAddressData);
@@ -347,7 +347,7 @@ export default function ShippingForm({
           city: formData.city,
           postalCode: formData.zipCode,
           region: formData.state,
-          country: "USA",
+          country: "Malaysia",
           isDefault: false,
         };
 
@@ -418,7 +418,7 @@ export default function ShippingForm({
         city: billingForm.city.trim() || "",
         postalCode: billingForm.zipCode.trim() || "",
         region: billingForm.state || "",
-        country: "USA",
+        country: "Malaysia",
         isDefault: false,
       };
       
@@ -556,8 +556,8 @@ export default function ShippingForm({
                 handleChange("phone", value);
               }}
               className={fieldClass}
-              placeholder="10-digit phone number"
-              title="Phone number must be exactly 10 digits"
+              placeholder="Mobile number, e.g. 0123456789"
+              title="Malaysian phone number, 9 to 11 digits"
             />
           </div>
         </div>
@@ -596,7 +596,13 @@ export default function ShippingForm({
               onChange={(e) => handleChange("city", e.target.value)}
               className={fieldClass}
               placeholder="City"
+              list="my-city-options"
             />
+            <datalist id="my-city-options">
+              {(MALAYSIA_CITIES[formData.state] || Object.values(MALAYSIA_CITIES).flat()).map((c) => (
+                <option key={c} value={c} />
+              ))}
+            </datalist>
           </div>
           <div className="col-span-1 sm:col-span-2">
             <label className={labelClass}>State *</label>
@@ -615,18 +621,23 @@ export default function ShippingForm({
             </select>
           </div>
           <div className="col-span-1 sm:col-span-1">
-            <label className={labelClass}>ZIP *</label>
+            <label className={labelClass}>Postcode *</label>
             <input
               type="text"
               required
               value={formData.zipCode}
               onChange={(e) => {
                 const value = e.target.value.replace(/\D/g, "").slice(0, 5);
-                handleChange("zipCode", value);
+                const guessedState = stateFromPostcode(value);
+                if (guessedState && !formData.state) {
+                  onFormChange({ ...formData, zipCode: value, state: guessedState });
+                } else {
+                  handleChange("zipCode", value);
+                }
               }}
               maxLength={5}
               className={fieldClass}
-              placeholder="ZIP"
+              placeholder="Postcode"
             />
           </div>
         </div>
@@ -730,7 +741,7 @@ export default function ShippingForm({
                     </select>
                   </div>
                   <div className="col-span-1 sm:col-span-1">
-                    <label className={labelClass}>ZIP *</label>
+                    <label className={labelClass}>Postcode *</label>
                     <input
                       type="text"
                       required={!formData.billingAddressSame}
@@ -741,7 +752,7 @@ export default function ShippingForm({
                       }}
                       maxLength={5}
                       className={fieldClass}
-                      placeholder="ZIP"
+                      placeholder="Postcode"
                     />
                   </div>
                 </div>
@@ -829,7 +840,7 @@ export default function ShippingForm({
                       city: formData.city,
                       postalCode: formData.zipCode,
                       region: formData.state,
-                      country: "USA",
+                      country: "Malaysia",
                       isDefault: false,
                     }
                   : shippingAddress

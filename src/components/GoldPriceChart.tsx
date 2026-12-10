@@ -6,7 +6,12 @@ import {
   DEMO_SPOT_PRICE_OUNCE,
   GOLD_PRICE_HISTORY_7D,
   GOLD_PRICE_HISTORY_30D,
+  demoGoldHistory,
+  KARAT_FACTORS,
+  purityLabel,
 } from '../data/mockData';
+import { money } from '@/components/shared/CurrencyFormat';
+import { getWeightUnit, pricePerUnit, unitLabel } from '@/lib/weightUnit';
 
 type ChartPoint = {
   day: string;
@@ -43,8 +48,19 @@ const FALLBACK: GoldHistoryPayload = {
   series30d: GOLD_PRICE_HISTORY_30D,
 };
 
+type Timeframe = '7d' | '30d' | '3M' | '6M' | '1Y' | '2Y' | '3Y';
+const TIMEFRAMES: { id: Timeframe; label: string }[] = [
+  { id: '7d', label: '7 Days' },
+  { id: '30d', label: '30 Days' },
+  { id: '3M', label: '3 Months' },
+  { id: '6M', label: '6 Months' },
+  { id: '1Y', label: '1 Year' },
+  { id: '2Y', label: '2 Years' },
+  { id: '3Y', label: '3 Years' },
+];
+
 export default function GoldPriceChart() {
-  const [timeframe, setTimeframe] = useState<'7d' | '30d'>('7d');
+  const [timeframe, setTimeframe] = useState<Timeframe>('7d');
   const [hoverIndex, setHoverIndex] = useState<number | null>(null);
   const [feed, setFeed] = useState<GoldHistoryPayload>(FALLBACK);
   const [loading, setLoading] = useState(true);
@@ -76,7 +92,13 @@ export default function GoldPriceChart() {
     };
   }, []);
 
-  const data = timeframe === '7d' ? feed.series7d : feed.series30d;
+  const isLongRange = timeframe !== '7d' && timeframe !== '30d';
+  const data: ChartPoint[] =
+    timeframe === '7d'
+      ? feed.series7d
+      : timeframe === '30d'
+        ? feed.series30d
+        : demoGoldHistory(timeframe, feed.spotOz);
 
   const width = 640;
   const height = 240;
@@ -98,7 +120,7 @@ export default function GoldPriceChart() {
         x,
         y,
         price: d.price,
-        label: timeframe === '30d' ? d.date || d.day : d.day,
+        label: timeframe === '7d' ? d.day : d.date || d.day,
       };
     });
 
@@ -132,7 +154,7 @@ export default function GoldPriceChart() {
   }, [data, timeframe, chartWidth, chartHeight]);
 
   const changeUp = feed.dailyChange >= 0;
-  const changeLabel = `${changeUp ? '+' : ''}$${Math.abs(feed.dailyChange).toFixed(2)} (${changeUp ? '+' : ''}${feed.dailyChangePercent.toFixed(2)}%)`;
+  const changeLabel = `${changeUp ? '+' : '-'}${money(Math.abs(feed.dailyChange))} (${changeUp ? '+' : ''}${feed.dailyChangePercent.toFixed(2)}%)`;
   const spreadLabel =
     feed.spreadPercent != null
       ? `${feed.spreadPercent.toFixed(2)}% (${feed.spreadPercent <= 0.2 ? 'Tight' : 'Wide'})`
@@ -150,36 +172,27 @@ export default function GoldPriceChart() {
         <div>
           <div className="flex items-center gap-1.5 text-sm text-[#C8A45D] uppercase tracking-widest font-extrabold mb-1">
             <TrendingUp className="w-3.5 h-3.5" />
-            <span>Market Feed{feed.live ? ' · Live' : ' · Demo'}</span>
+            <span>Market Feed{isLongRange ? ' · Indicative history' : feed.live ? ' · Live' : ' · Demo'}</span>
           </div>
           <h3 className="text-lg font-bold text-[#F7F4EC]">Interactive Gold Spot Rate</h3>
         </div>
 
-        <div className="flex gap-1 p-1 bg-[#080A0D] border border-white/10 rounded-sm">
-          <button
-            type="button"
-            onClick={() => {
-              setTimeframe('7d');
-              setHoverIndex(null);
-            }}
-            className={`px-3 py-1.5 text-[13px] font-bold uppercase tracking-widest rounded-sm transition-all cursor-pointer ${
-              timeframe === '7d' ? 'bg-[#C8A45D]/10 text-[#E3C27A]' : 'text-[#AEB4C0] hover:text-[#F7F4EC]'
-            }`}
-          >
-            7-Day Spot
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setTimeframe('30d');
-              setHoverIndex(null);
-            }}
-            className={`px-3 py-1.5 text-[13px] font-bold uppercase tracking-widest rounded-sm transition-all cursor-pointer ${
-              timeframe === '30d' ? 'bg-[#C8A45D]/10 text-[#E3C27A]' : 'text-[#AEB4C0] hover:text-[#F7F4EC]'
-            }`}
-          >
-            30-Day Spot
-          </button>
+        <div className="flex flex-wrap gap-1 p-1 bg-[#080A0D] border border-white/10 rounded-sm">
+          {TIMEFRAMES.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => {
+                setTimeframe(t.id);
+                setHoverIndex(null);
+              }}
+              className={`px-3 py-1.5 text-[13px] font-bold uppercase tracking-widest rounded-sm transition-all cursor-pointer ${
+                timeframe === t.id ? 'bg-[#C8A45D]/10 text-[#E3C27A]' : 'text-[#AEB4C0] hover:text-[#F7F4EC]'
+              }`}
+            >
+              {t.label}
+            </button>
+          ))}
         </div>
       </div>
 
@@ -187,12 +200,12 @@ export default function GoldPriceChart() {
         <div className="space-y-1">
           <span className="text-[13px] text-[#AEB4C0] uppercase tracking-wider block">Spot Rate (oz)</span>
           <span className="text-xl font-bold text-[#F7F4EC] tabular-nums">
-            ${feed.spotOz.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+            {money(feed.spotOz)}
           </span>
         </div>
         <div className="space-y-1 border-l border-[rgba(255,255,255,0.06)] pl-4">
           <span className="text-[13px] text-[#AEB4C0] uppercase tracking-wider block">Spot Rate (g)</span>
-          <span className="text-xl font-bold text-[#F7F4EC] tabular-nums">${feed.spotGram.toFixed(2)}</span>
+          <span className="text-xl font-bold text-[#F7F4EC] tabular-nums">{money(feed.spotGram)}</span>
         </div>
         <div className="space-y-1 border-l border-[rgba(255,255,255,0.06)] pl-4">
           <span className="text-[13px] text-[#AEB4C0] uppercase tracking-wider block">Daily Change</span>
@@ -242,7 +255,7 @@ export default function GoldPriceChart() {
               <circle
                 cx={c.x}
                 cy={c.y}
-                r={hoverIndex === i ? 6 : timeframe === '30d' ? 2.5 : 3.5}
+                r={hoverIndex === i ? 6 : timeframe === '7d' ? 3.5 : 2.5}
                 fill={hoverIndex === i ? '#E3C27A' : '#C8A45D'}
                 stroke="#171A21"
                 strokeWidth={1.5}
@@ -252,7 +265,8 @@ export default function GoldPriceChart() {
           ))}
 
           {coords.map((c, i) => {
-            if (timeframe === '30d' && i % 4 !== 0 && i !== coords.length - 1) return null;
+            const every = Math.max(1, Math.ceil(coords.length / 8));
+            if (timeframe !== '7d' && i % every !== 0 && i !== coords.length - 1) return null;
             return (
               <text
                 key={i}
@@ -270,13 +284,13 @@ export default function GoldPriceChart() {
           })}
 
           <text x={width - paddingX + 10} y={paddingY + 4} fill="#AEB4C0" fontSize="9" fontWeight="bold">
-            ${Math.round(maxPrice)}
+            {money(pricePerUnit(maxPrice, getWeightUnit()), { decimals: getWeightUnit() === 'g' ? 2 : 0 })}
           </text>
           <text x={width - paddingX + 10} y={paddingY + chartHeight / 2 + 4} fill="#AEB4C0" fontSize="9" fontWeight="bold">
-            ${Math.round(minPrice + priceRange / 2)}
+            {money(pricePerUnit(minPrice + priceRange / 2, getWeightUnit()), { decimals: getWeightUnit() === 'g' ? 2 : 0 })}
           </text>
           <text x={width - paddingX + 10} y={height - paddingY + 4} fill="#AEB4C0" fontSize="9" fontWeight="bold">
-            ${Math.round(minPrice)}
+            {money(pricePerUnit(minPrice, getWeightUnit()), { decimals: getWeightUnit() === 'g' ? 2 : 0 })}
           </text>
         </svg>
 
@@ -291,29 +305,19 @@ export default function GoldPriceChart() {
           >
             <p className="text-xs uppercase tracking-wider text-[#AEB4C0]">{coords[hoverIndex].label}</p>
             <p className="font-bold text-[#F7F4EC]">
-              ${coords[hoverIndex].price.toLocaleString('en-US', { minimumFractionDigits: 2 })}/oz
+              {money(pricePerUnit(coords[hoverIndex].price, getWeightUnit()))}/{unitLabel()}
             </p>
           </div>
         )}
       </div>
 
       <div className="grid grid-cols-3 gap-4 border-t border-[rgba(255,255,255,0.05)] pt-6 text-sm text-center">
-        <div>
-          <span className="text-[#AEB4C0] uppercase text-[13px] block">24K Spot/g</span>
-          <p className="text-lg font-bold text-[#F7F4EC] tabular-nums">${feed.spotGram.toFixed(2)} USD</p>
-        </div>
-        <div>
-          <span className="text-[#AEB4C0] uppercase text-[13px] block">18K Spot/g</span>
-          <p className="text-lg font-bold text-[#F7F4EC] tabular-nums">
-            ${(feed.spotGram * 0.75).toFixed(2)} USD
-          </p>
-        </div>
-        <div>
-          <span className="text-[#AEB4C0] uppercase text-[13px] block">14K Spot/g</span>
-          <p className="text-lg font-bold text-[#F7F4EC] tabular-nums">
-            ${(feed.spotGram * 0.585).toFixed(2)} USD
-          </p>
-        </div>
+        {(['24K', '22K', '18K'] as const).map((k) => (
+          <div key={k}>
+            <span className="text-[#AEB4C0] uppercase text-[13px] block">{purityLabel(k)} /g</span>
+            <p className="text-lg font-bold text-[#F7F4EC] tabular-nums">{money(feed.spotGram * KARAT_FACTORS[k])}</p>
+          </div>
+        ))}
       </div>
 
       <div className="grid grid-cols-2 gap-3">

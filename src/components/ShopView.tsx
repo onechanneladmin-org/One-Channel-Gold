@@ -9,6 +9,8 @@ import { addProductToCart } from '@/store/cartSlice';
 import { productSearch, fetchCategories } from '@/services/productService';
 import { mapApiProductToProduct } from '@/utils/mapProduct';
 import type { CatalogCategory } from '@/types/apiProduct';
+import { money } from '@/components/shared/CurrencyFormat';
+import { KARAT_FACTORS, purityLabel } from '@/data/mockData';
 
 interface ShopViewProps {
   wishlist: string[];
@@ -523,11 +525,9 @@ export default function ShopView({
                   className="w-full bg-[#11141A] border border-white/10 rounded p-2.5 text-sm text-[#F7F4EC] focus:outline-none"
                 >
                   <option value="all">All Purities</option>
-                  <option value="24K">24K</option>
-                  <option value="22K">22K</option>
-                  <option value="18K">18K</option>
-                  <option value="14K">14K</option>
-                  <option value="925">Sterling (925)</option>
+                  {Object.keys(KARAT_FACTORS).map((k) => (
+                    <option key={k} value={k}>{purityLabel(k)}</option>
+                  ))}
                 </select>
               </div>
 
@@ -570,7 +570,7 @@ export default function ShopView({
                 <div className="flex justify-between">
                   <label className="text-[13px] uppercase tracking-wider text-[#AEB4C0] font-bold">Max Price</label>
                   <span className="text-sm font-bold text-[#C8A45D]">
-                    {priceDraft >= PRICE_CEILING ? 'Any' : `$${priceDraft.toLocaleString()}`}
+                    {priceDraft >= PRICE_CEILING ? 'Any' : money(priceDraft, { decimals: 0 })}
                   </span>
                 </div>
                 <input
@@ -585,8 +585,8 @@ export default function ShopView({
                   className="w-full accent-[#C8A45D] cursor-pointer"
                 />
                 <div className="flex justify-between text-[10px] text-[#6B7280]">
-                  <span>$50</span>
-                  <span>${PRICE_CEILING.toLocaleString()}</span>
+                  <span>{money(50, { decimals: 0 })}</span>
+                  <span>{money(PRICE_CEILING, { decimals: 0 })}</span>
                 </div>
               </div>
 
@@ -713,7 +713,7 @@ export default function ShopView({
                           <div>
                             <span className="text-sm text-[#AEB4C0] uppercase">Melt price index</span>
                             <p className="text-lg font-black text-[#E3C27A]">
-                              ${product.price.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+                              {money(product.price)}
                             </p>
                           </div>
                           <div className="flex gap-1.5">

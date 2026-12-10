@@ -10,9 +10,10 @@ import {
   isInvoicePaid,
   type B2bInvoice,
 } from '@/services/invoiceService';
+import { money as siteMoney } from '@/components/shared/CurrencyFormat';
 
 function money(value?: number) {
-  return `$${(Number(value) || 0).toFixed(2)}`;
+  return siteMoney(Number(value) || 0);
 }
 
 function formatDate(value?: string) {

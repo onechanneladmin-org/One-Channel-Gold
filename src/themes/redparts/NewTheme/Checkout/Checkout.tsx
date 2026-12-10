@@ -119,7 +119,7 @@ export default function Checkout({
     city: "",
     state: "",
     zipCode: "",
-    country: "United States",
+    country: "Malaysia",
     billingAddressSame: true,
     orderComments: "",
   });
@@ -417,7 +417,7 @@ export default function Checkout({
         city: billingAddress?.city || "",
         state: billingAddress?.region || "",
         zipcode: billingAddress?.postalCode || "",
-        country: "USA",
+        country: "Malaysia",
       },
       email: shippingForm.email || authUser?.emailId || "",
     };
@@ -433,7 +433,7 @@ export default function Checkout({
         city: shippingAddress?.city || "",
         state: shippingAddress?.region || "",
         zipcode: shippingAddress?.postalCode || "",
-        country: "USA",
+        country: "Malaysia",
       },
       email: shippingForm.email || authUser?.emailId || "",
     };
@@ -590,7 +590,7 @@ export default function Checkout({
     const customer = {
       firstName: shippingForm?.firstName || "",
       lastName: shippingForm?.lastName || "",
-      phone: (shippingForm?.phone || "").replace(/\D/g, "").slice(0, 10) || undefined,
+      phone: (shippingForm?.phone || "").replace(/\D/g, "").slice(0, 11) || undefined,
       email: shippingForm?.email || authUser?.emailId || "",
       address: {
         street1: shippingForm?.address || shippingAddress?.line1 || shippingAddress?.address1 || "",
@@ -896,12 +896,12 @@ export default function Checkout({
 
     // Remove all non-digit characters and check length
     const phoneDigits = shippingForm.phone.replace(/\D/g, "");
-    if (phoneDigits.length !== 10) {
+    if (phoneDigits.length < 9 || phoneDigits.length > 11) {
       showToastMessage(
         toastRef,
         "error",
         "",
-        "Phone number must be exactly 10 digits."
+        "Enter a valid Malaysian phone number (9 to 11 digits)."
       );
       return;
     }
@@ -916,7 +916,7 @@ export default function Checkout({
       city: shippingForm.city,
       postalCode: shippingForm.zipCode,
       region: shippingForm.state,
-      country: "USA",
+      country: "Malaysia",
       isDefault: false,
     };
 
@@ -1063,14 +1063,14 @@ export default function Checkout({
       errors.push("Shipping postal code is required.");
     if (!shippingForm.email) errors.push("Email is required.");
     
-    // Validate phone number - must be exactly 10 digits
+    // Validate phone number - Malaysian numbers have 9 to 11 digits
     if (!shippingForm.phone) {
       errors.push("Phone number is required.");
     } else {
       // Remove all non-digit characters and check length
       const phoneDigits = shippingForm.phone.replace(/\D/g, "");
-      if (phoneDigits.length !== 10) {
-        errors.push("Phone number must be exactly 10 digits.");
+      if (phoneDigits.length < 9 || phoneDigits.length > 11) {
+        errors.push("Enter a valid Malaysian phone number (9 to 11 digits).");
       }
     }
 

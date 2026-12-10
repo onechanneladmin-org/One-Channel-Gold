@@ -20,6 +20,7 @@ import { GetCompaniesData, userHasB2BAccess } from "@SharedLibrary/Auth/loginfun
 import { useAppSelector } from "@/store/hooks";
 import { showToastMessage } from "@SharedLibrary/utils/Utils";
 import type { ShippingFormData } from "./ShippingForm";
+import { money } from '@/components/shared/CurrencyFormat';
 
 interface PaymentFormData {
   cardNumber: string;
@@ -169,9 +170,9 @@ export default function PaymentForm({
   const paymentOptions = [
     // Credit card - Always available (either Square or manual entry)
     {
-      label: "Credit card",
+      label: "Credit / Debit card",
       value: false,
-      description: "",
+      description: "Visa, Mastercard",
       icon: "card",
       showCardLogos: true,
       available: true,
@@ -225,7 +226,36 @@ export default function PaymentForm({
         },
       ]
       : []),
+    // Malaysian payment methods (meeting 2026-12-10). Shown now; they take payments once
+    // OneGold's merchant accounts are connected on the backend.
+    {
+      label: "ToyyibPay (FPX online banking)",
+      value: "toyyibpay",
+      description: "",
+      icon: "toyyibpay",
+      available: true,
+    },
+    {
+      label: "Touch 'n Go eWallet",
+      value: "tng",
+      description: "",
+      icon: "tng",
+      available: true,
+    },
+    {
+      label: "Alipay",
+      value: "alipay",
+      description: "",
+      icon: "alipay",
+      available: true,
+    },
   ].filter((option) => option.available);
+
+  const pendingGatewayMethods: Record<string, string> = {
+    toyyibpay: "ToyyibPay",
+    tng: "Touch 'n Go eWallet",
+    alipay: "Alipay",
+  };
 
   // Handle Affirm payment
   const handleAffirmPayment = () => {
@@ -536,19 +566,19 @@ export default function PaymentForm({
           <div className="flex justify-between text-[13px]">
             <span className="text-gray-600">Subtotal:</span>
             <span className="font-medium">
-              ${orderSubTotal?.toFixed(2) || "0.00"}
+              {money(orderSubTotal || 0)}
             </span>
           </div>
           <div className="flex justify-between text-[13px]">
             <span className="text-gray-600">Shipping:</span>
             <span className="font-medium">
-              ${orderShipping?.toFixed(2) || "0.00"}
+              {money(orderShipping || 0)}
             </span>
           </div>
           <div className="flex justify-between text-[13px]">
             <span className="text-gray-600">Tax:</span>
             <span className="font-medium">
-              ${orderTotalTax?.toFixed(2) || "0.00"}
+              {money(orderTotalTax || 0)}
             </span>
           </div>
           {paymentMethod === "paybyaffirm" && affirmExtraPercentage > 0 && (
@@ -557,13 +587,13 @@ export default function PaymentForm({
                 Affirm Charges ({affirmExtraPercentage * 100}% extra):
               </span>
               <span className="font-medium">
-                ${((orderSubTotal || 0) * affirmExtraPercentage).toFixed(2)}
+                {money(((orderSubTotal || 0) * affirmExtraPercentage))}
               </span>
             </div>
           )}
           <div className="flex justify-between text-[16px] font-bold pt-2 border-t border-gray-300">
             <span>Total:</span>
-            <span className="text-[#f21f1f]">${total.toFixed(2)}</span>
+            <span className="text-[#f21f1f]">{money(total)}</span>
           </div>
         </div>
       </div>
@@ -646,11 +676,8 @@ export default function PaymentForm({
                               <span className="text-[10px] font-bold text-orange-600 bg-orange-100 px-1.5 py-0.5 rounded">
                                 MC
                               </span>
-                              <span className="text-[10px] font-bold text-blue-700 bg-blue-100 px-1.5 py-0.5 rounded">
-                                AMEX
-                              </span>
-                              <span className="text-[10px] text-gray-600">
-                                +4
+                              <span className="text-[10px] font-bold text-gray-700 bg-gray-100 px-1.5 py-0.5 rounded">
+                                DEBIT
                               </span>
                             </div>
                           )}
@@ -675,6 +702,13 @@ export default function PaymentForm({
                       </div>
                     </div>
                   </label>
+
+                  {isSelected && typeof option.value === "string" && pendingGatewayMethods[option.value] && (
+                    <div className="px-4 pb-4 pt-0 text-[14px] text-gray-700">
+                      {pendingGatewayMethods[option.value]} will be available once OneGold&apos;s merchant
+                      account is connected. Please choose Credit / Debit card to complete this order today.
+                    </div>
+                  )}
 
                   {/* Google Pay Payment - Show when Google Pay is selected */}
                   {isSelected &&
@@ -943,7 +977,7 @@ export default function PaymentForm({
           <div className="bg-blue-50 border-l-4 border-blue-400 p-4 rounded">
             <p className="text-[14px] text-blue-800">
               Payment should be settled as per the terms agreed by company and
-              you! You have got <b>${b2bCreditLeft?.toFixed(2) || 0} credit</b>{" "}
+              you! You have got <b>{money(b2bCreditLeft || 0)} credit</b>{" "}
               left to purchase.
             </p>
             {b2bCreditLeft === 0 && (

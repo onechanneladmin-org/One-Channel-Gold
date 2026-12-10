@@ -133,7 +133,7 @@ export default function Footer({ setCurrentTab, onShowNotification }: FooterProp
             © {currentYear} OneGold. All rights reserved.
           </p>
           <div className="flex items-center gap-4">
-            {['X', 'LinkedIn', 'Instagram'].map((social) => (
+            {['TikTok', 'Instagram'].map((social) => (
               <button
                 key={social}
                 className="text-[13px] text-[#6B7280] hover:text-white transition-colors cursor-pointer"

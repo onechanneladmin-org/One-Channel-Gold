@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from 'react';
 import { Loader2, Package, Search } from 'lucide-react';
 import { trackOrder, type StoreOrder } from '@/services/orderService';
+import { money } from '@/components/shared/CurrencyFormat';
 
 export default function TrackOrderPage() {
   const [email, setEmail] = useState('');
@@ -68,7 +69,7 @@ export default function TrackOrderPage() {
           </div>
           <p className="text-sm text-[#AEB4C0]">Status: {order.status || 'processing'}</p>
           <p className="text-sm font-bold text-[#E3C27A]">
-            Total: ${Number(order.orderTotal || 0).toFixed(2)}
+            Total: {money(Number(order.orderTotal || 0))}
           </p>
           <ul className="space-y-2 pt-2">
             {(order.items || []).map((item, idx) => (

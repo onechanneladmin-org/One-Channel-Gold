@@ -11,6 +11,9 @@ import { getProductBySlug } from '@/services/productService';
 import { mapApiProductToProduct, getProductImages } from '@/utils/mapProduct';
 import type { Product } from '@/types';
 import type { ApiProduct } from '@/types/apiProduct';
+import { money } from '@/components/shared/CurrencyFormat';
+import ItemCertificate from '@/components/ItemCertificate';
+import { purityLabel } from '@/data/mockData';
 
 interface ProductDetailsPageProps {
   slug: string;
@@ -185,13 +188,13 @@ export default function ProductDetailsPage({ slug, onShowNotification }: Product
                   <div>
                     <span className="text-[13px] uppercase tracking-wider text-[#AEB4C0]">Stated Purity</span>
                     <p className="text-base font-bold text-[#F7F4EC]">
-                      {[product.karat, product.purity].filter(Boolean).join(' / ')}
+                      {[product.karat ? purityLabel(product.karat) : null, product.purity].filter(Boolean).join(' / ')}
                     </p>
                   </div>
                 )}
                 {product.weight > 0 && (
                   <div>
-                    <span className="text-[13px] uppercase tracking-wider text-[#AEB4C0]">Net Metal Weight</span>
+                    <span className="text-[13px] uppercase tracking-wider text-[#AEB4C0]">Total Weight</span>
                     <p className="text-base font-bold text-[#F7F4EC]">{product.weight} grams</p>
                   </div>
                 )}
@@ -207,12 +210,6 @@ export default function ProductDetailsPage({ slug, onShowNotification }: Product
                     <p className="text-base font-bold text-[#F7F4EC]">{product.size}</p>
                   </div>
                 )}
-                {product.certificateNumber && (
-                  <div>
-                    <span className="text-[13px] uppercase tracking-wider text-[#AEB4C0]">Certificate</span>
-                    <p className="text-base font-mono text-[#E3C27A] font-bold">{product.certificateNumber}</p>
-                  </div>
-                )}
                 {(product.sku || product.osku) && (
                   <div>
                     <span className="text-[13px] uppercase tracking-wider text-[#AEB4C0]">SKU</span>
@@ -225,6 +222,8 @@ export default function ProductDetailsPage({ slug, onShowNotification }: Product
                 </div>
               </div>
             </div>
+
+            <ItemCertificate product={product} />
 
             <ul className="space-y-2 text-[13px] text-[#9CA3AF]">
               {[
@@ -244,7 +243,7 @@ export default function ProductDetailsPage({ slug, onShowNotification }: Product
             <div>
               <span className="text-[13px] text-[#AEB4C0] uppercase tracking-wider">Melt Price Index</span>
               <p className="text-4xl font-black text-[#E3C27A] mt-1">
-                ${product.price.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+                {money(product.price)}
               </p>
             </div>
 

@@ -10,6 +10,8 @@ import {
   INITIAL_DOCUMENTS, INITIAL_STORAGE, DEMO_SPOT_PRICE_OUNCE
 } from '../data/mockData';
 import { PawnLoan, SellGoldOffer, ServiceOrder, DocumentRecord, StorageRecord } from '../types';
+import { money } from '@/components/shared/CurrencyFormat';
+import { auctionTimeline, UNPAID_MONTHS_BEFORE_WAITING, WAITING_PERIOD_MONTHS } from '@/lib/islamicAuction';
 
 interface PortalDashboardProps {
   userSession: any;
@@ -180,11 +182,11 @@ export default function PortalDashboard({
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div className="bg-[#11141A] p-4 rounded border border-white/5 space-y-1">
                   <span className="text-xs uppercase tracking-wider text-[#AEB4C0] font-bold block">Pawn Collateral Pledged</span>
-                  <p className="text-lg font-black text-[#F7F4EC]">${pawnLoans.reduce((acc, l) => l.status === 'Active' ? acc + l.collateralValue : acc, 0).toLocaleString()}</p>
+                  <p className="text-lg font-black text-[#F7F4EC]">{money(pawnLoans.reduce((acc, l) => l.status === 'Active' ? acc + l.collateralValue : acc, 0))}</p>
                 </div>
                 <div className="bg-[#11141A] p-4 rounded border border-white/5 space-y-1">
                   <span className="text-xs uppercase tracking-wider text-[#AEB4C0] font-bold block">Secure Custody Storage</span>
-                  <p className="text-lg font-black text-[#F7F4EC]">${storageItems.reduce((acc, l) => acc + l.insuranceValue, 0).toLocaleString()}</p>
+                  <p className="text-lg font-black text-[#F7F4EC]">{money(storageItems.reduce((acc, l) => acc + l.insuranceValue, 0))}</p>
                 </div>
                 <div className="bg-[#11141A] p-4 rounded border border-white/5 space-y-1">
                   <span className="text-xs uppercase tracking-wider text-[#AEB4C0] font-bold block">Active Gold Quotes</span>
@@ -192,7 +194,7 @@ export default function PortalDashboard({
                 </div>
                 <div className="bg-[#11141A] p-4 rounded border border-white/5 space-y-1">
                   <span className="text-xs uppercase tracking-wider text-[#AEB4C0] font-bold block">Placed bids value</span>
-                  <p className="text-lg font-black text-[#F7F4EC]">${Object.values(bidsPlaced).reduce((acc, v) => acc + v, 0).toLocaleString()}</p>
+                  <p className="text-lg font-black text-[#F7F4EC]">{money(Object.values(bidsPlaced).reduce((acc, v) => acc + v, 0))}</p>
                 </div>
               </div>
 
@@ -208,7 +210,7 @@ export default function PortalDashboard({
                         <p className="font-bold text-[#F7F4EC]">{loan.itemName}</p>
                         <div className="flex justify-between text-sm text-[#AEB4C0]">
                           <span>Repayment Liability:</span>
-                          <span className="font-bold text-[#E3C27A]">${loan.redemptionAmount.toLocaleString()}</span>
+                          <span className="font-bold text-[#E3C27A]">{money(loan.redemptionAmount)}</span>
                         </div>
                         <button
                           onClick={() => triggerRepayment(loan)}
@@ -271,7 +273,7 @@ export default function PortalDashboard({
                         </div>
                       </div>
                       <div className="text-right">
-                        <p className="font-black text-[#E3C27A]">${Number(item.price || 0).toLocaleString()}</p>
+                        <p className="font-black text-[#E3C27A]">{money(Number(item.price || 0))}</p>
                         <span className="text-xs uppercase bg-[#2F9D70]/10 text-[#2F9D70] font-bold px-1.5 py-0.5 rounded mt-1 inline-block">
                           Insured Transit
                         </span>
@@ -298,7 +300,7 @@ export default function PortalDashboard({
                       {sale.trackingNumber && <p className="text-xs font-mono text-[#E3C27A] mt-1">Tracking ID: {sale.trackingNumber}</p>}
                     </div>
                     <div className="text-right">
-                      <p className="font-black text-[#E3C27A]">${sale.estimatedRangeMin.toLocaleString()} – ${sale.estimatedRangeMax.toLocaleString()}</p>
+                      <p className="font-black text-[#E3C27A]">{money(sale.estimatedRangeMin)} – {money(sale.estimatedRangeMax)}</p>
                       <span className="text-xs uppercase bg-white/5 text-[#C8A45D] font-bold px-1.5 py-0.5 rounded mt-1 inline-block">
                         {sale.status}
                       </span>
@@ -326,7 +328,15 @@ export default function PortalDashboard({
                         </span>
                       </div>
                       <p className="font-bold text-[#F7F4EC]">{loan.itemName}</p>
-                      <p className="text-[13px] text-[#AEB4C0]/70">Pledge Date: {loan.dateIssued} • Principal: ${loan.principal.toLocaleString()} • APR: {loan.apr}%</p>
+                      <p className="text-[13px] text-[#AEB4C0]/70">Pledge Date: {loan.dateIssued} • Principal: {money(loan.principal)} • APR: {loan.apr}%</p>
+                      {loan.status !== 'Redeemed' && (() => {
+                        const t = auctionTimeline(loan.dateIssued);
+                        return (
+                          <p className="text-[12px] text-[#AEB4C0]/70">
+                            If unpaid: {UNPAID_MONTHS_BEFORE_WAITING} months → waiting period from {t.waitingFromLabel} ({WAITING_PERIOD_MONTHS} months) → auction only from <span className="text-[#E3C27A] font-semibold">{t.auctionFromLabel}</span>
+                          </p>
+                        );
+                      })()}
                     </div>
                     
                     <div className="text-right w-full sm:w-auto flex justify-between sm:flex-col items-baseline sm:items-end gap-2">
@@ -334,7 +344,7 @@ export default function PortalDashboard({
                         <>
                           <div>
                             <span className="text-xs text-[#AEB4C0] uppercase block">Redemption Amount</span>
-                            <p className="font-black text-[#E3C27A] text-lg">${loan.redemptionAmount.toLocaleString()}</p>
+                            <p className="font-black text-[#E3C27A] text-lg">{money(loan.redemptionAmount)}</p>
                           </div>
                           <button
                             onClick={() => triggerRepayment(loan)}
@@ -374,7 +384,7 @@ export default function PortalDashboard({
                         <span className="text-xs text-[#2F9D70] uppercase font-bold block">Bid Active</span>
                         <p className="font-bold text-[#F7F4EC]">{id}</p>
                       </div>
-                      <p className="font-black text-[#E3C27A]">${bidsPlaced[id].toLocaleString()}</p>
+                      <p className="font-black text-[#E3C27A]">{money(bidsPlaced[id])}</p>
                     </div>
                   ))}
                 </div>
@@ -446,7 +456,7 @@ export default function PortalDashboard({
                       <p className="text-[13px] text-[#AEB4C0]/60">Vault: {item.vaultLocation} • Bin: {item.binNumber}</p>
                     </div>
                     <div className="text-right">
-                      <p className="font-black text-[#F7F4EC]">${item.insuranceValue.toLocaleString()}</p>
+                      <p className="font-black text-[#F7F4EC]">{money(item.insuranceValue)}</p>
                       <span className="text-xs uppercase tracking-wider text-[#2F9D70] font-bold mt-1 inline-block">
                         100% INSURED
                       </span>
@@ -474,7 +484,7 @@ export default function PortalDashboard({
                     </div>
                     <div className="text-right">
                       <p className={`font-bold ${p.amount > 0 ? 'text-[#2F9D70]' : 'text-[#AEB4C0]'}`}>
-                        {p.amount > 0 ? `+$${p.amount.toLocaleString()}` : `-$${Math.abs(p.amount).toLocaleString()}`}
+                        {money(p.amount, { signed: true })}
                       </p>
                       <span className="text-xs text-[#AEB4C0]/60 uppercase font-semibold">{p.status}</span>
                     </div>
@@ -524,7 +534,7 @@ export default function PortalDashboard({
               <h3 className="text-sm font-bold text-[#F7F4EC] uppercase">Client Inbox Alerts</h3>
               <div className="space-y-2.5 text-xs">
                 {[
-                  { title: 'Outbid Notification: Lot #4092', text: 'Another institutional bidder placed $3,450.00 on GIA Diamond Ring. Trigger proxy bid to secure leader status.', date: '3 mins ago', alert: true },
+                  { title: 'Outbid Notification: Lot #4092', text: `Another institutional bidder placed ${money(21890)} on GIA Diamond Ring. Trigger proxy bid to secure leader status.`, date: '3 mins ago', alert: true },
                   { title: 'Pawn Grace Period Trigger', text: 'Loan LN-003841 is currently in grace status. Repay principal to avoid structural auction liquidation steps.', date: '1 day ago', alert: true },
                   { title: 'Assay Certificate Ready', text: 'XRF Metallurgical report DOC-1120 is fully computed and signed inside the OneChannelAdmin folder.', date: '1 week ago', alert: false }
                 ].map((n, idx) => (
@@ -563,7 +573,7 @@ export default function PortalDashboard({
                   <span className="font-semibold text-[#F7F4EC]">Multi-Factor Authentication Active (1CA Auth)</span>
                 </div>
                 <p className="text-[13px] leading-relaxed">
-                  Your identity documents are securely locked in cold storage inside 1CA folder partitions. Any transaction over $5,000 mandates automated biometrics or SMS hardware token verification.
+                  Your identity documents are securely locked in cold storage inside 1CA folder partitions. Any transaction over {money(20000, { decimals: 0 })} mandates automated biometrics or SMS hardware token verification.
                 </p>
               </div>
             </div>
@@ -588,7 +598,7 @@ export default function PortalDashboard({
               <div className="p-4 bg-[#11141A] rounded border border-white/5 space-y-2">
                 <div className="flex justify-between">
                   <span>Outstanding Principal:</span>
-                  <span className="font-bold text-[#F7F4EC]">${paymentTargetLoan.principal.toLocaleString()}</span>
+                  <span className="font-bold text-[#F7F4EC]">{money(paymentTargetLoan.principal)}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Finance Fee Charges:</span>
@@ -596,7 +606,7 @@ export default function PortalDashboard({
                 </div>
                 <div className="flex justify-between pt-2 border-t border-white/5 font-bold text-[#E3C27A] text-sm">
                   <span>Total Due Today:</span>
-                  <span>${paymentTargetLoan.redemptionAmount.toLocaleString()} USD</span>
+                  <span>{money(paymentTargetLoan.redemptionAmount)}</span>
                 </div>
               </div>
 

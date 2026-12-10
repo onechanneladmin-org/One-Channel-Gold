@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ShieldCheck, Server, Key, Eye, HelpCircle, FileSpreadsheet, Lock, RefreshCcw, Send, CheckCircle } from 'lucide-react';
 import { StorageRecord } from '../types';
 import { INITIAL_STORAGE, DEMO_SPOT_PRICE_GRAM } from '../data/mockData';
+import { money } from '@/components/shared/CurrencyFormat';
 
 interface WholesaleAndStorageProps {
   onShowNotification?: (msg: string, type?: 'success' | 'info' | 'error') => void;
@@ -85,7 +86,7 @@ export default function WholesaleAndStorage({ onShowNotification }: WholesaleAnd
                     <td className="font-semibold text-[#F7F4EC]">{item.itemName}</td>
                     <td className="text-sm">{item.vaultLocation}</td>
                     <td className="font-mono text-[13px]">{item.binNumber} / {item.sealNumber}</td>
-                    <td className="font-bold text-[#F7F4EC]">${item.insuranceValue.toLocaleString()}</td>
+                    <td className="font-bold text-[#F7F4EC]">{money(item.insuranceValue)}</td>
                     <td>
                       <span className={`px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider ${
                         item.status === 'Secured' ? 'bg-[#2F9D70]/10 text-[#2F9D70]' : 'bg-white/10 text-[#AEB4C0]'
@@ -188,7 +189,7 @@ export default function WholesaleAndStorage({ onShowNotification }: WholesaleAnd
                 <div className="bg-[#171A21] p-4 rounded font-mono text-xs max-w-sm mx-auto text-left space-y-1 border border-white/5 text-[#AEB4C0]">
                   <p className="text-[13px] text-[#C8A45D] font-bold uppercase">1CA Spot Contract lock</p>
                   <p>Target Mass: <span>{b2bWeightGrams.toLocaleString()} grams fine gold</span></p>
-                  <p>Spot-Locked Rate: <span className="font-bold text-[#E3C27A]">${b2bLockedPrice.toLocaleString()} USD</span></p>
+                  <p>Spot-Locked Rate: <span className="font-bold text-[#E3C27A]">{money(b2bLockedPrice)}</span></p>
                   <p>Deal Code: <span>1CA-B2B-{Math.floor(Math.random() * 90000 + 10000)}</span></p>
                 </div>
                 
@@ -255,7 +256,7 @@ export default function WholesaleAndStorage({ onShowNotification }: WholesaleAnd
                 <div className="p-4 bg-[#11141A] border border-[rgba(255,255,255,0.04)] rounded flex justify-between items-center text-xs">
                   <div>
                     <span className="text-[#AEB4C0] block text-xs uppercase">Spot-indexed Quote Estimate</span>
-                    <p className="text-xl font-bold text-[#E3C27A]">${calculateB2BOffer().toLocaleString()} USD</p>
+                    <p className="text-xl font-bold text-[#E3C27A]">{money(calculateB2BOffer())}</p>
                   </div>
                   <button
                     type="submit"

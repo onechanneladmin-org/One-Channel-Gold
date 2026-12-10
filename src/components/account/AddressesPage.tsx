@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { MapPin, Pencil, Plus, Trash2, X } from 'lucide-react';
 import { AccountLayout } from '@/components/account/AccountLayout';
 import { useAppSelector } from '@/store/hooks';
-import { stateOptions } from '@/adapters/Constants';
+import { stateOptions, stateFromPostcode } from '@/adapters/Constants';
 import {
   addAddress,
   addressFromSaved,
@@ -23,11 +23,14 @@ type FormErrors = Partial<Record<keyof AddressFormData, string>>;
 function validateForm(form: AddressFormData): FormErrors {
   const errors: FormErrors = {};
   if (!form.fullname.trim()) errors.fullname = 'Full name is required';
-  if (form.phone.replace(/\D/g, '').length !== 10) errors.phone = 'Enter a 10-digit phone number';
+  {
+    const digits = form.phone.replace(/\D/g, '').length;
+    if (digits < 9 || digits > 11) errors.phone = 'Enter a Malaysian phone number (9 to 11 digits)';
+  }
   if (!form.line1.trim()) errors.line1 = 'Street address is required';
   if (!form.city.trim()) errors.city = 'City is required';
   if (!form.region.trim()) errors.region = 'State is required';
-  if (!/^\d{5}$/.test(form.postalCode.trim())) errors.postalCode = 'Enter a 5-digit ZIP code';
+  if (!/^\d{5}$/.test(form.postalCode.trim())) errors.postalCode = 'Enter a 5-digit postcode';
   return errors;
 }
 
@@ -106,7 +109,7 @@ export default function AddressesPage({
       phone: form.phone.trim(),
       postalCode: form.postalCode.trim(),
       region: form.region,
-      country: 'USA',
+      country: 'Malaysia',
       isDefault: false,
       emailId: user.emailId || user.email,
       addressIndex: editIndex ?? undefined,
@@ -223,16 +226,17 @@ export default function AddressesPage({
               ['line1', 'Street'],
               ['line2', 'Apt / suite'],
               ['city', 'City'],
-              ['postalCode', 'ZIP'],
+              ['postalCode', 'Postcode'],
             ] as Array<[keyof AddressFormData, string]>).map(([key, label]) => (
               <div key={key}>
                 <input
                   value={form[key]}
                   onChange={(e) => {
                     let next = e.target.value;
-                    if (key === 'phone') next = next.replace(/\D/g, '').slice(0, 10);
+                    if (key === 'phone') next = next.replace(/\D/g, '').slice(0, 11);
                     if (key === 'postalCode') next = next.replace(/\D/g, '').slice(0, 5);
-                    setForm((prev) => ({ ...prev, [key]: next }));
+                    const guessed = key === 'postalCode' ? stateFromPostcode(next) : null;
+                    setForm((prev) => ({ ...prev, [key]: next, ...(guessed && !prev.region ? { region: guessed } : {}) }));
                     setErrors((prev) => ({ ...prev, [key]: undefined }));
                   }}
                   placeholder={label}

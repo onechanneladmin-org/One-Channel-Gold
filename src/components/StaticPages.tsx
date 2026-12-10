@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ShieldCheck, HelpCircle, Phone, Mail, MapPin, Building, Globe, Send, CheckCircle2, ChevronDown, ChevronUp, FileText } from 'lucide-react';
 import { FAQS } from '../data/mockData';
+import { money } from '@/components/shared/CurrencyFormat';
 
 interface StaticPagesProps {
   pageType: 'about' | 'resources' | 'faq' | 'contact' | 'security';
@@ -87,7 +88,7 @@ export default function StaticPages({ pageType }: StaticPagesProps) {
               },
               {
                 title: 'Lloyd’s Protection',
-                desc: 'All secured assets and high-value logistics transit are fully protected up to $150,000 against theft, damage, or loss.'
+                desc: `All secured assets and high-value logistics transit are fully protected up to ${money(500000, { decimals: 0 })} against theft, damage, or loss.`
               },
               {
                 title: 'AML Ledger Locking',
@@ -255,7 +256,7 @@ export default function StaticPages({ pageType }: StaticPagesProps) {
                   </div>
                   <div className="flex items-start gap-3">
                     <MapPin className="w-4 h-4 text-[#C8A45D] shrink-0" />
-                    <span>Suite 920, Financial District, Manhattan, NY 10005</span>
+                    <span>OneGold Malaysia Vault, Kuala Lumpur, Malaysia</span>
                   </div>
                 </div>
               </div>

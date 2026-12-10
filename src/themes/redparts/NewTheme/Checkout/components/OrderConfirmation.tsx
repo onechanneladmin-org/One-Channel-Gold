@@ -1,4 +1,5 @@
 import { Check } from "lucide-react";
+import { money } from '@/components/shared/CurrencyFormat';
 
 interface OrderConfirmationProps {
   orderNumber: string;
@@ -37,7 +38,7 @@ export default function OrderConfirmation({
           <div className="flex justify-between items-center mb-4 pb-4 border-b border-gray-200">
             <span className="text-gray-600">Total Amount</span>
             <span className="font-bold text-black text-[18px]">
-              ${total.toFixed(2)}
+              {money(total)}
             </span>
           </div>
           <div className="flex justify-between items-center">

@@ -13,6 +13,7 @@ import {
   selectCartStatus,
   selectCartTotals,
 } from '@/store/cartSlice';
+import { money } from '@/components/shared/CurrencyFormat';
 
 export default function CartPage() {
   const router = useRouter();
@@ -140,11 +141,11 @@ export default function CartPage() {
                   <div className="text-right">
                     {item.originalLineTotal != null && item.originalLineTotal > (item.lineTotal || 0) && (
                       <p className="text-xs text-[#9CA3AF] line-through">
-                        ${item.originalLineTotal.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+                        {money(item.originalLineTotal)}
                       </p>
                     )}
                     <p className="text-lg font-bold text-[#E3C27A]">
-                      ${(item.lineTotal ?? item.price * item.quantity).toLocaleString('en-US', { minimumFractionDigits: 2 })}
+                      {money((item.lineTotal ?? item.price * item.quantity))}
                     </p>
                   </div>
                 </div>
@@ -159,29 +160,29 @@ export default function CartPage() {
             <div className="space-y-2.5 text-[13px]">
               <div className="flex justify-between">
                 <span className="text-[#9CA3AF]">Subtotal</span>
-                <span className="text-white">${subtotal.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span>
+                <span className="text-white">{money(subtotal)}</span>
               </div>
               {discount > 0 && (
                 <div className="flex justify-between text-[#2F9D70]">
                   <span>Discount</span>
-                  <span>-${discount.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span>
+                  <span>-{money(discount)}</span>
                 </div>
               )}
               {shipping > 0 && (
                 <div className="flex justify-between">
                   <span className="text-[#9CA3AF]">Shipping</span>
-                  <span className="text-white">${shipping.toFixed(2)}</span>
+                  <span className="text-white">{money(shipping)}</span>
                 </div>
               )}
               {tax > 0 && (
                 <div className="flex justify-between">
                   <span className="text-[#9CA3AF]">Tax</span>
-                  <span className="text-white">${tax.toFixed(2)}</span>
+                  <span className="text-white">{money(tax)}</span>
                 </div>
               )}
               <div className="flex justify-between pt-3 border-t border-white/10 text-[15px] font-semibold">
                 <span className="text-white">Total</span>
-                <span className="text-[#E3C27A]">${total.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span>
+                <span className="text-[#E3C27A]">{money(total)}</span>
               </div>
             </div>
 

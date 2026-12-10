@@ -31,11 +31,13 @@ import TrackOrderPage from '@/components/account/TrackOrderPage';
 import WishlistPage from '@/components/account/WishlistPage';
 import InvoicesListPage from '@/components/account/InvoicesListPage';
 import { INITIAL_PAWN_LOANS } from '@/data/mockData';
+import { initWeightUnitFromStorage, useWeightUnit } from '@/lib/weightUnit';
 import { PawnLoan, SellGoldOffer } from '@/types';
 import { AUTH_REQUIRED_TABS, getOrderId, getProductSlug, pathToTab, tabToPath } from '@/routes';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { logoutUser, clearAuthError } from '@/store/authSlice';
 import { selectCartCount, selectCartItems } from '@/store/cartSlice';
+import { AUCTION_RULE_TEXT } from '@/lib/islamicAuction';
 
 function PageLoader() {
   return (
@@ -56,6 +58,11 @@ export default function App() {
   const orderId = getOrderId(pathname || '/');
   const cartCount = useAppSelector(selectCartCount);
   const cartItems = useAppSelector(selectCartItems);
+  // Re-render every page when the visitor switches RM/USD or grams/ounces.
+  useWeightUnit();
+  useEffect(() => {
+    initWeightUnitFromStorage();
+  }, []);
 
   const setCurrentTab = (tab: string) => {
     router.push(tabToPath(tab));
@@ -306,8 +313,8 @@ export default function App() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto text-sm text-[#AEB4C0]">
               <div className="p-5 bg-[#171A21] border border-[rgba(255,255,255,0.06)] rounded-xl space-y-2">
-                <h4 className="font-bold text-[#F7F4EC] uppercase">No Impact on credit</h4>
-                <p className="leading-relaxed">Pawn transactions are completely collateral-backed loans. Defaulting only causes asset liquidation at our auctions and will never affect credit ratings.</p>
+                <h4 className="font-bold text-[#F7F4EC] uppercase">Islamic Auction Rule</h4>
+                <p className="leading-relaxed">{AUCTION_RULE_TEXT} Pawning never affects your credit rating.</p>
               </div>
 
               <div className="p-5 bg-[#171A21] border border-[rgba(255,255,255,0.06)] rounded-xl space-y-2">
