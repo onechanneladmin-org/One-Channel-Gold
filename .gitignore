@@ -30,3 +30,6 @@ SharedLibrary/
 *.swo
 .idea/
 .vscode/
+
+# Wrangler / OpenNext local state
+.wrangler/

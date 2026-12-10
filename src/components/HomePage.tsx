@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import type { SiteSection } from '@/lib/site-kit';
+import { labels, renderHomeSections, rows, trustRowsOf, tx, type HomeBlocks } from '@/sections/content';
 import {
   ArrowRight, Play, Check, X, Shield, Lock, Fingerprint, Server,
   Eye, Gavel, HandCoins, Truck, Scale, ChevronRight, BadgeCheck, Clock, ShieldCheck,
@@ -12,6 +14,8 @@ interface HomePageProps {
   setCurrentTab: (tab: string) => void;
   setActiveWorkflow: (type: 'sell' | 'pawn' | 'appraisal' | null) => void;
   openAuth: (type: 'signin' | 'register') => void;
+  /** Published 1CA builder sections; without them the built-in page below renders. */
+  sections?: SiteSection[];
 }
 
 function FeatureIcon({ icon: Icon }: { icon: LucideIcon }) {
@@ -30,7 +34,7 @@ function FeatureIcon({ icon: Icon }: { icon: LucideIcon }) {
   );
 }
 
-export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }: HomePageProps) {
+export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth, sections }: HomePageProps) {
   const [timeframe, setTimeframe] = useState<PriceRange>('1M');
   const [buyAmount, setBuyAmount] = useState('1');
   const [loanGrams, setLoanGrams] = useState(50);
@@ -117,9 +121,9 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
     return <X className="w-4 h-4 text-[#4B5563] mx-auto" />;
   };
 
-  return (
-    <div className="animate-fade-in">
-      {/* ===== HERO ===== */}
+  // One entry per 1CA builder section (src/sections/registry.ts). Keys must never be renamed.
+  const blocks: HomeBlocks = {
+      'gold-hero': (s) => ( // ===== HERO =====
       <section className="relative overflow-hidden pt-6 pb-10 md:pt-10 md:pb-14">
         <div className="absolute top-20 right-0 w-[500px] h-[500px] bg-[#C8A45D]/[0.07] rounded-full blur-[120px] pointer-events-none" />
         <div className="absolute bottom-0 left-1/4 w-[300px] h-[300px] bg-[#C8A45D]/[0.04] rounded-full blur-[100px] pointer-events-none" />
@@ -128,20 +132,19 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center">
             <div className="space-y-7">
               <h1 className="font-serif text-[40px] sm:text-[52px] lg:text-[58px] leading-[1.08] tracking-tight text-white font-medium">
-                Buy, Sell, Pawn, and Auction{' '}
-                <span className="text-[#C8A45D]">Gold.</span>{' '}
-                <span className="text-[#C8A45D]">One Platform.</span>
+                {tx(s, 'headingLead', 'Buy, Sell, Pawn, and Auction')}{' '}
+                <span className="text-[#C8A45D]">{tx(s, 'headingAccent1', 'Gold.')}</span>{' '}
+                <span className="text-[#C8A45D]">{tx(s, 'headingAccent2', 'One Platform.')}</span>
               </h1>
               <p className="text-[16px] leading-relaxed text-[#9CA3AF] max-w-lg">
-                Trade physical gold with live market pricing, certified assaying, insured custody,
-                and gold-backed loans — all orchestrated through OneChannelAdmin.
+                {tx(s, 'text', 'Trade physical gold with live market pricing, certified assaying, insured custody, and gold-backed loans — all orchestrated through OneChannelAdmin.')}
               </p>
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <button
                   onClick={() => openAuth('register')}
                   className="inline-flex items-center gap-2 px-6 py-3 bg-[#C8A45D] hover:bg-[#E3C27A] text-[#0A0A0A] text-[14px] font-semibold rounded-lg transition-colors cursor-pointer"
                 >
-                  Get Started
+                  {tx(s, 'primaryLabel', 'Get Started')}
                   <ArrowRight className="w-4 h-4" />
                 </button>
                 <button
@@ -151,7 +154,7 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
                   <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20">
                     <Play className="w-3 h-3 fill-current ml-0.5" />
                   </span>
-                  Watch Demo
+                  {tx(s, 'secondaryLabel', 'Watch Demo')}
                 </button>
               </div>
             </div>
@@ -194,11 +197,11 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
           {/* Partner strip */}
           <div className="mt-10 md:mt-12 pt-6 border-t border-white/[0.06]">
             <p className="text-center text-sm uppercase tracking-[0.2em] text-[#6B7280] mb-6">
-              Trusted by industry leaders
+              {tx(s, 'partnersTitle', 'Trusted by industry leaders')}
             </p>
             <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4 opacity-40">
-              {['Bloomberg', 'Reuters', 'Forbes', 'LBMA', 'Kitco', 'WSJ'].map((name) => (
-                <span key={name} className="text-[15px] md:text-[17px] font-semibold tracking-wide text-white">
+              {labels(s, 'partners', 'name', ['Bloomberg', 'Reuters', 'Forbes', 'LBMA', 'Kitco', 'WSJ']).map((name, i) => (
+                <span key={i} className="text-[15px] md:text-[17px] font-semibold tracking-wide text-white">
                   {name}
                 </span>
               ))}
@@ -206,14 +209,15 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
           </div>
         </div>
       </section>
+      ),
 
-      {/* ===== GOLD PRICES ===== */}
+      'gold-prices': (s) => ( // ===== GOLD PRICES =====
       <section className="py-10 md:py-14 border-t border-white/[0.04]">
         <div className="max-w-[1500px] mx-auto px-5 md:px-8 space-y-6">
           <div className="max-w-2xl">
-            <p className="text-[12px] uppercase tracking-[0.18em] text-[#C8A45D] font-semibold mb-3">Live Market</p>
+            <p className="text-[12px] uppercase tracking-[0.18em] text-[#C8A45D] font-semibold mb-3">{tx(s, 'eyebrow', 'Live Market')}</p>
             <h2 className="font-serif text-[32px] md:text-[40px] leading-tight text-white font-medium">
-              Gold Prices You Can See and Understand.
+              {tx(s, 'heading', 'Gold Prices You Can See and Understand.')}
             </h2>
           </div>
 
@@ -277,13 +281,13 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
             <div className="lg:col-span-4 bg-[#111111] border border-white/[0.08] rounded-2xl p-5 md:p-6 flex flex-col">
               <div className="flex gap-1 p-1 bg-[#0A0A0A] rounded-lg border border-white/[0.06] mb-5">
                 <button className="flex-1 py-2 text-[12px] font-semibold rounded-md bg-[#C8A45D]/15 text-[#E3C27A] cursor-pointer">
-                  Buy Gold
+                  {tx(s, 'buyTabLabel', 'Buy Gold')}
                 </button>
                 <button
                   onClick={() => setCurrentTab('sell')}
                   className="flex-1 py-2 text-[12px] font-semibold rounded-md text-[#6B7280] hover:text-white cursor-pointer"
                 >
-                  Sell Gold
+                  {tx(s, 'sellTabLabel', 'Sell Gold')}
                 </button>
               </div>
 
@@ -326,24 +330,25 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
                 onClick={() => setCurrentTab('buy')}
                 className="mt-5 w-full py-3.5 bg-[#C8A45D] hover:bg-[#E3C27A] text-[#0A0A0A] text-[14px] font-semibold rounded-lg transition-colors cursor-pointer"
               >
-                Buy Gold
+                {tx(s, 'buttonLabel', 'Buy Gold')}
               </button>
             </div>
           </div>
         </div>
       </section>
+      ),
 
-      {/* ===== FEATURES ===== */}
+      'gold-features': (s) => ( // ===== FEATURES =====
       <section className="py-10 md:py-14 border-t border-white/[0.04]">
         <div className="max-w-[1500px] mx-auto px-5 md:px-8 space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
             <div className="max-w-2xl space-y-3">
-              <p className="text-[12px] uppercase tracking-[0.18em] text-[#C8A45D] font-semibold">Platform</p>
+              <p className="text-[12px] uppercase tracking-[0.18em] text-[#C8A45D] font-semibold">{tx(s, 'eyebrow', 'Platform')}</p>
               <h2 className="font-serif text-[32px] md:text-[40px] leading-tight text-white font-medium">
-                Every Gold Transaction. One Platform.
+                {tx(s, 'heading', 'Every Gold Transaction. One Platform.')}
               </h2>
               <p className="text-[15px] text-[#9CA3AF] leading-relaxed">
-                From bullion to jewelry, loans to auctions — everything runs on a single secure ledger.
+                {tx(s, 'text', 'From bullion to jewelry, loans to auctions — everything runs on a single secure ledger.')}
               </p>
             </div>
             <button
@@ -351,15 +356,15 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
               onClick={() => setCurrentTab('about')}
               className="inline-flex items-center gap-2 self-start lg:self-auto px-5 py-2.5 rounded-full border border-white/10 text-[13px] font-medium text-[#E3C27A] hover:border-[#C8A45D]/40 hover:bg-[#C8A45D]/10 transition-all cursor-pointer"
             >
-              Explore capabilities
+              {tx(s, 'buttonLabel', 'Explore capabilities')}
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-5">
-            {features.map((f, index) => (
+            {rows(s, 'cards', features, ['title', 'desc', 'tag']).map((f, index) => (
               <button
-                key={f.title}
+                key={index}
                 type="button"
                 onClick={() => setCurrentTab(f.tab)}
                 className="group relative text-left overflow-hidden rounded-2xl border border-white/[0.08] bg-[#101217] hover:border-[#C8A45D]/35 transition-all duration-300 cursor-pointer p-6 min-h-[210px] flex flex-col"
@@ -386,7 +391,7 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
 
                     <div className="mt-auto pt-5 flex items-center justify-between gap-3">
                       <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#E3C27A]">
-                        Learn more
+                        {tx(s, 'cardLinkLabel', 'Learn more')}
                         <ChevronRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                       </span>
                       <span className="text-[12px] tabular-nums text-[#6B7280] font-medium">
@@ -400,22 +405,23 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
           </div>
         </div>
       </section>
+      ),
 
-      {/* ===== AUCTIONS ===== */}
+      'gold-auctions': (s) => ( // ===== AUCTIONS =====
       <section className="py-10 md:py-14 border-t border-white/[0.04]">
         <div className="max-w-[1500px] mx-auto px-5 md:px-8 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <p className="text-[12px] uppercase tracking-[0.18em] text-[#C8A45D] font-semibold mb-3">Auctions</p>
+              <p className="text-[12px] uppercase tracking-[0.18em] text-[#C8A45D] font-semibold mb-3">{tx(s, 'eyebrow', 'Auctions')}</p>
               <h2 className="font-serif text-[32px] md:text-[40px] leading-tight text-white font-medium">
-                Bid on Verified Gold and Jewelry.
+                {tx(s, 'heading', 'Bid on Verified Gold and Jewelry.')}
               </h2>
             </div>
             <button
               onClick={() => setCurrentTab('auctions')}
               className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#C8A45D] hover:text-[#E3C27A] cursor-pointer"
             >
-              View all auctions <ArrowRight className="w-4 h-4" />
+              {tx(s, 'linkLabel', 'View all auctions') + ' '}<ArrowRight className="w-4 h-4" />
             </button>
           </div>
 
@@ -436,7 +442,7 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
                 <div className="p-5 space-y-3">
                   <div className="flex items-center gap-2">
                     <span className="text-[13px] uppercase tracking-wider font-semibold text-[#C8A45D] bg-[#C8A45D]/10 px-2 py-0.5 rounded">
-                      Live
+                      {tx(s, 'badgeLabel', 'Live')}
                     </span>
                     <span className="text-sm text-[#6B7280]">{lot.lotNumber}</span>
                   </div>
@@ -456,7 +462,7 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
                       onClick={() => setCurrentTab('auctions')}
                       className="px-4 py-2 bg-[#C8A45D] hover:bg-[#E3C27A] text-[#0A0A0A] text-[12px] font-semibold rounded-lg transition-colors cursor-pointer"
                     >
-                      Bid Now
+                      {tx(s, 'bidLabel', 'Bid Now')}
                     </button>
                   </div>
                 </div>
@@ -465,27 +471,27 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
           </div>
         </div>
       </section>
+      ),
 
-      {/* ===== SELL TRANSPARENCY ===== */}
+      'gold-sell': (s) => ( // ===== SELL TRANSPARENCY =====
       <section className="py-10 md:py-14 border-t border-white/[0.04]">
         <div className="max-w-[1500px] mx-auto px-5 md:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center">
             <div className="space-y-6">
-              <p className="text-[12px] uppercase tracking-[0.18em] text-[#C8A45D] font-semibold">Sell Gold</p>
+              <p className="text-[12px] uppercase tracking-[0.18em] text-[#C8A45D] font-semibold">{tx(s, 'eyebrow', 'Sell Gold')}</p>
               <h2 className="font-serif text-[32px] md:text-[40px] leading-tight text-white font-medium">
-                Sell Your Gold with Complete Transparency.
+                {tx(s, 'heading', 'Sell Your Gold with Complete Transparency.')}
               </h2>
               <p className="text-[15px] leading-relaxed text-[#9CA3AF]">
-                Know exactly what you will receive before you ship. Live spot rates, clear fees,
-                and certified assay results — no surprises at payout.
+                {tx(s, 'text', 'Know exactly what you will receive before you ship. Live spot rates, clear fees, and certified assay results — no surprises at payout.')}
               </p>
               <ul className="space-y-4">
-                {[
+                {rows(s, 'points', [
                   { title: 'Fair Market Value', desc: 'Offers tied directly to live LBMA spot pricing.' },
                   { title: 'No Hidden Fees', desc: 'See refining, shipping, and service costs upfront.' },
                   { title: 'Insured Shipping', desc: 'Free insured kits and armored pickup options.' },
-                ].map((item) => (
-                  <li key={item.title} className="flex gap-3">
+                ], ['title', 'desc']).map((item, i) => (
+                  <li key={i} className="flex gap-3">
                     <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#C8A45D]/15">
                       <Check className="w-3.5 h-3.5 text-[#C8A45D]" />
                     </span>
@@ -501,13 +507,13 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
                   onClick={() => setActiveWorkflow('sell')}
                   className="inline-flex items-center gap-2 px-6 py-3 bg-[#C8A45D] hover:bg-[#E3C27A] text-[#0A0A0A] text-[14px] font-semibold rounded-lg transition-colors cursor-pointer"
                 >
-                  Get a Quote
+                  {tx(s, 'primaryLabel', 'Get a Quote')}
                 </button>
                 <button
                   onClick={() => setCurrentTab('sell')}
                   className="inline-flex items-center gap-1.5 px-4 py-3 text-[14px] font-medium text-[#9CA3AF] hover:text-white cursor-pointer"
                 >
-                  How it works <ChevronRight className="w-4 h-4" />
+                  {tx(s, 'secondaryLabel', 'How it works') + ' '}<ChevronRight className="w-4 h-4" />
                 </button>
               </div>
             </div>
@@ -545,14 +551,15 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
           </div>
         </div>
       </section>
+      ),
 
-      {/* ===== LOANS / PAWN ===== */}
+      'gold-loans': (s) => ( // ===== LOANS / PAWN =====
       <section className="py-10 md:py-14 border-t border-white/[0.04]">
         <div className="max-w-[1500px] mx-auto px-5 md:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center">
             {/* Loan calculator */}
             <div className="bg-[#111111] border border-white/[0.08] rounded-2xl p-6 md:p-7 order-2 lg:order-1">
-              <h3 className="text-[15px] font-semibold text-white mb-5">Loan Calculator</h3>
+              <h3 className="text-[15px] font-semibold text-white mb-5">{tx(s, 'calculatorTitle', 'Loan Calculator')}</h3>
               <div className="space-y-5">
                 <div>
                   <div className="flex justify-between mb-2">
@@ -600,24 +607,23 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
                   onClick={() => setActiveWorkflow('pawn')}
                   className="w-full py-3.5 bg-[#C8A45D] hover:bg-[#E3C27A] text-[#0A0A0A] text-[14px] font-semibold rounded-lg transition-colors cursor-pointer"
                 >
-                  Start Application
+                  {tx(s, 'calculatorButtonLabel', 'Start Application')}
                 </button>
               </div>
             </div>
 
             <div className="space-y-6 order-1 lg:order-2">
-              <p className="text-[12px] uppercase tracking-[0.18em] text-[#C8A45D] font-semibold">Gold Loans</p>
+              <p className="text-[12px] uppercase tracking-[0.18em] text-[#C8A45D] font-semibold">{tx(s, 'eyebrow', 'Gold Loans')}</p>
               <h2 className="font-serif text-[32px] md:text-[40px] leading-tight text-white font-medium">
-                Use Your Gold, Keep Ownership.
+                {tx(s, 'heading', 'Use Your Gold, Keep Ownership.')}
               </h2>
               <p className="text-[15px] leading-relaxed text-[#9CA3AF]">
-                Access liquidity against your gold without selling. Your collateral is vaulted,
-                insured, and returned when you repay — no credit score required.
+                {tx(s, 'text', 'Access liquidity against your gold without selling. Your collateral is vaulted, insured, and returned when you repay — no credit score required.')}
               </p>
               <div className="flex flex-wrap gap-2">
-                {['No Credit Check', 'Up to 70% LTV', 'Flexible Terms', 'Fully Insured', 'Instant Funding'].map((tag) => (
+                {labels(s, 'tags', 'label', ['No Credit Check', 'Up to 70% LTV', 'Flexible Terms', 'Fully Insured', 'Instant Funding']).map((tag, i) => (
                   <span
-                    key={tag}
+                    key={i}
                     className="px-3 py-1.5 text-[12px] font-medium text-[#9CA3AF] border border-white/10 rounded-full"
                   >
                     {tag}
@@ -628,36 +634,37 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
                 onClick={() => setCurrentTab('pawn')}
                 className="inline-flex items-center gap-2 px-6 py-3 bg-[#C8A45D] hover:bg-[#E3C27A] text-[#0A0A0A] text-[14px] font-semibold rounded-lg transition-colors cursor-pointer"
               >
-                Get a Loan
+                {tx(s, 'buttonLabel', 'Get a Loan')}
               </button>
             </div>
           </div>
         </div>
       </section>
+      ),
 
-      {/* ===== INFRASTRUCTURE ===== */}
+      'gold-infrastructure': (s) => ( // ===== INFRASTRUCTURE =====
       <section className="py-10 md:py-14 border-t border-white/[0.04]">
         <div className="max-w-[1500px] mx-auto px-5 md:px-8 space-y-6">
           <div className="text-center max-w-2xl mx-auto space-y-3">
-            <p className="text-[12px] uppercase tracking-[0.18em] text-[#C8A45D] font-semibold">Infrastructure</p>
+            <p className="text-[12px] uppercase tracking-[0.18em] text-[#C8A45D] font-semibold">{tx(s, 'eyebrow', 'Infrastructure')}</p>
             <h2 className="font-serif text-[32px] md:text-[40px] leading-tight text-white font-medium">
-              The Gold Ecommerce Infrastructure Behind Every Transaction.
+              {tx(s, 'heading', 'The Gold Ecommerce Infrastructure Behind Every Transaction.')}
             </h2>
             <p className="text-[15px] text-[#9CA3AF]">
-              OneChannelAdmin powers pricing, custody, compliance, and settlement as a unified stack.
+              {tx(s, 'text', 'OneChannelAdmin powers pricing, custody, compliance, and settlement as a unified stack.')}
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div className="space-y-2">
-              {[
+              {rows(s, 'items', [
                 { title: 'API Integration', desc: 'REST and webhook endpoints for inventory, pricing, and settlement.' },
                 { title: 'Smart Contracts', desc: 'Programmable escrow for auctions, loans, and multi-party deals.' },
                 { title: 'Real-time Audits', desc: 'Immutable ledgers for every assay, bid, and vault movement.' },
                 { title: 'Compliance Rails', desc: 'Built-in AML, KYC, and jurisdictional reporting workflows.' },
-              ].map((item, i) => (
+              ], ['title', 'desc']).map((item, i) => (
                 <div
-                  key={item.title}
+                  key={i}
                   className={`p-5 rounded-xl border transition-colors ${
                     i === 0
                       ? 'bg-[#C8A45D]/10 border-[#C8A45D]/30'
@@ -700,14 +707,15 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
           </div>
         </div>
       </section>
+      ),
 
-      {/* ===== TRUST COMPARISON ===== */}
+      'gold-trust': (s) => ( // ===== TRUST COMPARISON =====
       <section className="py-10 md:py-14 border-t border-white/[0.04]">
         <div className="max-w-[1500px] mx-auto px-5 md:px-8 space-y-6">
           <div className="text-center max-w-2xl mx-auto space-y-3">
-            <p className="text-[12px] uppercase tracking-[0.18em] text-[#C8A45D] font-semibold">Trust</p>
+            <p className="text-[12px] uppercase tracking-[0.18em] text-[#C8A45D] font-semibold">{tx(s, 'eyebrow', 'Trust')}</p>
             <h2 className="font-serif text-[32px] md:text-[40px] leading-tight text-white font-medium">
-              Built for Trust at Every Step.
+              {tx(s, 'heading', 'Built for Trust at Every Step.')}
             </h2>
           </div>
 
@@ -715,15 +723,15 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
             <table className="w-full min-w-[640px] text-left">
               <thead>
                 <tr className="bg-[#141414] border-b border-white/[0.08]">
-                  <th className="px-5 py-4 text-[12px] uppercase tracking-wider text-[#6B7280] font-semibold">Feature</th>
-                  <th className="px-5 py-4 text-[12px] uppercase tracking-wider text-[#6B7280] font-semibold text-center">Traditional Pawn</th>
-                  <th className="px-5 py-4 text-[12px] uppercase tracking-wider text-[#6B7280] font-semibold text-center">Online Buyers</th>
-                  <th className="px-5 py-4 text-[12px] uppercase tracking-wider text-[#C8A45D] font-semibold text-center bg-[#C8A45D]/5">OneGold</th>
+                  <th className="px-5 py-4 text-[12px] uppercase tracking-wider text-[#6B7280] font-semibold">{tx(s, 'featureHeader', 'Feature')}</th>
+                  <th className="px-5 py-4 text-[12px] uppercase tracking-wider text-[#6B7280] font-semibold text-center">{tx(s, 'traditionalHeader', 'Traditional Pawn')}</th>
+                  <th className="px-5 py-4 text-[12px] uppercase tracking-wider text-[#6B7280] font-semibold text-center">{tx(s, 'onlineHeader', 'Online Buyers')}</th>
+                  <th className="px-5 py-4 text-[12px] uppercase tracking-wider text-[#C8A45D] font-semibold text-center bg-[#C8A45D]/5">{tx(s, 'onegoldHeader', 'OneGold')}</th>
                 </tr>
               </thead>
               <tbody>
-                {trustRows.map((row, i) => (
-                  <tr key={row.feature} className={i % 2 === 0 ? 'bg-[#111111]' : 'bg-[#0D0D0D]'}>
+                {trustRowsOf(s, trustRows).map((row, i) => (
+                  <tr key={i} className={i % 2 === 0 ? 'bg-[#111111]' : 'bg-[#0D0D0D]'}>
                     <td className="px-5 py-3.5 text-[13px] text-white font-medium">{row.feature}</td>
                     <td className="px-5 py-3.5 text-center"><StatusCell value={row.traditional} /></td>
                     <td className="px-5 py-3.5 text-center"><StatusCell value={row.online} /></td>
@@ -735,28 +743,29 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
           </div>
         </div>
       </section>
+      ),
 
-      {/* ===== SECURITY ===== */}
+      'gold-security': (s) => ( // ===== SECURITY =====
       <section className="py-10 md:py-14 border-t border-white/[0.04]">
         <div className="max-w-[1500px] mx-auto px-5 md:px-8 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <p className="text-[12px] uppercase tracking-[0.18em] text-[#C8A45D] font-semibold mb-3">Security</p>
+              <p className="text-[12px] uppercase tracking-[0.18em] text-[#C8A45D] font-semibold mb-3">{tx(s, 'eyebrow', 'Security')}</p>
               <h2 className="font-serif text-[32px] md:text-[40px] leading-tight text-white font-medium max-w-xl">
-                Security is Built into Every Transaction.
+                {tx(s, 'heading', 'Security is Built into Every Transaction.')}
               </h2>
             </div>
             <button
               onClick={() => setCurrentTab('about')}
               className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#C8A45D] hover:text-[#E3C27A] cursor-pointer"
             >
-              Advanced Security <ArrowRight className="w-4 h-4" />
+              {tx(s, 'linkLabel', 'Advanced Security') + ' '}<ArrowRight className="w-4 h-4" />
             </button>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {securityItems.map((item) => (
-              <div key={item.title} className="bg-[#111111] border border-white/[0.08] rounded-2xl p-5">
+            {rows(s, 'items', securityItems, ['title', 'desc']).map((item, i) => (
+              <div key={i} className="bg-[#111111] border border-white/[0.08] rounded-2xl p-5">
                 <div className="w-9 h-9 rounded-lg bg-[#C8A45D]/10 flex items-center justify-center mb-3">
                   <item.icon className="w-4.5 h-4.5 text-[#C8A45D]" />
                 </div>
@@ -767,22 +776,23 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
           </div>
         </div>
       </section>
+      ),
 
-      {/* ===== DASHBOARD PREVIEW ===== */}
+      'gold-dashboard': (s) => ( // ===== DASHBOARD PREVIEW =====
       <section className="py-10 md:py-14 border-t border-white/[0.04]">
         <div className="max-w-[1500px] mx-auto px-5 md:px-8 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <p className="text-[12px] uppercase tracking-[0.18em] text-[#C8A45D] font-semibold mb-3">Portal</p>
+              <p className="text-[12px] uppercase tracking-[0.18em] text-[#C8A45D] font-semibold mb-3">{tx(s, 'eyebrow', 'Portal')}</p>
               <h2 className="font-serif text-[32px] md:text-[40px] leading-tight text-white font-medium">
-                Manage Everything in One Place.
+                {tx(s, 'heading', 'Manage Everything in One Place.')}
               </h2>
             </div>
             <button
               onClick={() => setCurrentTab('portal')}
               className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#C8A45D] hover:text-[#E3C27A] cursor-pointer"
             >
-              View All Features <ArrowRight className="w-4 h-4" />
+              {tx(s, 'linkLabel', 'View All Features') + ' '}<ArrowRight className="w-4 h-4" />
             </button>
           </div>
 
@@ -814,7 +824,7 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
                     onClick={() => setCurrentTab('portal')}
                     className="px-3 py-1.5 text-[12px] font-semibold bg-[#C8A45D] text-[#0A0A0A] rounded-lg cursor-pointer"
                   >
-                    Open Portal
+                    {tx(s, 'buttonLabel', 'Open Portal')}
                   </button>
                 </div>
 
@@ -860,6 +870,8 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
           </div>
         </div>
       </section>
-    </div>
-  );
+      ),
+  };
+
+  return <div className="animate-fade-in">{renderHomeSections(blocks, sections)}</div>;
 }
