@@ -5,8 +5,7 @@ import {
   Banknote, Landmark, Microscope, Gem, type LucideIcon,
 } from 'lucide-react';
 import { DEMO_SPOT_PRICE_OUNCE, DEMO_SPOT_PRICE_GRAM, INITIAL_LOTS, IMAGES, PRICE_RANGES, demoGoldHistory, type PriceRange } from '../data/mockData';
-import { money } from '@/components/shared/CurrencyFormat';
-import { SITE_CURRENCY } from '@/adapters/Constants';
+import { money, getCurrency } from '@/components/shared/CurrencyFormat';
 import { getWeightUnit, pricePerUnit, unitLabel, GRAMS_PER_TROY_OZ } from '@/lib/weightUnit';
 
 interface HomePageProps {
@@ -223,7 +222,7 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth }:
             <div className="lg:col-span-8 bg-[#111111] border border-white/[0.08] rounded-2xl p-5 md:p-6">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
                 <div>
-                  <p className="text-[12px] text-[#9CA3AF] mb-1">XAU / {SITE_CURRENCY.code} Spot (per {unit})</p>
+                  <p className="text-[12px] text-[#9CA3AF] mb-1">XAU / {getCurrency().code} Spot (per {unit})</p>
                   <div className="flex items-baseline gap-3">
                     <span className="text-[32px] font-semibold text-white tracking-tight">
                       {money(spotPerUnit)}

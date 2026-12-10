@@ -6,8 +6,7 @@ import {
 } from 'lucide-react';
 import { DEMO_SPOT_PRICE_OUNCE } from '../data/mockData';
 import HeaderSearch from '@/components/HeaderSearch';
-import { money } from '@/components/shared/CurrencyFormat';
-import { SITE_CURRENCY } from '@/adapters/Constants';
+import { money, getCurrencies, getCurrency, setCurrency, setCurrencyRate } from '@/components/shared/CurrencyFormat';
 import { getWeightUnit, setWeightUnit, pricePerUnit, unitLabel } from '@/lib/weightUnit';
 
 interface NavigationProps {
@@ -68,6 +67,7 @@ export default function Navigation({
       const res = await fetch('/api/gold-price', { cache: 'no-store' });
       if (!res.ok) return;
       const data = await res.json();
+      if (typeof data?.usdPerMyr === 'number') setCurrencyRate('USD', data.usdPerMyr);
       if (typeof data?.price === 'number' && data.price > 0) {
         setSpot({
           price: data.price,
@@ -102,9 +102,25 @@ export default function Navigation({
   // Malaysia quotes gold per gram in ringgit; the visitor can switch to ounces.
   const weightUnit = getWeightUnit();
   const priceLabel = `${money(pricePerUnit(spot.price, weightUnit))}/${unitLabel(weightUnit)}`;
-  const pairLabel = `XAU/${SITE_CURRENCY.code}`;
+  const currency = getCurrency();
+  const pairLabel = `XAU/${currency.code}`;
   const localeSwitch = (
     <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
+      {getCurrencies().map((c) => (
+        <button
+          key={c.code}
+          type="button"
+          onClick={() => setCurrency(c.code)}
+          className={`px-2 py-0.5 rounded text-[12px] font-semibold cursor-pointer transition-colors ${
+            currency.code === c.code ? 'bg-[#C5A059] text-black' : 'text-[#9CA3AF] hover:text-white'
+          }`}
+          aria-pressed={currency.code === c.code}
+          title={c.name}
+        >
+          {c.code === 'MYR' ? 'RM' : c.code}
+        </button>
+      ))}
+      <span className="w-px h-3 bg-white/15" />
       {(['g', 'oz'] as const).map((u) => (
         <button
           key={u}

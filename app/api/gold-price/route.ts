@@ -9,6 +9,8 @@ type GoldPricePayload = {
   previousPrice: number | null;
   changePercent: number | null;
   currency: string;
+  /** US dollars per ringgit, from the same feed (XAU/USD ÷ XAU/MYR). */
+  usdPerMyr?: number | null;
   unit: string;
   source: string;
   updatedAt: string;
@@ -30,6 +32,18 @@ async function fetchLiveSpot(): Promise<GoldPricePayload | null> {
   const price = Number(row?.price);
   if (!Number.isFinite(price) || price <= 0) return null;
 
+  let usdPerMyr: number | null = null;
+  try {
+    const usdRes = await fetch('https://api.goldprice.dev/v1/prices?symbol=XAU-USD-SPOT', {
+      headers: { Accept: 'application/json' },
+      next: { revalidate: 0 },
+    });
+    const usd = usdRes.ok ? Number((await usdRes.json())?.symbols?.[0]?.price) : NaN;
+    if (Number.isFinite(usd) && usd > 0) usdPerMyr = usd / price;
+  } catch {
+    usdPerMyr = null;
+  }
+
   const previousPrice =
     cache?.data?.price && cache.data.price !== price ? cache.data.price : cache?.data?.previousPrice ?? null;
 
@@ -43,6 +57,7 @@ async function fetchLiveSpot(): Promise<GoldPricePayload | null> {
     previousPrice,
     changePercent,
     currency: 'MYR',
+    usdPerMyr,
     unit: 'troy_ounce',
     source: 'goldprice.dev',
     updatedAt: row?.computed_at || new Date().toISOString(),

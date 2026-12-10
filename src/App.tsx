@@ -31,6 +31,7 @@ import TrackOrderPage from '@/components/account/TrackOrderPage';
 import WishlistPage from '@/components/account/WishlistPage';
 import InvoicesListPage from '@/components/account/InvoicesListPage';
 import { INITIAL_PAWN_LOANS } from '@/data/mockData';
+import { useCurrency, initCurrencyFromStorage } from '@/components/shared/CurrencyFormat';
 import { initWeightUnitFromStorage, useWeightUnit } from '@/lib/weightUnit';
 import { PawnLoan, SellGoldOffer } from '@/types';
 import { AUTH_REQUIRED_TABS, getOrderId, getProductSlug, pathToTab, tabToPath } from '@/routes';
@@ -60,8 +61,10 @@ export default function App() {
   const cartItems = useAppSelector(selectCartItems);
   // Re-render every page when the visitor switches RM/USD or grams/ounces.
   useWeightUnit();
+  useCurrency();
   useEffect(() => {
     initWeightUnitFromStorage();
+    initCurrencyFromStorage();
   }, []);
 
   const setCurrentTab = (tab: string) => {

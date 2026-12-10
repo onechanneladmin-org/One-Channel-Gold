@@ -18,10 +18,15 @@ export interface ICurrency {
 }
 
 /**
- * OneGold sells in Malaysia: every price is stored and shown in Malaysian Ringgit.
- * Like Rangoli Canada (CAD), there is no currency switch and no conversion (rate 1).
+ * OneGold sells in Malaysia: every price is stored in Malaysian Ringgit (rate 1).
+ * Visitors can also show prices in US dollars; the USD rate is replaced at run time by the
+ * live rate from the gold price feed (XAU/USD ÷ XAU/MYR). 0.24 is only the starting value.
  */
 export const SITE_CURRENCY: ICurrency = { code: 'MYR', symbol: 'RM', name: 'Malaysian Ringgit', rate: 1 };
+export const SHOP_CURRENCIES: ICurrency[] = [
+  SITE_CURRENCY,
+  { code: 'USD', symbol: '$', name: 'US Dollar', rate: 0.24 },
+];
 export const affirmExtraPercentage = 0;
 export const squareExtraPercentage = 0;
 export const isAffirmEnabled = false;

@@ -22,8 +22,7 @@ import {
   type StoreOrder,
   type StoreOrderItem,
 } from '@/services/orderService';
-import { money as siteMoney } from '@/components/shared/CurrencyFormat';
-import { SITE_CURRENCY } from '@/adapters/Constants';
+import { money as siteMoney, getCurrency, toSiteAmount } from '@/components/shared/CurrencyFormat';
 
 const TABS = [
   { to: '/my-orders', label: 'Orders' },
@@ -184,8 +183,8 @@ export function OrdersListPage({
     if (dateFrom && (!created || created < new Date(`${dateFrom}T00:00:00`))) return false;
     if (dateTo && (!created || created > new Date(`${dateTo}T23:59:59`))) return false;
     const total = Number(order.orderTotal) || 0;
-    if (minTotal && total < Number(minTotal)) return false;
-    if (maxTotal && total > Number(maxTotal)) return false;
+    if (minTotal && total < toSiteAmount(Number(minTotal))) return false;
+    if (maxTotal && total > toSiteAmount(Number(maxTotal))) return false;
     return true;
   });
 
@@ -363,12 +362,12 @@ export function OrdersListPage({
             className="mt-1 w-full h-10 px-2 rounded-lg border border-white/10 bg-[#11141A] text-white text-sm" />
         </label>
         <label className="text-xs text-[#AEB4C0] font-semibold">
-          Min total ({SITE_CURRENCY.symbol})
+          Min total ({getCurrency().symbol})
           <input type="number" min="0" value={minTotal} onChange={(e) => setMinTotal(e.target.value)}
             className="mt-1 w-full h-10 px-2 rounded-lg border border-white/10 bg-[#11141A] text-white text-sm" />
         </label>
         <label className="text-xs text-[#AEB4C0] font-semibold">
-          Max total ({SITE_CURRENCY.symbol})
+          Max total ({getCurrency().symbol})
           <input type="number" min="0" value={maxTotal} onChange={(e) => setMaxTotal(e.target.value)}
             className="mt-1 w-full h-10 px-2 rounded-lg border border-white/10 bg-[#11141A] text-white text-sm" />
         </label>

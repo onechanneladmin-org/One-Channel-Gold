@@ -2,8 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { Gavel, Heart, Clock, ShieldCheck, HelpCircle, BadgeCheck, Trophy, AlertTriangle, Play, CheckCircle2, ArrowLeft, ArrowUpRight, X } from 'lucide-react';
 import { AuctionLot } from '../types';
 import { INITIAL_LOTS } from '../data/mockData';
-import { money } from '@/components/shared/CurrencyFormat';
-import { SITE_CURRENCY } from '@/adapters/Constants';
+import { money, getCurrency, toSiteAmount, fromSiteAmount } from '@/components/shared/CurrencyFormat';
 import { AUCTION_RULE_TEXT } from '@/lib/islamicAuction';
 import { purityLabel } from '@/data/mockData';
 
@@ -438,12 +437,12 @@ export default function AuctionsView({
                 </div>
 
                 <div className="space-y-1.5 pt-1">
-                  <label className="block text-[13px] uppercase text-[#AEB4C0] font-bold">Your Custom Bid ({SITE_CURRENCY.symbol})</label>
+                  <label className="block text-[13px] uppercase text-[#AEB4C0] font-bold">Your Custom Bid ({getCurrency().code === 'MYR' ? 'RM' : 'USD'})</label>
                   <input
                     type="number"
-                    min={Math.ceil(targetLot.currentBid * 1.05)}
-                    value={Math.round(bidAmountInput)}
-                    onChange={(e) => setBidAmountInput(Math.max(0, parseInt(e.target.value) || 0))}
+                    min={Math.ceil(fromSiteAmount(targetLot.currentBid * 1.05))}
+                    value={Math.round(fromSiteAmount(bidAmountInput))}
+                    onChange={(e) => setBidAmountInput(toSiteAmount(Math.max(0, parseInt(e.target.value) || 0)))}
                     className="w-full bg-[#080A0D] border border-[rgba(255,255,255,0.1)] focus:border-[#C8A45D] focus:outline-none p-3 rounded font-black text-lg text-[#E3C27A]"
                   />
                   {bidAmountInput < Math.ceil(targetLot.currentBid * 1.05) && (
