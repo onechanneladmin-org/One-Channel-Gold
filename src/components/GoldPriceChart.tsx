@@ -8,7 +8,7 @@ import {
   GOLD_PRICE_HISTORY_30D,
   demoGoldHistory,
   KARAT_FACTORS,
-  purityLabel,
+  PURITY_PERCENT,
 } from '../data/mockData';
 import { money } from '@/components/shared/CurrencyFormat';
 import { getWeightUnit, pricePerUnit, unitLabel } from '@/lib/weightUnit';
@@ -311,13 +311,26 @@ export default function GoldPriceChart() {
         )}
       </div>
 
-      <div className="grid grid-cols-3 gap-4 border-t border-[rgba(255,255,255,0.05)] pt-6 text-sm text-center">
-        {(['24K', '22K', '18K'] as const).map((k) => (
-          <div key={k}>
-            <span className="text-[#AEB4C0] uppercase text-[13px] block">{purityLabel(k)} /g</span>
-            <p className="text-lg font-bold text-[#F7F4EC] tabular-nums">{money(feed.spotGram * KARAT_FACTORS[k])}</p>
-          </div>
-        ))}
+      <div className="border-t border-[rgba(255,255,255,0.05)] pt-6">
+        <h3 className="text-[13px] uppercase tracking-wider text-[#AEB4C0] font-bold mb-3">Gold purity &amp; price by karat</h3>
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="text-[13px] uppercase tracking-wider text-[#AEB4C0] border-b border-[rgba(255,255,255,0.08)]">
+              <th scope="col" className="text-left font-semibold py-2">Karat</th>
+              <th scope="col" className="text-right font-semibold py-2">Purity</th>
+              <th scope="col" className="text-right font-semibold py-2">Price / g</th>
+            </tr>
+          </thead>
+          <tbody>
+            {Object.keys(KARAT_FACTORS).map((k) => (
+              <tr key={k} className="border-b border-[rgba(255,255,255,0.04)] last:border-0">
+                <td className="py-2.5 font-bold text-[#E3C27A]">{k}</td>
+                <td className="py-2.5 text-right text-[#F7F4EC] tabular-nums">{PURITY_PERCENT[k]}</td>
+                <td className="py-2.5 text-right font-bold text-[#F7F4EC] tabular-nums">{money(feed.spotGram * KARAT_FACTORS[k])}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
 
       <div className="grid grid-cols-2 gap-3">

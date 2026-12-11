@@ -173,7 +173,7 @@ export default function GoldCalculator({
               >
                 {Object.keys(KARAT_FACTORS).map((k) => (
                   <option key={k} value={k}>
-                    {purityLabel(k)} &middot; {(KARAT_FACTORS[k] * 100).toFixed(1)}% pure
+                    {purityLabel(k)}
                   </option>
                 ))}
               </select>

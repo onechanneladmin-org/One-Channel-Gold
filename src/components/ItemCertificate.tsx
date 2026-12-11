@@ -28,7 +28,7 @@ export default function ItemCertificate({ product }: { product: Product }) {
     ['Item', product.name],
     ['SKU', product.sku || product.osku || '—'],
     ['Category', product.category ? product.category.charAt(0).toUpperCase() + product.category.slice(1) : '—'],
-    ['Purity', product.karat ? `${purityLabel(product.karat)}${fineness ? ` · ${(fineness * 100).toFixed(1)}%` : ''}` : product.purity || '—'],
+    ['Purity', product.karat && fineness ? purityLabel(product.karat) : product.purity || product.karat || '—'],
     ['Total weight', product.weight > 0 ? `${product.weight} g (${(product.weight / GRAMS_PER_TROY_OZ).toFixed(3)} oz)` : '—'],
     ['Metal colour', product.metalColor || '—'],
     ['Design / pattern', product.description ? product.description.slice(0, 140) : '—'],

@@ -22,7 +22,7 @@ export const DEMO_SPOT_PRICE_GRAM = 498.24; // RM per gram
 
 // Malaysian purity standard: fineness (per mille) with the karat equivalent in brackets.
 export const KARAT_FACTORS: Record<string, number> = {
-  '24K': 0.999,
+  '24K': 0.9999,
   '23K': 0.950,
   '22K': 0.916,
   '21K': 0.875,
@@ -30,10 +30,20 @@ export const KARAT_FACTORS: Record<string, number> = {
   '18K': 0.750,
 };
 
-/** "999 (24K)" style label used in every purity dropdown. */
+/** Gold content of each karat, as shown to customers. */
+export const PURITY_PERCENT: Record<string, string> = {
+  '24K': '99.99%',
+  '23K': '95.0%',
+  '22K': '91.6%',
+  '21K': '87.5%',
+  '20K': '83.5%',
+  '18K': '75%',
+};
+
+/** "24K · 99.99%" style label used in every purity dropdown. */
 export const purityLabel = (karat: string): string => {
-  const f = KARAT_FACTORS[karat];
-  return f ? `${Math.round(f * 1000)} (${karat})` : karat;
+  const p = PURITY_PERCENT[karat];
+  return p ? `${karat} · ${p}` : karat;
 };
 
 // Historical prices for chart (simulating 7-day or 30-day volatility)

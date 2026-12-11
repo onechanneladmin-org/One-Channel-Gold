@@ -435,7 +435,7 @@ export default function WorkflowsView({
                     className="w-full bg-[#11141A] border border-[rgba(255,255,255,0.08)] rounded p-2.5 text-xs text-[#F7F4EC] focus:border-[#C8A45D] focus:outline-none"
                   >
                     {Object.keys(KARAT_FACTORS).map((k) => (
-                      <option key={k} value={k}>{purityLabel(k)} &middot; {(KARAT_FACTORS[k] * 100).toFixed(1)}% pure</option>
+                      <option key={k} value={k}>{purityLabel(k)}</option>
                     ))}
                   </select>
                 </div>
@@ -643,7 +643,7 @@ export default function WorkflowsView({
                 </div>
                 <div className="flex justify-between">
                   <span>Tested Purity:</span>
-                  <span className="font-bold text-[#F7F4EC]">{purityLabel(karat)} &middot; {((KARAT_FACTORS[karat] || 0.75)*100).toFixed(1)}% gold</span>
+                  <span className="font-bold text-[#F7F4EC]">{purityLabel(karat)}</span>
                 </div>
                 <div className="flex justify-between pt-2 border-t border-[rgba(255,255,255,0.05)] text-[#E3C27A] font-bold">
                   <span>Estimated Valuation:</span>
