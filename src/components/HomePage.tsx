@@ -137,7 +137,7 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth, s
                 <span className="text-[#C8A45D]">{tx(s, 'headingAccent2', 'One Platform.')}</span>
               </h1>
               <p className="text-[16px] leading-relaxed text-[#9CA3AF] max-w-lg">
-                {tx(s, 'text', 'Trade physical gold with live market pricing, certified assaying, insured custody, and gold-backed loans — all orchestrated through OneChannelAdmin.')}
+                {tx(s, 'text', 'Trade physical and paper gold with live market pricing, certified assaying, insured custody, and gold-backed loans — all orchestrated through OneChannelAdmin.')}
               </p>
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <button

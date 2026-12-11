@@ -48,7 +48,7 @@ export const sections: Array<CodeSectionDef & { defaults: Record<string, unknown
       headingLead: 'Buy, Sell, Pawn, and Auction',
       headingAccent1: 'Gold.',
       headingAccent2: 'One Platform.',
-      text: 'Trade physical gold with live market pricing, certified assaying, insured custody, and gold-backed loans — all orchestrated through OneChannelAdmin.',
+      text: 'Trade physical and paper gold with live market pricing, certified assaying, insured custody, and gold-backed loans — all orchestrated through OneChannelAdmin.',
       primaryLabel: 'Get Started',
       secondaryLabel: 'Watch Demo',
       partnersTitle: 'Trusted by industry leaders',
