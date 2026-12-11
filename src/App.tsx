@@ -10,6 +10,7 @@ import Footer from '@/components/Footer';
 import HomePage from '@/components/HomePage';
 import { useSitePage } from '@/sections/useSitePage';
 import AuthModal from '@/components/AuthModal';
+import EmailVerificationBar from '@/components/EmailVerificationBar';
 import GoldCalculator from '@/components/GoldCalculator';
 import GoldPriceChart from '@/components/GoldPriceChart';
 import ShopView from '@/components/ShopView';
@@ -232,6 +233,7 @@ export default function App() {
 
       {/* Primary Layout Router Container */}
       <main className="pt-[72px]">
+        <EmailVerificationBar />
         
         {/* ==================== HOME VIEW ==================== */}
         {currentTab === 'home' && (
