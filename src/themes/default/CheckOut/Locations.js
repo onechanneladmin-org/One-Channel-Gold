@@ -21,8 +21,16 @@ import {
   PRODUCT_BASE_URL,
   appTheme,
   stateOptions,
+  cityForState,
 } from "@src/utils/Constants";
+import MalaysiaCitySelect from "@src/components/shared/MalaysiaCitySelect";
 import { GetCompaniesData } from "@SharedLibrary/Auth/loginfunctions";
+
+/** OneGold ships in Malaysia only: an empty or US country (old saved addresses) shows as Malaysia. */
+const countryLabel = (country) =>
+  !country || /^(us|usa|united states( of america)?)$/i.test(String(country).trim())
+    ? "Malaysia"
+    : country;
 
 class Locations extends React.Component {
   constructor(props) {
@@ -133,19 +141,31 @@ class Locations extends React.Component {
       case "postalCode":
         isError.postalCode =
           value.length === 0
-            ? "Please enter a ZIP or postal code."
+            ? "Please enter a postcode."
             : value.length !== 5
-            ? "ZIP or postal code should be 5 digits"
+            ? "Postcode should be 5 digits"
             : "";
         break;
       default:
         break;
     }
 
-    this.setState({
+    this.setState((prev) => ({
       isError,
       [name]: value,
-    });
+      // a new state clears a city that is not one of its towns
+      ...(name === "region" ? { city: cityForState(value, prev.city) } : {}),
+    }));
+  };
+
+  handleCityChange = (city) => {
+    this.setState((prev) => ({
+      city,
+      isError: {
+        ...prev.isError,
+        city: city.length === 0 ? "Please enter a city name." : "",
+      },
+    }));
   };
 
   addorUpdateUserAddress(addressData) {
@@ -227,7 +247,7 @@ class Locations extends React.Component {
           phone: phone,
           postalCode: postalCode,
           region: region,
-          country: "USA",
+          country: "Malaysia",
           isDefault: false,
           emailId: userData.emailId,
           addressIndex: addressIndex,
@@ -432,7 +452,7 @@ class Locations extends React.Component {
                 [address.city, address.region, address.postalCode]
                   .filter(Boolean)
                   .join(", "),
-                address.country || "USA",
+                countryLabel(address.country),
                 address.phone,
               ]
                 .filter(Boolean)
@@ -650,7 +670,7 @@ class Locations extends React.Component {
                         ? "border-red-500"
                         : "border-gray-300 focus:border-[#f21f1f]"
                     }`}
-                    placeholder="10-digit phone number"
+                    placeholder="Mobile number, e.g. 0123456789"
                   />
                   {isError.phone && isError.phone.length > 0 && (
                     <small className="text-red-500 text-[12px] mt-1 block">
@@ -699,33 +719,6 @@ class Locations extends React.Component {
                     <span className={formInvalid ? "text-red-500" : ""}>
                       *{" "}
                     </span>
-                    City
-                  </label>
-                  <input
-                    type="text"
-                    name="city"
-                    value={city}
-                    required
-                    onChange={this.handleChange}
-                    className={`w-full h-[48px] px-4 border-2 rounded-[8px] outline-none transition-colors ${
-                      isError.city.length > 0 || formInvalid
-                        ? "border-red-500"
-                        : "border-gray-300 focus:border-[#f21f1f]"
-                    }`}
-                    placeholder="City"
-                  />
-                  {isError.city.length > 0 && (
-                    <small className="text-red-500 text-[12px] mt-1 block">
-                      {isError.city}
-                    </small>
-                  )}
-                </div>
-
-                <div>
-                  <label className="block text-[14px] font-medium text-gray-700 mb-2">
-                    <span className={formInvalid ? "text-red-500" : ""}>
-                      *{" "}
-                    </span>
                     State
                   </label>
                   <select
@@ -758,7 +751,32 @@ class Locations extends React.Component {
                     <span className={formInvalid ? "text-red-500" : ""}>
                       *{" "}
                     </span>
-                    Zip code
+                    City
+                  </label>
+                  <MalaysiaCitySelect
+                    state={region}
+                    value={city}
+                    onChange={this.handleCityChange}
+                    required
+                    className={`w-full h-[48px] px-4 border-2 rounded-[8px] outline-none transition-colors bg-white ${
+                      isError.city.length > 0 || formInvalid
+                        ? "border-red-500"
+                        : "border-gray-300 focus:border-[#f21f1f]"
+                    }`}
+                  />
+                  {isError.city.length > 0 && (
+                    <small className="text-red-500 text-[12px] mt-1 block">
+                      {isError.city}
+                    </small>
+                  )}
+                </div>
+
+                <div>
+                  <label className="block text-[14px] font-medium text-gray-700 mb-2">
+                    <span className={formInvalid ? "text-red-500" : ""}>
+                      *{" "}
+                    </span>
+                    Postcode
                   </label>
                   <input
                     type="number"
@@ -773,7 +791,7 @@ class Locations extends React.Component {
                         ? "border-red-500"
                         : "border-gray-300 focus:border-[#f21f1f]"
                     }`}
-                    placeholder="ZIP code"
+                    placeholder="Postcode"
                   />
                   {isError.postalCode.length > 0 && (
                     <small className="text-red-500 text-[12px] mt-1 block">
