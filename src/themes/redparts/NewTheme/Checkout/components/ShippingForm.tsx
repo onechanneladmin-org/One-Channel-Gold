@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import type { DeliveryType } from "../Checkout";
 import ShippingOptions from "./ShippingOptions";
-import { stateOptions, MALAYSIA_CITIES, stateFromPostcode } from "@src/utils/Constants";
+import { stateOptions, stateFromPostcode, cityForState } from "@src/utils/Constants";
+import MalaysiaCitySelect from "@src/components/shared/MalaysiaCitySelect";
 import Locations from "@src/themes/default/CheckOut/Locations";
 
 interface ShippingFormData {
@@ -222,6 +223,8 @@ export default function ShippingForm({
     const updatedBillingForm = {
       ...billingForm,
       [field]: value,
+      // A new state clears a city that is not in it
+      ...(field === "state" ? { city: cityForState(value, billingForm.city) } : {}),
     };
     setBillingForm(updatedBillingForm);
     
@@ -587,29 +590,18 @@ export default function ShippingForm({
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-6 gap-3">
-          <div className="col-span-2 sm:col-span-3">
-            <label className={labelClass}>City *</label>
-            <input
-              type="text"
-              required
-              value={formData.city}
-              onChange={(e) => handleChange("city", e.target.value)}
-              className={fieldClass}
-              placeholder="City"
-              list="my-city-options"
-            />
-            <datalist id="my-city-options">
-              {(MALAYSIA_CITIES[formData.state] || Object.values(MALAYSIA_CITIES).flat()).map((c) => (
-                <option key={c} value={c} />
-              ))}
-            </datalist>
+          <div className="col-span-2 sm:col-span-6">
+            <label className={labelClass}>Country</label>
+            <input type="text" value="Malaysia" readOnly className={`${fieldClass} bg-gray-50 text-gray-500 cursor-not-allowed`} />
           </div>
           <div className="col-span-1 sm:col-span-2">
             <label className={labelClass}>State *</label>
             <select
               required
               value={formData.state}
-              onChange={(e) => handleChange("state", e.target.value)}
+              onChange={(e) =>
+                onFormChange({ ...formData, state: e.target.value, city: cityForState(e.target.value, formData.city) })
+              }
               className={`${fieldClass} bg-white`}
             >
               <option value="">Select</option>
@@ -619,6 +611,16 @@ export default function ShippingForm({
                 </option>
               ))}
             </select>
+          </div>
+          <div className="col-span-2 sm:col-span-3">
+            <label className={labelClass}>City *</label>
+            <MalaysiaCitySelect
+              required
+              state={formData.state}
+              value={formData.city}
+              onChange={(city) => handleChange("city", city)}
+              className={`${fieldClass} bg-white`}
+            />
           </div>
           <div className="col-span-1 sm:col-span-1">
             <label className={labelClass}>Postcode *</label>
@@ -630,7 +632,7 @@ export default function ShippingForm({
                 const value = e.target.value.replace(/\D/g, "").slice(0, 5);
                 const guessedState = stateFromPostcode(value);
                 if (guessedState && !formData.state) {
-                  onFormChange({ ...formData, zipCode: value, state: guessedState });
+                  onFormChange({ ...formData, zipCode: value, state: guessedState, city: cityForState(guessedState, formData.city) });
                 } else {
                   handleChange("zipCode", value);
                 }
@@ -713,17 +715,6 @@ export default function ShippingForm({
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-6 gap-3">
-                  <div className="col-span-2 sm:col-span-3">
-                    <label className={labelClass}>City *</label>
-                    <input
-                      type="text"
-                      required={!formData.billingAddressSame}
-                      value={billingForm.city}
-                      onChange={(e) => handleBillingFormChange("city", e.target.value)}
-                      className={fieldClass}
-                      placeholder="City"
-                    />
-                  </div>
                   <div className="col-span-1 sm:col-span-2">
                     <label className={labelClass}>State *</label>
                     <select
@@ -739,6 +730,16 @@ export default function ShippingForm({
                         </option>
                       ))}
                     </select>
+                  </div>
+                  <div className="col-span-2 sm:col-span-3">
+                    <label className={labelClass}>City *</label>
+                    <MalaysiaCitySelect
+                      required={!formData.billingAddressSame}
+                      state={billingForm.state}
+                      value={billingForm.city}
+                      onChange={(city) => handleBillingFormChange("city", city)}
+                      className={`${fieldClass} bg-white`}
+                    />
                   </div>
                   <div className="col-span-1 sm:col-span-1">
                     <label className={labelClass}>Postcode *</label>

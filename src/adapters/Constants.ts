@@ -80,6 +80,12 @@ export const MALAYSIA_CITIES: Record<string, string[]> = {
   'W.P. Putrajaya': ['Putrajaya'],
 };
 
+/** Keeps the city when it belongs to the new state, otherwise clears it (used when the state changes). */
+export function cityForState(state: string, city: string): string {
+  const list = MALAYSIA_CITIES[state];
+  return list && list.includes(city) ? city : '';
+}
+
 /**
  * State for a 5-digit Malaysian postcode, from its first two digits.
  * Used only to pre-fill the State field; the customer can still change it.

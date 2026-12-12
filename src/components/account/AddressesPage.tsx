@@ -4,7 +4,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { MapPin, Pencil, Plus, Trash2, X } from 'lucide-react';
 import { AccountLayout } from '@/components/account/AccountLayout';
 import { useAppSelector } from '@/store/hooks';
-import { stateOptions, stateFromPostcode } from '@/adapters/Constants';
+import { stateOptions, stateFromPostcode, cityForState } from '@/adapters/Constants';
+import MalaysiaCitySelect from '@/components/shared/MalaysiaCitySelect';
 import {
   addAddress,
   addressFromSaved,
@@ -225,8 +226,6 @@ export default function AddressesPage({
               ['phone', 'Phone'],
               ['line1', 'Street'],
               ['line2', 'Apt / suite'],
-              ['city', 'City'],
-              ['postalCode', 'Postcode'],
             ] as Array<[keyof AddressFormData, string]>).map(([key, label]) => (
               <div key={key}>
                 <input
@@ -234,9 +233,7 @@ export default function AddressesPage({
                   onChange={(e) => {
                     let next = e.target.value;
                     if (key === 'phone') next = next.replace(/\D/g, '').slice(0, 11);
-                    if (key === 'postalCode') next = next.replace(/\D/g, '').slice(0, 5);
-                    const guessed = key === 'postalCode' ? stateFromPostcode(next) : null;
-                    setForm((prev) => ({ ...prev, [key]: next, ...(guessed && !prev.region ? { region: guessed } : {}) }));
+                    setForm((prev) => ({ ...prev, [key]: next }));
                     setErrors((prev) => ({ ...prev, [key]: undefined }));
                   }}
                   placeholder={label}
@@ -245,9 +242,20 @@ export default function AddressesPage({
                 {errors[key] && <p className="text-xs text-red-400 mt-1">{errors[key]}</p>}
               </div>
             ))}
+            <input
+              value="Malaysia"
+              readOnly
+              aria-label="Country"
+              className="w-full h-11 px-3 rounded-xl border border-white/10 bg-[#11141A] text-white text-sm opacity-70 cursor-not-allowed"
+            />
             <select
               value={form.region}
-              onChange={(e) => setForm((prev) => ({ ...prev, region: e.target.value }))}
+              onChange={(e) => {
+                const region = e.target.value;
+                setForm((prev) => ({ ...prev, region, city: cityForState(region, prev.city) }));
+                setErrors((prev) => ({ ...prev, region: undefined }));
+              }}
+              aria-label="State"
               className="w-full h-11 px-3 rounded-xl border border-white/10 bg-[#11141A] text-white text-sm"
             >
               <option value="">Select state</option>
@@ -258,6 +266,37 @@ export default function AddressesPage({
               ))}
             </select>
             {errors.region && <p className="text-xs text-red-400">{errors.region}</p>}
+            <div>
+              <MalaysiaCitySelect
+                state={form.region}
+                value={form.city}
+                onChange={(city) => {
+                  setForm((prev) => ({ ...prev, city }));
+                  setErrors((prev) => ({ ...prev, city: undefined }));
+                }}
+                className="w-full h-11 px-3 rounded-xl border border-white/10 bg-[#11141A] text-white text-sm"
+              />
+              {errors.city && <p className="text-xs text-red-400 mt-1">{errors.city}</p>}
+            </div>
+            <div>
+              <input
+                value={form.postalCode}
+                onChange={(e) => {
+                  const postalCode = e.target.value.replace(/\D/g, '').slice(0, 5);
+                  const guessed = stateFromPostcode(postalCode);
+                  setForm((prev) =>
+                    guessed && !prev.region
+                      ? { ...prev, postalCode, region: guessed, city: cityForState(guessed, prev.city) }
+                      : { ...prev, postalCode },
+                  );
+                  setErrors((prev) => ({ ...prev, postalCode: undefined }));
+                }}
+                placeholder="Postcode"
+                inputMode="numeric"
+                className="w-full h-11 px-3 rounded-xl border border-white/10 bg-[#11141A] text-white text-sm"
+              />
+              {errors.postalCode && <p className="text-xs text-red-400 mt-1">{errors.postalCode}</p>}
+            </div>
             <button type="submit" disabled={saving} className="w-full h-11 rounded-xl bg-[#C8A45D] text-black font-bold cursor-pointer disabled:opacity-50">
               {saving ? 'Saving…' : 'Save address'}
             </button>
