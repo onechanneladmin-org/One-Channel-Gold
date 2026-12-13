@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import TradingChart, { buildPriceSeries, type ChartHover, type ChartMode } from '@/components/TradingChart';
 import type { SiteSection } from '@/lib/site-kit';
 import { labels, renderHomeSections, rows, trustRowsOf, tx, type HomeBlocks } from '@/sections/content';
 import {
   ArrowRight, Play, Check, X, Shield, Lock, Fingerprint, Server,
   Eye, Gavel, HandCoins, Truck, Scale, ChevronRight, BadgeCheck, Clock, ShieldCheck,
-  Banknote, Landmark, Microscope, Gem, type LucideIcon,
+  Banknote, Landmark, Microscope, Gem, ChartLine, ChartCandlestick, type LucideIcon,
 } from 'lucide-react';
 import { DEMO_SPOT_PRICE_OUNCE, DEMO_SPOT_PRICE_GRAM, INITIAL_LOTS, IMAGES, PRICE_RANGES, demoGoldHistory, type PriceRange } from '../data/mockData';
 import { money, getCurrency } from '@/components/shared/CurrencyFormat';
@@ -49,31 +50,16 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth, s
   const loanPrincipal = Math.round(loanGrams * DEMO_SPOT_PRICE_GRAM * 0.7);
   const monthlyPayment = Math.round((loanPrincipal * (1 + 0.024 * loanMonths)) / loanMonths);
 
-  const chartData = demoGoldHistory(timeframe, spot);
-  const prices = chartData.map((d) => d.price);
-  const rangeOpen = chartData[0].price;
-  const rangeHigh = Math.max(...prices);
-  const rangeLow = Math.min(...prices);
-  const rangeChange = spot - rangeOpen;
+  const [chartMode, setChartMode] = useState<ChartMode>('line');
+  const [chartHover, setChartHover] = useState<ChartHover | null>(null);
+  const series = useMemo(() => buildPriceSeries(demoGoldHistory(timeframe, spot), `onegold-${timeframe}`), [timeframe, spot]);
+  const rangeOpen = series.open;
+  const rangeHigh = series.high;
+  const rangeLow = series.low;
+  const displayPrice = chartHover?.price ?? spot;
+  const rangeChange = displayPrice - rangeOpen;
   const rangeChangePct = (rangeChange / rangeOpen) * 100;
-  const minP = Math.min(...prices) * 0.997;
-  const maxP = Math.max(...prices) * 1.003;
-  const chartW = 560;
-  const chartH = 200;
-  const pad = 8;
-  const coords = chartData.map((d, i) => {
-    const x = pad + (i / (chartData.length - 1)) * (chartW - pad * 2);
-    const y = pad + (1 - (d.price - minP) / (maxP - minP)) * (chartH - pad * 2);
-    return { x, y };
-  });
-  let pathD = `M ${coords[0].x} ${coords[0].y}`;
-  for (let i = 1; i < coords.length; i++) {
-    const prev = coords[i - 1];
-    const curr = coords[i];
-    const cpx = (prev.x + curr.x) / 2;
-    pathD += ` C ${cpx} ${prev.y}, ${cpx} ${curr.y}, ${curr.x} ${curr.y}`;
-  }
-  const fillD = `${pathD} L ${coords[coords.length - 1].x} ${chartH} L ${coords[0].x} ${chartH} Z`;
+  const formatChartPrice = (v: number) => money(pricePerUnit(v, weightUnit));
 
   const features: Array<{
     icon: LucideIcon;
@@ -224,43 +210,76 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth, s
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Chart */}
             <div className="lg:col-span-8 bg-[#111111] border border-white/[0.08] rounded-2xl p-5 md:p-6">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
                 <div>
-                  <p className="text-[12px] text-[#9CA3AF] mb-1">XAU / {getCurrency().code} Spot (per {unit})</p>
+                  <p className="text-[12px] text-[#9CA3AF] mb-1 flex items-center gap-2">
+                    <span>XAU / {getCurrency().code} Spot (per {unit})</span>
+                    {chartHover ? (
+                      <span className="text-[#6B7280]">· {chartHover.label}</span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#2F9D70]">
+                        <span className="relative flex h-1.5 w-1.5">
+                          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#2F9D70] opacity-75" />
+                          <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#2F9D70]" />
+                        </span>
+                        Live
+                      </span>
+                    )}
+                  </p>
                   <div className="flex items-baseline gap-3">
-                    <span className="text-[32px] font-semibold text-white tracking-tight">
-                      {money(spotPerUnit)}
+                    <span className="text-[32px] font-semibold text-white tracking-tight tabular-nums">
+                      {money(pricePerUnit(displayPrice, weightUnit))}
                     </span>
-                    <span className="text-[14px] font-medium text-[#2F9D70]">{money(pricePerUnit(rangeChange, weightUnit), { signed: true })} ({rangeChangePct >= 0 ? '+' : ''}{rangeChangePct.toFixed(2)}%)</span>
+                    <span className={`text-[14px] font-medium tabular-nums ${rangeChange >= 0 ? 'text-[#2F9D70]' : 'text-[#E5484D]'}`}>
+                      {rangeChange >= 0 ? '▲' : '▼'} {money(pricePerUnit(rangeChange, weightUnit), { signed: true })} ({rangeChangePct >= 0 ? '+' : ''}{rangeChangePct.toFixed(2)}%)
+                    </span>
                   </div>
                 </div>
-                <div className="flex flex-wrap gap-1 p-1 bg-[#0A0A0A] rounded-lg border border-white/[0.06]">
-                  {PRICE_RANGES.map((t) => (
-                    <button
-                      key={t}
-                      onClick={() => setTimeframe(t)}
-                      className={`px-3 py-1.5 text-sm font-semibold rounded-md transition-colors cursor-pointer ${
-                        timeframe === t
-                          ? 'bg-[#C8A45D]/15 text-[#E3C27A]'
-                          : 'text-[#6B7280] hover:text-white'
-                      }`}
-                    >
-                      {t}
-                    </button>
-                  ))}
+                <div className="flex flex-wrap items-center gap-2">
+                  <div className="flex gap-1 p-1 bg-[#0A0A0A] rounded-lg border border-white/[0.06]">
+                    {([
+                      { id: 'line', icon: ChartLine, label: 'Line chart' },
+                      { id: 'candles', icon: ChartCandlestick, label: 'Candlestick chart' },
+                    ] as const).map(({ id, icon: Icon, label }) => (
+                      <button
+                        key={id}
+                        onClick={() => setChartMode(id)}
+                        aria-label={label}
+                        aria-pressed={chartMode === id}
+                        title={label}
+                        className={`p-1.5 rounded-md transition-colors cursor-pointer ${
+                          chartMode === id ? 'bg-[#C8A45D]/15 text-[#E3C27A]' : 'text-[#6B7280] hover:text-white'
+                        }`}
+                      >
+                        <Icon className="w-4 h-4" />
+                      </button>
+                    ))}
+                  </div>
+                  <div className="flex flex-wrap gap-1 p-1 bg-[#0A0A0A] rounded-lg border border-white/[0.06]">
+                    {PRICE_RANGES.map((t) => (
+                      <button
+                        key={t}
+                        onClick={() => setTimeframe(t)}
+                        className={`px-3 py-1.5 text-sm font-semibold rounded-md transition-colors cursor-pointer ${
+                          timeframe === t
+                            ? 'bg-[#C8A45D]/15 text-[#E3C27A]'
+                            : 'text-[#6B7280] hover:text-white'
+                        }`}
+                      >
+                        {t}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
 
-              <svg viewBox={`0 0 ${chartW} ${chartH}`} className="w-full h-[200px]" preserveAspectRatio="none">
-                <defs>
-                  <linearGradient id="goldFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#C8A45D" stopOpacity="0.35" />
-                    <stop offset="100%" stopColor="#C8A45D" stopOpacity="0" />
-                  </linearGradient>
-                </defs>
-                <path d={fillD} fill="url(#goldFill)" />
-                <path d={pathD} fill="none" stroke="#C8A45D" strokeWidth="2.5" strokeLinecap="round" />
-              </svg>
+              <TradingChart
+                series={series}
+                mode={chartMode}
+                format={formatChartPrice}
+                animationKey={`${timeframe}-${weightUnit}`}
+                onHover={setChartHover}
+              />
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-5 border-t border-white/[0.06]">
                 {[
