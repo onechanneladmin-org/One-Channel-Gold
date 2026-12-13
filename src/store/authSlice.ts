@@ -75,11 +75,11 @@ export const loginUser = createAsyncThunk(
 export const registerUser = createAsyncThunk(
   'auth/register',
   async (
-    { email, password }: { name?: string; email: string; password: string },
+    { name, email, password }: { name?: string; email: string; password: string },
     { rejectWithValue }
   ) => {
     try {
-      return await registerWithEmail(email, password);
+      return await registerWithEmail(email, password, name);
     } catch (e) {
       return rejectWithValue(friendlyAuthError(e, 'Registration failed'));
     }

@@ -1,5 +1,6 @@
 import { useState, FormEvent } from 'react';
-import { X, Loader2 } from 'lucide-react';
+import { X, Loader2, MailCheck, CheckCircle2 } from 'lucide-react';
+import { sendVerification } from './EmailVerificationBar';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
 import {
   loginUser,
@@ -24,6 +25,9 @@ export default function AuthModal({ mode, onClose, onSwitchMode, onSuccess }: Au
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const [forgotSent, setForgotSent] = useState(false);
+  /** Set after Create Account: the verification email went to `email`. */
+  const [registered, setRegistered] = useState<{ email: string; signedIn: boolean } | null>(null);
+  const [resendState, setResendState] = useState<'idle' | 'busy' | 'sent' | 'failed'>('idle');
 
   const isLoading = status === 'loading';
 
@@ -44,8 +48,12 @@ export default function AuthModal({ mode, onClose, onSwitchMode, onSuccess }: Au
       if (password !== confirm) return;
       const result = await dispatch(registerUser({ name: name.trim(), email: email.trim(), password }));
       if (registerUser.fulfilled.match(result)) {
-        onSuccess?.('Account created successfully. Welcome to OneGold.');
-        onClose();
+        if (result.payload.created) {
+          setRegistered({ email: email.trim(), signedIn: Boolean(result.payload.authUser) });
+        } else {
+          onSuccess?.('This email already has a OneGold account, so we signed you in.');
+          onClose();
+        }
       }
       return;
     }
@@ -57,9 +65,17 @@ export default function AuthModal({ mode, onClose, onSwitchMode, onSuccess }: Au
     }
   };
 
+  const resend = async () => {
+    setResendState('busy');
+    const res = await sendVerification('resend');
+    setResendState(res.sent ? 'sent' : 'failed');
+  };
+
   const switchMode = (next: 'signin' | 'register' | 'forgot') => {
     dispatch(clearAuthError());
     setForgotSent(false);
+    setRegistered(null);
+    setResendState('idle');
     onSwitchMode(next);
   };
 
@@ -68,7 +84,7 @@ export default function AuthModal({ mode, onClose, onSwitchMode, onSuccess }: Au
       <div className="bg-[#171A21] border border-[#C8A45D] w-full max-w-sm rounded-xl overflow-hidden shadow-2xl">
         <div className="p-5 bg-[#11141A] border-b border-white/5 flex justify-between items-center">
           <h4 className="text-sm font-black text-[#F7F4EC] uppercase tracking-wider">
-            {mode === 'signin' ? 'Sign In' : mode === 'register' ? 'Create Account' : 'Reset Password'}
+            {registered ? 'Verify Your Email' : mode === 'signin' ? 'Sign In' : mode === 'register' ? 'Create Account' : 'Reset Password'}
           </h4>
           <button
             type="button"
@@ -80,6 +96,84 @@ export default function AuthModal({ mode, onClose, onSwitchMode, onSuccess }: Au
           </button>
         </div>
 
+        {registered ? (
+          <div className="p-6 text-center space-y-5" role="status" aria-live="polite">
+            <div className="mx-auto w-16 h-16 rounded-full bg-[#C8A45D]/10 border border-[#C8A45D]/40 flex items-center justify-center">
+              <MailCheck className="w-8 h-8 text-[#E3C27A]" strokeWidth={1.6} />
+            </div>
+            <div className="space-y-2">
+              <h5 className="text-lg font-semibold text-[#F7F4EC]">Check your email</h5>
+              <p className="text-sm leading-relaxed text-[#AEB4C0]">
+                Your account is created. We&apos;ve sent a verification link to
+              </p>
+              <p className="text-sm font-semibold text-[#E3C27A] break-all">{registered.email}</p>
+              <p className="text-sm leading-relaxed text-[#AEB4C0]">
+                Open the email and click the link to verify your account.
+              </p>
+            </div>
+
+            <div className="text-left rounded-lg bg-[#11141A] border border-white/5 p-3.5 space-y-1.5 text-[13px] text-[#AEB4C0]">
+              <p className="flex gap-2">
+                <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-[#2F9D70]" />
+                {registered.signedIn
+                  ? 'You’re signed in and can keep shopping while you verify.'
+                  : 'Once verified, sign in with your email and password.'}
+              </p>
+              <p className="flex gap-2">
+                <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-[#2F9D70]" />
+                Verifying unlocks business pricing, coupons, reward points and your order history.
+              </p>
+              <p className="flex gap-2">
+                <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-[#2F9D70]" />
+                Can&apos;t find it? Check your spam or promotions folder.
+              </p>
+            </div>
+
+            {registered.signedIn ? (
+              <button
+                type="button"
+                onClick={() => {
+                  onSuccess?.('Welcome to OneGold! Remember to verify your email.');
+                  onClose();
+                }}
+                className="w-full bg-[#C8A45D] hover:bg-[#E3C27A] text-[#080A0D] py-2.5 font-bold uppercase tracking-widest rounded-lg cursor-pointer"
+              >
+                Continue to OneGold
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => switchMode('signin')}
+                className="w-full bg-[#C8A45D] hover:bg-[#E3C27A] text-[#080A0D] py-2.5 font-bold uppercase tracking-widest rounded-lg cursor-pointer"
+              >
+                Go to Sign In
+              </button>
+            )}
+
+            {registered.signedIn && (
+              <div className="text-[13px] text-[#AEB4C0]/80">
+                {resendState === 'sent' ? (
+                  <span className="text-[#2F9D70]">A new verification email is on its way.</span>
+                ) : resendState === 'failed' ? (
+                  <span className="text-red-300">Couldn&apos;t resend right now. Please wait a minute and try again.</span>
+                ) : (
+                  <>
+                    Didn&apos;t get the email?{' '}
+                    <button
+                      type="button"
+                      onClick={resend}
+                      disabled={resendState === 'busy'}
+                      className="text-[#E3C27A] font-bold hover:underline cursor-pointer disabled:opacity-60 inline-flex items-center gap-1"
+                    >
+                      {resendState === 'busy' && <Loader2 className="w-3 h-3 animate-spin" />}
+                      Resend
+                    </button>
+                  </>
+                )}
+              </div>
+            )}
+          </div>
+        ) : (
         <form onSubmit={handleSubmit} className="p-5 space-y-4 text-sm">
           {mode === 'register' && (
             <div className="space-y-1">
@@ -90,6 +184,7 @@ export default function AuthModal({ mode, onClose, onSwitchMode, onSuccess }: Au
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
+                autoComplete="name"
                 placeholder="Your name"
                 className="w-full bg-[#11141A] border border-[rgba(255,255,255,0.08)] rounded p-2.5 text-sm text-[#F7F4EC] focus:outline-none focus:border-[#C8A45D]/50"
               />
@@ -105,6 +200,7 @@ export default function AuthModal({ mode, onClose, onSwitchMode, onSuccess }: Au
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              autoComplete="email"
               placeholder="e.g. investor@vault.com"
               className="w-full bg-[#11141A] border border-[rgba(255,255,255,0.08)] rounded p-2.5 text-sm text-[#F7F4EC] focus:outline-none focus:border-[#C8A45D]/50"
             />
@@ -118,10 +214,11 @@ export default function AuthModal({ mode, onClose, onSwitchMode, onSuccess }: Au
               <input
                 type="password"
                 required
-                minLength={6}
+                minLength={mode === 'register' ? 6 : undefined}
+                autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Minimum 6 characters"
+                placeholder={mode === 'register' ? 'Minimum 6 characters' : 'Your password'}
                 className="w-full bg-[#11141A] border border-[rgba(255,255,255,0.08)] rounded p-2.5 text-sm text-[#F7F4EC] focus:outline-none focus:border-[#C8A45D]/50"
               />
             </div>
@@ -204,6 +301,7 @@ export default function AuthModal({ mode, onClose, onSwitchMode, onSuccess }: Au
             )}
           </div>
         </form>
+        )}
       </div>
     </div>
   );

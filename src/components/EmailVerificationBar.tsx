@@ -36,7 +36,7 @@ async function idToken(): Promise<string | null> {
   return user ? user.getIdToken() : null;
 }
 
-async function sendVerification(reason: 'resend' | 'login'): Promise<SendResult> {
+export async function sendVerification(reason: 'resend' | 'login'): Promise<SendResult> {
   const token = await idToken();
   if (!token) return { sent: false };
   let result: SendResult;

@@ -1,4 +1,6 @@
 import { jwtDecode } from 'jwt-decode';
+import { updateProfile } from 'firebase/auth';
+import { auth } from '@/firebase/config';
 import { bffRequest } from '@/services/bffClient';
 import { syncCart } from '@/services/cartService';
 import { userProfile } from '@/lib/userProfile';
@@ -148,7 +150,42 @@ export async function loginWithEmail(email: string, password: string) {
   return { authUser, details, ...b2b };
 }
 
-export async function registerWithEmail(email: string, password: string) {
+/** Saves the name typed at sign-up on the Firebase user and, when the CRM has the account, on its profile. */
+async function saveSignupName(authUser: AuthUser, name: string): Promise<AuthUser> {
+  const fullName = name.trim();
+  if (!fullName) return authUser;
+  try {
+    if (auth.currentUser) await updateProfile(auth.currentUser, { displayName: fullName });
+  } catch {
+    // Name is optional at sign-up; the account page can still set it.
+  }
+  const [firstname, ...rest] = fullName.split(/\s+/);
+  try {
+    await updateUserProfile(
+      {
+        uid: authUser.userId,
+        email: authUser.email,
+        emailId: authUser.email,
+        firstname,
+        lastname: rest.join(' ') || undefined,
+        displayName: fullName,
+      },
+      authUser.token
+    );
+  } catch {
+    // The CRM record may not be linked yet right after sign-up.
+  }
+  const updated = { ...authUser, displayName: fullName, name: fullName };
+  persistAuthUser(updated);
+  return updated;
+}
+
+/**
+ * Creates the account (the BFF sends the verification email), then signs the user in.
+ * `created` is false when the email already had an account and the password matched it.
+ * `authUser` is null when the account was created but signing in right away failed.
+ */
+export async function registerWithEmail(email: string, password: string, name = '') {
   let signupRes: { error?: boolean; message?: string };
   try {
     signupRes = await signupAccount(email, password);
@@ -156,19 +193,23 @@ export async function registerWithEmail(email: string, password: string) {
     signupRes = { error: true, message: e instanceof Error ? e.message : 'Signup failed' };
   }
 
-  if (signupRes?.error) {
-    const msg = signupRes.message || 'Registration failed';
-    const alreadyExists = /already|exist|EMAIL_EXISTS/i.test(msg);
-    if (!alreadyExists) throw new Error(msg);
+  const alreadyExists =
+    Boolean(signupRes?.error) && /already|exist|EMAIL_EXISTS/i.test(signupRes.message || '');
+  if (signupRes?.error && !alreadyExists) {
+    throw new Error(signupRes.message || 'Registration failed');
   }
+  const created = !signupRes?.error;
 
   try {
-    return await loginWithEmail(email, password);
+    const session = await loginWithEmail(email, password);
+    const authUser = created ? await saveSignupName(session.authUser, name) : session.authUser;
+    return { ...session, authUser, created };
   } catch (e) {
-    if (!signupRes?.error) {
-      throw new Error('Account created. Please sign in with your email and password.');
+    if (created) {
+      return { authUser: null, isB2b: false, companies: [] as B2BCompany[], created };
     }
-    throw e instanceof Error ? e : new Error(signupRes.message || 'Registration failed');
+    // The email is registered and the password did not match it.
+    throw new Error('EMAIL_EXISTS');
   }
 }
 
