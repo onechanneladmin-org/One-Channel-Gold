@@ -219,6 +219,7 @@ export default function Checkout({
     else if (paymentMethod === "paybyaffirm") paymentType = "affirm";
     else if (paymentMethod === "paybyacima") paymentType = "acima";
     else if (paymentMethod === "googlepay") paymentType = "google_pay";
+    else if (typeof paymentMethod === "string" && paymentMethod) paymentType = paymentMethod;
     trackAddPaymentInfo(
       cart,
       computeCheckoutGrandTotal(),

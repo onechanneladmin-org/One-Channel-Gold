@@ -21,6 +21,16 @@ import { useAppSelector } from "@/store/hooks";
 import { showToastMessage } from "@SharedLibrary/utils/Utils";
 import type { ShippingFormData } from "./ShippingForm";
 import { money } from '@/components/shared/CurrencyFormat';
+import {
+  AlipayMark,
+  MastercardMark,
+  ToyyibPayMark,
+  TouchNGoMark,
+  VisaMark,
+} from '@/components/shared/PaymentLogos';
+
+const GOOGLE_PAY_ICON =
+  "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciICB2aWV3Qm94PSIwIDAgNDggNDgiIHdpZHRoPSI1MHB4IiBoZWlnaHQ9IjUwcHgiIGJhc2VQcm9maWxlPSJiYXNpYyI+PHBhdGggZmlsbD0iI2U2NGExOSIgZD0iTTQyLjg1OCwxMS45NzVjLTQuNTQ2LTIuNjI0LTEwLjM1OS0xLjA2NS0xMi45ODUsMy40ODFMMjMuMjUsMjYuOTI3CWMtMS45MTYsMy4zMTIsMC41NTEsNC40NywzLjMwMSw2LjExOWw2LjM3MiwzLjY3OGMyLjE1OCwxLjI0NSw0LjkxNCwwLjUwNiw2LjE1OC0xLjY0OWw2LjgwNy0xMS43ODkJQzQ4LjE3NiwxOS4zMjUsNDYuODE5LDE0LjI2Miw0Mi44NTgsMTEuOTc1eiIvPjxwYXRoIGZpbGw9IiNmYmMwMmQiIGQ9Ik0zNS4zNjUsMTYuNzIzbC02LjM3Mi0zLjY3OGMtMy41MTctMS45NTMtNS41MDktMi4wODItNi45NTQsMC4yMTRsLTkuMzk4LDE2LjI3NQljLTIuNjI0LDQuNTQzLTEuMDYyLDEwLjM1MywzLjQ4MSwxMi45NzFjMy45NjEsMi4yODcsOS4wMjQsMC45MywxMS4zMTEtMy4wMzFsOS41NzgtMTYuNTkJQzM4LjI2MSwyMC43MjcsMzcuNTIzLDE3Ljk2OCwzNS4zNjUsMTYuNzIzeiIvPjxwYXRoIGZpbGw9IiM0M2EwNDciIGQ9Ik0zNi41OTEsOC4zNTZsLTQuNDc2LTIuNTg1Yy00Ljk1LTIuODU3LTExLjI4LTEuMTYzLTE0LjEzNywzLjc4N0w5LjQ1NywyNC4zMTcJYy0xLjI1OSwyLjE3Ny0wLjUxMSw0Ljk2NCwxLjY2Niw2LjIybDUuMDEyLDIuODk0YzIuNDc1LDEuNDMsNS42MzksMC41ODIsNy4wNjktMS44OTRsOS43MzUtMTYuODYJYzIuMDE3LTMuNDkyLDYuNDgxLTQuNjg5LDkuOTc0LTIuNjcyTDM2LjU5MSw4LjM1NnoiLz48cGF0aCBmaWxsPSIjMWU4OGU1IiBkPSJNMTkuMTg5LDEzLjc4MWwtNC44MzgtMi43ODdjLTIuMTU4LTEuMjQyLTQuOTE0LTAuNTA2LTYuMTU4LDEuNjQ2bC01LjgwNCwxMC4wMwljLTIuODU3LDQuOTM2LTEuMTYzLDExLjI1MiwzLjc4NywxNC4xMDFsMy42ODMsMi4xMjFsNC40NjcsMi41NzNsMS45MzksMS4xMTVjLTMuNDQyLTIuMzA0LTQuNTM1LTYuOTItMi40My0xMC41NTVsMS41MDMtMi41OTYJbDUuNTA0LTkuNTFDMjIuMDgzLDE3Ljc3NCwyMS4zNDQsMTUuMDIzLDE5LjE4OSwxMy43ODF6Ii8+PC9zdmc+";
 
 interface PaymentFormData {
   cardNumber: string;
@@ -172,9 +182,8 @@ export default function PaymentForm({
     {
       label: "Credit / Debit card",
       value: false,
-      description: "Visa, Mastercard",
+      description: "Visa and Mastercard",
       icon: "card",
-      showCardLogos: true,
       available: true,
     },
     // Google Pay - Only if Square is configured
@@ -229,24 +238,24 @@ export default function PaymentForm({
     // Malaysian payment methods (meeting 2026-12-10). Shown now; they take payments once
     // OneGold's merchant accounts are connected on the backend.
     {
-      label: "ToyyibPay (FPX online banking)",
-      value: "toyyibpay",
-      description: "",
-      icon: "toyyibpay",
-      available: true,
-    },
-    {
       label: "Touch 'n Go eWallet",
       value: "tng",
-      description: "",
+      description: "Pay from your TNG eWallet balance",
       icon: "tng",
       available: true,
     },
     {
       label: "Alipay",
       value: "alipay",
-      description: "",
+      description: "Pay with Alipay or Alipay+ wallets",
       icon: "alipay",
+      available: true,
+    },
+    {
+      label: "ToyyibPay",
+      value: "toyyibpay",
+      description: "FPX online banking with any Malaysian bank",
+      icon: "toyyibpay",
       available: true,
     },
   ].filter((option) => option.available);
@@ -612,16 +621,11 @@ export default function PaymentForm({
           <div className="space-y-3">
             {paymentOptions.map((option) => {
               const isSelected =
-                (paymentMethod === true && option.value === true) ||
-                (paymentMethod === "paybyaffirm" &&
-                  option.value === "paybyaffirm") ||
-                (paymentMethod === "paybyacima" &&
-                  option.value === "paybyacima") ||
-                (paymentMethod === "googlepay" &&
-                  option.value === "googlepay") ||
                 paymentMethod === option.value ||
-                ((paymentMethod === false || !paymentMethod) &&
-                  option.value === false);
+                (!paymentMethod && option.value === false);
+              const isPending =
+                typeof option.value === "string" &&
+                Boolean(pendingGatewayMethods[option.value]);
 
               return (
                 <div
@@ -637,50 +641,41 @@ export default function PaymentForm({
                       type="radio"
                       name="paymentMethod"
                       checked={isSelected}
-                      onChange={() => {
-                        if (option.value === true) {
-                          handlePaymentMethodChange(true);
-                        } else if (option.value === "paybyaffirm") {
-                          handlePaymentMethodChange("paybyaffirm");
-                        } else if (option.value === "paybyacima") {
-                          handlePaymentMethodChange("paybyacima");
-                        } else if (option.value === "googlepay") {
-                          handlePaymentMethodChange("googlepay");
-                        } else {
-                          handlePaymentMethodChange(false);
-                        }
-                      }}
+                      onChange={() => handlePaymentMethodChange(option.value)}
                       className="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500 focus:ring-2 cursor-pointer"
                     />
 
-                    <div className="flex-1 ml-4">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <span className="text-[16px] font-medium text-black">
-                            {option.label}
-                          </span>
-                          {option.description && (
-                            <span className="text-[14px] text-gray-600 ml-2">
-                              • {option.description}
+                    <div className="flex-1 ml-4 min-w-0">
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="text-[16px] font-medium text-black">
+                              {option.label}
                             </span>
+                            {isPending && (
+                              <span className="text-[11px] font-semibold uppercase tracking-wide text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded">
+                                Coming soon
+                              </span>
+                            )}
+                          </div>
+                          {option.description && (
+                            <p className="text-[13px] text-gray-500 mt-0.5">
+                              {option.description}
+                            </p>
                           )}
                         </div>
 
                         {/* Payment Method Logos/Icons */}
-                        <div className="flex items-center gap-2">
-                          {option.showCardLogos && isSelected && (
-                            <div className="flex items-center gap-1">
-                              <span className="text-[10px] font-bold text-blue-600 bg-blue-100 px-1.5 py-0.5 rounded">
-                                VISA
-                              </span>
-                              <span className="text-[10px] font-bold text-orange-600 bg-orange-100 px-1.5 py-0.5 rounded">
-                                MC
-                              </span>
-                              <span className="text-[10px] font-bold text-gray-700 bg-gray-100 px-1.5 py-0.5 rounded">
-                                DEBIT
-                              </span>
-                            </div>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          {option.icon === "card" && (
+                            <>
+                              <VisaMark />
+                              <MastercardMark />
+                            </>
                           )}
+                          {option.icon === "tng" && <TouchNGoMark />}
+                          {option.icon === "alipay" && <AlipayMark />}
+                          {option.icon === "toyyibpay" && <ToyyibPayMark />}
                           {option.icon === "affirm" && (
                             <span className="text-[12px] font-semibold text-purple-600">
                               affirm
@@ -693,9 +688,9 @@ export default function PaymentForm({
                           )}
                           {option.icon === "googlepay" && (
                             <img
-                              alt="svgImg"
+                              alt="Google Pay"
                               style={{ height: "25px", width: "25px" }}
-                              src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciICB2aWV3Qm94PSIwIDAgNDggNDgiIHdpZHRoPSI1MHB4IiBoZWlnaHQ9IjUwcHgiIGJhc2VQcm9maWxlPSJiYXNpYyI+PHBhdGggZmlsbD0iI2U2NGExOSIgZD0iTTQyLjg1OCwxMS45NzVjLTQuNTQ2LTIuNjI0LTEwLjM1OS0xLjA2NS0xMi45ODUsMy40ODFMMjMuMjUsMjYuOTI3CWMtMS45MTYsMy4zMTIsMC41NTEsNC40NywzLjMwMSw2LjExOWw2LjM3MiwzLjY3OGMyLjE1OCwxLjI0NSw0LjkxNCwwLjUwNiw2LjE1OC0xLjY0OWw2LjgwNy0xMS43ODkJQzQ4LjE3NiwxOS4zMjUsNDYuODE5LDE0LjI2Miw0Mi44NTgsMTEuOTc1eiIvPjxwYXRoIGZpbGw9IiNmYmMwMmQiIGQ9Ik0zNS4zNjUsMTYuNzIzbC02LjM3Mi0zLjY3OGMtMy41MTctMS45NTMtNS41MDktMi4wODItNi45NTQsMC4yMTRsLTkuMzk4LDE2LjI3NQljLTIuNjI0LDQuNTQzLTEuMDYyLDEwLjM1MywzLjQ4MSwxMi45NzFjMy45NjEsMi4yODcsOS4wMjQsMC45MywxMS4zMTEtMy4wMzFsOS41NzgtMTYuNTkJQzM4LjI2MSwyMC43MjcsMzcuNTIzLDE3Ljk2OCwzNS4zNjUsMTYuNzIzeiIvPjxwYXRoIGZpbGw9IiM0M2EwNDciIGQ9Ik0zNi41OTEsOC4zNTZsLTQuNDc2LTIuNTg1Yy00Ljk1LTIuODU3LTExLjI4LTEuMTYzLTE0LjEzNywzLjc4N0w5LjQ1NywyNC4zMTcJYy0xLjI1OSwyLjE3Ny0wLjUxMSw0Ljk2NCwxLjY2Niw2LjIybDUuMDEyLDIuODk0YzIuNDc1LDEuNDMsNS42MzksMC41ODIsNy4wNjktMS44OTRsOS43MzUtMTYuODYJYzIuMDE3LTMuNDkyLDYuNDgxLTQuNjg5LDkuOTc0LTIuNjcyTDM2LjU5MSw4LjM1NnoiLz48cGF0aCBmaWxsPSIjMWU4OGU1IiBkPSJNMTkuMTg5LDEzLjc4MWwtNC44MzgtMi43ODdjLTIuMTU4LTEuMjQyLTQuOTE0LTAuNTA2LTYuMTU4LDEuNjQ2bC01LjgwNCwxMC4wMwljLTIuODU3LDQuOTM2LTEuMTYzLDExLjI1MiwzLjc4NywxNC4xMDFsMy42ODMsMi4xMjFsNC40NjcsMi41NzNsMS45MzksMS4xMTVjLTMuNDQyLTIuMzA0LTQuNTM1LTYuOTItMi40My0xMC41NTVsMS41MDMtMi41OTYJbDUuNTA0LTkuNTFDMjIuMDgzLDE3Ljc3NCwyMS4zNDQsMTUuMDIzLDE5LjE4OSwxMy43ODF6Ii8+PC9zdmc+"
+                              src={GOOGLE_PAY_ICON}
                             />
                           )}
                         </div>
@@ -703,10 +698,10 @@ export default function PaymentForm({
                     </div>
                   </label>
 
-                  {isSelected && typeof option.value === "string" && pendingGatewayMethods[option.value] && (
-                    <div className="px-4 pb-4 pt-0 text-[14px] text-gray-700">
-                      {pendingGatewayMethods[option.value]} will be available once OneGold&apos;s merchant
-                      account is connected. Please choose Credit / Debit card to complete this order today.
+                  {isSelected && isPending && (
+                    <div className="mx-4 mb-4 rounded-[8px] border border-amber-200 bg-amber-50 px-3.5 py-3 text-[14px] text-amber-900">
+                      {pendingGatewayMethods[option.value as string]} is coming soon to OneGold. To complete
+                      this order today, please pay by <b>Credit / Debit card</b> (Visa or Mastercard).
                     </div>
                   )}
 
@@ -1110,6 +1105,15 @@ export default function PaymentForm({
               Place Order
             </button>
           )}
+        {typeof paymentMethod === "string" && pendingGatewayMethods[paymentMethod] && (
+          <button
+            type="button"
+            disabled
+            className="flex-1 h-[56px] bg-gray-300 text-gray-600 rounded-[8px] font-bold text-[16px] cursor-not-allowed"
+          >
+            {pendingGatewayMethods[paymentMethod]} coming soon
+          </button>
+        )}
       </div>
     </div>
   );
