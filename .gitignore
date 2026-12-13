@@ -33,3 +33,4 @@ SharedLibrary/
 
 # Wrangler / OpenNext local state
 .wrangler/
+.open-next/

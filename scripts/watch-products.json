@@ -1,0 +1,1152 @@
+[
+ {
+  "sku": "OG-WT-001",
+  "mpn": "OG-WT-001",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Men's Classic 18K Gold Dress Watch",
+   "description": "<p>A slim round dress watch in solid 18K yellow gold, with a champagne sunburst dial and a brown leather strap.</p><p>FEATURES<br>• Purity: 18K gold, 750 (75%)<br>• Approx. gold weight: 38.0 g<br>• Case size: 40 mm<br>• Movement: Automatic<br>• Dial: Champagne sunburst with gold baton markers<br>• Strap / bracelet: Brown leather strap with 18K gold buckle<br>• Water resistance: 30 m<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• 2-year OneGold warranty<br>• Price includes 45% for movement and making</p>",
+   "status": "published",
+   "category": [
+    "WATCHES"
+   ],
+   "purity": "18K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "male",
+   "tags": "18K Gold, Gold Watches, Malaysia, Watches",
+   "title_length": 34,
+   "description_length": 541,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-12T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-12T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 38.0,
+   "color": "Yellow Gold",
+   "Gold Kt": "18K",
+   "Purity": "750 (75%)",
+   "Case Size": "40 mm",
+   "Movement": "Automatic",
+   "Dial": "Champagne sunburst with gold baton markers",
+   "Strap": "Brown leather strap with 18K gold buckle",
+   "Water Resistance": "30 m",
+   "Making Charge": "45%"
+  },
+  "price": {
+   "default": 20620,
+   "wh1": 20620
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-watches/OG-WT-001.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-12T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 2
+  },
+  "totalqtySum": 2,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 2,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-watches-2026-12-12"
+ },
+ {
+  "sku": "OG-WT-002",
+  "mpn": "OG-WT-002",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Men's 18K Gold Bracelet Watch",
+   "description": "<p>A full-gold watch: solid 18K case and a heavy three-row link bracelet, with a gold dial and date window.</p><p>FEATURES<br>• Purity: 18K gold, 750 (75%)<br>• Approx. gold weight: 135.0 g<br>• Case size: 41 mm<br>• Movement: Automatic<br>• Dial: Gold dial with applied hour markers and date window<br>• Strap / bracelet: Solid 18K gold link bracelet with fold-over clasp<br>• Water resistance: 100 m<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• 2-year OneGold warranty<br>• Price includes 30% for movement and making</p>",
+   "status": "published",
+   "category": [
+    "WATCHES"
+   ],
+   "purity": "18K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "male",
+   "tags": "18K Gold, Gold Watches, Malaysia, Watches",
+   "title_length": 29,
+   "description_length": 557,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-12T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-12T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 135.0,
+   "color": "Yellow Gold",
+   "Gold Kt": "18K",
+   "Purity": "750 (75%)",
+   "Case Size": "41 mm",
+   "Movement": "Automatic",
+   "Dial": "Gold dial with applied hour markers and date window",
+   "Strap": "Solid 18K gold link bracelet with fold-over clasp",
+   "Water Resistance": "100 m",
+   "Making Charge": "30%"
+  },
+  "price": {
+   "default": 65670,
+   "wh1": 65670
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-watches/OG-WT-002.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-12T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 2
+  },
+  "totalqtySum": 2,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 2,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-watches-2026-12-12"
+ },
+ {
+  "sku": "OG-WT-003",
+  "mpn": "OG-WT-003",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Women's 18K Gold Petite Bracelet Watch",
+   "description": "<p>A small round watch with a mother-of-pearl dial on a fine 18K gold link bracelet.</p><p>FEATURES<br>• Purity: 18K gold, 750 (75%)<br>• Approx. gold weight: 62.0 g<br>• Case size: 26 mm<br>• Movement: Quartz<br>• Dial: Mother-of-pearl with gold dot markers<br>• Strap / bracelet: Solid 18K gold fine link bracelet<br>• Water resistance: 30 m<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• 2-year OneGold warranty<br>• Price includes 35% for movement and making</p>",
+   "status": "published",
+   "category": [
+    "WATCHES"
+   ],
+   "purity": "18K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "18K Gold, Gold Watches, Malaysia, Watches",
+   "title_length": 38,
+   "description_length": 499,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-12T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-12T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 62.0,
+   "color": "Yellow Gold",
+   "Gold Kt": "18K",
+   "Purity": "750 (75%)",
+   "Case Size": "26 mm",
+   "Movement": "Quartz",
+   "Dial": "Mother-of-pearl with gold dot markers",
+   "Strap": "Solid 18K gold fine link bracelet",
+   "Water Resistance": "30 m",
+   "Making Charge": "35%"
+  },
+  "price": {
+   "default": 31320,
+   "wh1": 31320
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-watches/OG-WT-003.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-12T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 2
+  },
+  "totalqtySum": 2,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 2,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-watches-2026-12-12"
+ },
+ {
+  "sku": "OG-WT-004",
+  "mpn": "OG-WT-004",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Women's 22K Gold Bangle Watch",
+   "description": "<p>A small oval watch set into a hinged 22K gold bangle, worn like a bracelet.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 48.0 g<br>• Case size: 22 mm<br>• Movement: Quartz<br>• Dial: White dial with gold Roman numerals<br>• Strap / bracelet: Hinged 22K gold bangle with push clasp<br>• Water resistance: 30 m<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• 2-year OneGold warranty<br>• Price includes 30% for movement and making</p>",
+   "status": "published",
+   "category": [
+    "WATCHES"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Gold Watches, Malaysia, Watches",
+   "title_length": 29,
+   "description_length": 498,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-12T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-12T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 48.0,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Case Size": "22 mm",
+   "Movement": "Quartz",
+   "Dial": "White dial with gold Roman numerals",
+   "Strap": "Hinged 22K gold bangle with push clasp",
+   "Water Resistance": "30 m",
+   "Making Charge": "30%"
+  },
+  "price": {
+   "default": 28520,
+   "wh1": 28520
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-watches/OG-WT-004.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-12T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 2
+  },
+  "totalqtySum": 2,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 2,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-watches-2026-12-12"
+ },
+ {
+  "sku": "OG-WT-005",
+  "mpn": "OG-WT-005",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Men's 18K Gold Chronograph Watch",
+   "description": "<p>A sporty chronograph in solid 18K gold, with a black dial, three sub-dials and a tachymeter bezel.</p><p>FEATURES<br>• Purity: 18K gold, 750 (75%)<br>• Approx. gold weight: 145.0 g<br>• Case size: 42 mm<br>• Movement: Automatic chronograph<br>• Dial: Black dial with three gold sub-dials<br>• Strap / bracelet: Solid 18K gold link bracelet with fold-over clasp<br>• Water resistance: 100 m<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• 2-year OneGold warranty<br>• Price includes 40% for movement and making</p>",
+   "status": "published",
+   "category": [
+    "WATCHES"
+   ],
+   "purity": "18K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "male",
+   "tags": "18K Gold, Gold Watches, Malaysia, Watches",
+   "title_length": 32,
+   "description_length": 548,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-12T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-12T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 145.0,
+   "color": "Yellow Gold",
+   "Gold Kt": "18K",
+   "Purity": "750 (75%)",
+   "Case Size": "42 mm",
+   "Movement": "Automatic chronograph",
+   "Dial": "Black dial with three gold sub-dials",
+   "Strap": "Solid 18K gold link bracelet with fold-over clasp",
+   "Water Resistance": "100 m",
+   "Making Charge": "40%"
+  },
+  "price": {
+   "default": 75960,
+   "wh1": 75960
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-watches/OG-WT-005.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-12T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 2
+  },
+  "totalqtySum": 2,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 2,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-watches-2026-12-12"
+ },
+ {
+  "sku": "OG-WT-006",
+  "mpn": "OG-WT-006",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Rectangular 18K Gold Watch with Leather Strap",
+   "description": "<p>A rectangular 18K gold case with a cream dial and Roman numerals, on a black leather strap.</p><p>FEATURES<br>• Purity: 18K gold, 750 (75%)<br>• Approx. gold weight: 34.0 g<br>• Case size: 27 x 35 mm<br>• Movement: Quartz<br>• Dial: Cream dial with black Roman numerals<br>• Strap / bracelet: Black leather strap with 18K gold buckle<br>• Water resistance: 30 m<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• 2-year OneGold warranty<br>• Price includes 45% for movement and making</p>",
+   "status": "published",
+   "category": [
+    "WATCHES"
+   ],
+   "purity": "18K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "18K Gold, Gold Watches, Malaysia, Watches",
+   "title_length": 45,
+   "description_length": 520,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-12T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-12T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 34.0,
+   "color": "Yellow Gold",
+   "Gold Kt": "18K",
+   "Purity": "750 (75%)",
+   "Case Size": "27 x 35 mm",
+   "Movement": "Quartz",
+   "Dial": "Cream dial with black Roman numerals",
+   "Strap": "Black leather strap with 18K gold buckle",
+   "Water Resistance": "30 m",
+   "Making Charge": "45%"
+  },
+  "price": {
+   "default": 18450,
+   "wh1": 18450
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-watches/OG-WT-006.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-12T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 2
+  },
+  "totalqtySum": 2,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 2,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-watches-2026-12-12"
+ },
+ {
+  "sku": "OG-WT-007",
+  "mpn": "OG-WT-007",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "18K Rose Gold Moon Phase Watch",
+   "description": "<p>A round 18K rose gold watch with a deep blue dial and a moon phase window at six o'clock.</p><p>FEATURES<br>• Purity: 18K gold, 750 (75%)<br>• Approx. gold weight: 42.0 g<br>• Case size: 40 mm<br>• Movement: Automatic with moon phase<br>• Dial: Deep blue dial with moon phase window<br>• Strap / bracelet: Dark brown leather strap with 18K rose gold buckle<br>• Water resistance: 50 m<br>• Colour: Rose Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• 2-year OneGold warranty<br>• Price includes 55% for movement and making</p>",
+   "status": "published",
+   "category": [
+    "WATCHES"
+   ],
+   "purity": "18K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "male",
+   "tags": "18K Gold, Gold Watches, Malaysia, Watches",
+   "title_length": 30,
+   "description_length": 541,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-12T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-12T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 42.0,
+   "color": "Rose Gold",
+   "Gold Kt": "18K",
+   "Purity": "750 (75%)",
+   "Case Size": "40 mm",
+   "Movement": "Automatic with moon phase",
+   "Dial": "Deep blue dial with moon phase window",
+   "Strap": "Dark brown leather strap with 18K rose gold buckle",
+   "Water Resistance": "50 m",
+   "Making Charge": "55%"
+  },
+  "price": {
+   "default": 24360,
+   "wh1": 24360
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-watches/OG-WT-007.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-12T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 2
+  },
+  "totalqtySum": 2,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 2,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-watches-2026-12-12"
+ },
+ {
+  "sku": "OG-WT-008",
+  "mpn": "OG-WT-008",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Women's 18K Gold Watch with Diamond Bezel",
+   "description": "<p>A round 18K gold watch with a bezel of 0.48 ct natural diamonds and diamond hour markers.</p><p>FEATURES<br>• Purity: 18K gold, 750 (75%)<br>• Approx. gold weight: 58.0 g<br>• Case size: 30 mm<br>• Movement: Quartz<br>• Dial: Silver dial with diamond hour markers<br>• Strap / bracelet: Solid 18K gold link bracelet<br>• Water resistance: 30 m<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• 2-year OneGold warranty<br>• Price includes 60% for movement and making</p>",
+   "status": "published",
+   "category": [
+    "WATCHES"
+   ],
+   "purity": "18K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "18K Gold, Gold Watches, Malaysia, Watches",
+   "title_length": 41,
+   "description_length": 502,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-12T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-12T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 58.0,
+   "color": "Yellow Gold",
+   "Gold Kt": "18K",
+   "Purity": "750 (75%)",
+   "Case Size": "30 mm",
+   "Movement": "Quartz",
+   "Dial": "Silver dial with diamond hour markers",
+   "Strap": "Solid 18K gold link bracelet",
+   "Water Resistance": "30 m",
+   "Making Charge": "60%"
+  },
+  "price": {
+   "default": 34730,
+   "wh1": 34730
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-watches/OG-WT-008.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-12T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 2
+  },
+  "totalqtySum": 2,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 2,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-watches-2026-12-12"
+ },
+ {
+  "sku": "OG-WT-009",
+  "mpn": "OG-WT-009",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Men's 18K Gold Skeleton Automatic Watch",
+   "description": "<p>An open-worked dial shows the gold-toned automatic movement inside a solid 18K gold case.</p><p>FEATURES<br>• Purity: 18K gold, 750 (75%)<br>• Approx. gold weight: 44.0 g<br>• Case size: 41 mm<br>• Movement: Automatic, open-worked<br>• Dial: Open skeleton dial showing the movement<br>• Strap / bracelet: Black leather strap with 18K gold buckle<br>• Water resistance: 50 m<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• 2-year OneGold warranty<br>• Price includes 60% for movement and making</p>",
+   "status": "published",
+   "category": [
+    "WATCHES"
+   ],
+   "purity": "18K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "male",
+   "tags": "18K Gold, Gold Watches, Malaysia, Watches",
+   "title_length": 39,
+   "description_length": 532,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-12T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-12T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 44.0,
+   "color": "Yellow Gold",
+   "Gold Kt": "18K",
+   "Purity": "750 (75%)",
+   "Case Size": "41 mm",
+   "Movement": "Automatic, open-worked",
+   "Dial": "Open skeleton dial showing the movement",
+   "Strap": "Black leather strap with 18K gold buckle",
+   "Water Resistance": "50 m",
+   "Making Charge": "60%"
+  },
+  "price": {
+   "default": 26340,
+   "wh1": 26340
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-watches/OG-WT-009.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-12T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 2
+  },
+  "totalqtySum": 2,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 2,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-watches-2026-12-12"
+ },
+ {
+  "sku": "OG-WT-010",
+  "mpn": "OG-WT-010",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "18K Gold Pocket Watch with Chain",
+   "description": "<p>A hunter-case pocket watch in 18K gold with an engraved cover, white dial and a matching gold chain.</p><p>FEATURES<br>• Purity: 18K gold, 750 (75%)<br>• Approx. gold weight: 68.0 g<br>• Case size: 48 mm<br>• Movement: Manual wind<br>• Dial: White enamel-style dial with Roman numerals<br>• Strap / bracelet: 18K gold hunter case and 14 in gold chain<br>• Water resistance: Not water resistant<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• 2-year OneGold warranty<br>• Price includes 40% for movement and making</p>",
+   "status": "published",
+   "category": [
+    "WATCHES"
+   ],
+   "purity": "18K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "male",
+   "tags": "18K Gold, Gold Watches, Malaysia, Watches",
+   "title_length": 32,
+   "description_length": 552,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-12T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-12T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 68.0,
+   "color": "Yellow Gold",
+   "Gold Kt": "18K",
+   "Purity": "750 (75%)",
+   "Case Size": "48 mm",
+   "Movement": "Manual wind",
+   "Dial": "White enamel-style dial with Roman numerals",
+   "Strap": "18K gold hunter case and 14 in gold chain",
+   "Water Resistance": "Not water resistant",
+   "Making Charge": "40%"
+  },
+  "price": {
+   "default": 35620,
+   "wh1": 35620
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-watches/OG-WT-010.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-12T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 2
+  },
+  "totalqtySum": 2,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 2,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-watches-2026-12-12"
+ }
+]

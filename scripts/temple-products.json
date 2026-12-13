@@ -1,0 +1,5602 @@
+[
+ {
+  "sku": "OG-NK-001",
+  "mpn": "OG-NK-001",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Lakshmi Coin Temple Haaram",
+   "description": "<p>A long haaram of 21 hand-chased Lakshmi coins strung on a flat antique chain, finished with a lotus drop.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 68.4 g<br>• Finish: Antique matte<br>• Size / length: 30 in<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 14% making charge</p>",
+   "status": "published",
+   "category": [
+    "NECKLACES"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Necklaces",
+   "title_length": 26,
+   "description_length": 361,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 68.4,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Antique matte",
+   "Size": "30 in",
+   "Making Charge": "14%"
+  },
+  "price": {
+   "default": 35640,
+   "wh1": 35640
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-NK-001.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-NK-002",
+  "mpn": "OG-NK-002",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Peacock Mango Mala Long Necklace",
+   "description": "<p>Mango (kairi) motifs alternate with paired peacocks, with a centre pendant of a peacock in full display.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 54.2 g<br>• Finish: Antique matte<br>• Size / length: 28 in<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 13% making charge</p>",
+   "status": "published",
+   "category": [
+    "NECKLACES"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Necklaces",
+   "title_length": 32,
+   "description_length": 360,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 54.2,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Antique matte",
+   "Size": "28 in",
+   "Making Charge": "13%"
+  },
+  "price": {
+   "default": 27990,
+   "wh1": 27990
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-NK-002.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-NK-003",
+  "mpn": "OG-NK-003",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Kasu Mala Coin Necklace",
+   "description": "<p>A classic kasu mala: rows of embossed coins overlapping on a soft, flexible base.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 47.6 g<br>• Finish: Bright polish<br>• Size / length: 26 in<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 11% making charge</p>",
+   "status": "published",
+   "category": [
+    "NECKLACES"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Necklaces",
+   "title_length": 23,
+   "description_length": 337,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 47.6,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Bright polish",
+   "Size": "26 in",
+   "Making Charge": "11%"
+  },
+  "price": {
+   "default": 24150,
+   "wh1": 24150
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-NK-003.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-NK-004",
+  "mpn": "OG-NK-004",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Gajalakshmi Pendant Long Haaram",
+   "description": "<p>Twin elephants flank Lakshmi on the centre pendant, with ruby-red stones and a fringe of gold beads.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 72.9 g<br>• Finish: Antique with ruby-red stones<br>• Size / length: 32 in<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 15% making charge</p>",
+   "status": "published",
+   "category": [
+    "NECKLACES"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Necklaces",
+   "title_length": 31,
+   "description_length": 371,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 72.9,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Antique with ruby-red stones",
+   "Size": "32 in",
+   "Making Charge": "15%"
+  },
+  "price": {
+   "default": 38310,
+   "wh1": 38310
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-NK-004.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-NK-005",
+  "mpn": "OG-NK-005",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Lotus Bud Temple Necklace",
+   "description": "<p>Closed lotus buds link into a medium-length temple necklace that sits just below the collarbone.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 38.5 g<br>• Finish: Antique matte<br>• Size / length: 20 in<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 13% making charge</p>",
+   "status": "published",
+   "category": [
+    "NECKLACES"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Necklaces",
+   "title_length": 25,
+   "description_length": 352,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 38.5,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Antique matte",
+   "Size": "20 in",
+   "Making Charge": "13%"
+  },
+  "price": {
+   "default": 19880,
+   "wh1": 19880
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-NK-005.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-NK-006",
+  "mpn": "OG-NK-006",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Nakshi Ball Bead Mala",
+   "description": "<p>Hand-chased nakshi gold beads graduate from small at the clasp to large at the centre.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 41.3 g<br>• Finish: Nakshi hand-chased<br>• Size / length: 24 in<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 12% making charge</p>",
+   "status": "published",
+   "category": [
+    "NECKLACES"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Necklaces",
+   "title_length": 21,
+   "description_length": 347,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 41.3,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Nakshi hand-chased",
+   "Size": "24 in",
+   "Making Charge": "12%"
+  },
+  "price": {
+   "default": 21140,
+   "wh1": 21140
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-NK-006.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-NK-007",
+  "mpn": "OG-NK-007",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Kemp Stone Guttapusalu Necklace",
+   "description": "<p>A guttapusalu necklace with clusters of seed-pearl drops under red and green kemp settings.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 45.8 g<br>• Finish: Antique with kemp and pearl drops<br>• Size / length: 18 in<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 16% making charge</p>",
+   "status": "published",
+   "category": [
+    "NECKLACES"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Necklaces",
+   "title_length": 31,
+   "description_length": 367,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 45.8,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Antique with kemp and pearl drops",
+   "Size": "18 in",
+   "Making Charge": "16%"
+  },
+  "price": {
+   "default": 24280,
+   "wh1": 24280
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-NK-007.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-NK-008",
+  "mpn": "OG-NK-008",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Swan Motif Antique Necklace",
+   "description": "<p>Facing swans frame a central medallion, finished with a row of tiny gold ghungroo.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 33.7 g<br>• Finish: Antique matte<br>• Size / length: 18 in<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 14% making charge</p>",
+   "status": "published",
+   "category": [
+    "NECKLACES"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Necklaces",
+   "title_length": 27,
+   "description_length": 338,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 33.7,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Antique matte",
+   "Size": "18 in",
+   "Making Charge": "14%"
+  },
+  "price": {
+   "default": 17560,
+   "wh1": 17560
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-NK-008.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-NK-009",
+  "mpn": "OG-NK-009",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Rudraksha Gold Bead Mala",
+   "description": "<p>Gold-capped rudraksha-style beads alternate with plain gold spacers on a sturdy chain.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 36.2 g<br>• Finish: Bright polish<br>• Size / length: 26 in<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 10% making charge</p>",
+   "status": "published",
+   "category": [
+    "NECKLACES"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Necklaces",
+   "title_length": 24,
+   "description_length": 342,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 36.2,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Bright polish",
+   "Size": "26 in",
+   "Making Charge": "10%"
+  },
+  "price": {
+   "default": 18200,
+   "wh1": 18200
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-NK-009.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-NK-010",
+  "mpn": "OG-NK-010",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Ganesha Coin Long Haaram",
+   "description": "<p>Ganesha coins hang from a woven rope chain, ending in a domed Ganesha pendant.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 61.0 g<br>• Finish: Antique matte<br>• Size / length: 30 in<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 14% making charge</p>",
+   "status": "published",
+   "category": [
+    "NECKLACES"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Necklaces",
+   "title_length": 24,
+   "description_length": 334,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 61.0,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Antique matte",
+   "Size": "30 in",
+   "Making Charge": "14%"
+  },
+  "price": {
+   "default": 31780,
+   "wh1": 31780
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-NK-010.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-NK-011",
+  "mpn": "OG-NK-011",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Floral Jaali Collar Necklace",
+   "description": "<p>A light, open jaali (lattice) collar with repeating six-petal flowers.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 29.4 g<br>• Finish: Bright polish<br>• Size / length: 16 in<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 13% making charge</p>",
+   "status": "published",
+   "category": [
+    "NECKLACES"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Necklaces",
+   "title_length": 28,
+   "description_length": 326,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 29.4,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Bright polish",
+   "Size": "16 in",
+   "Making Charge": "13%"
+  },
+  "price": {
+   "default": 15180,
+   "wh1": 15180
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-NK-011.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-NK-012",
+  "mpn": "OG-NK-012",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Annapakshi Temple Haaram",
+   "description": "<p>Annapakshi (mythical swan) links joined by gold balls, with a matching annapakshi pendant.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 57.3 g<br>• Finish: Antique with ruby-red stones<br>• Size / length: 30 in<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 15% making charge</p>",
+   "status": "published",
+   "category": [
+    "NECKLACES"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Necklaces",
+   "title_length": 24,
+   "description_length": 361,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 57.3,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Antique with ruby-red stones",
+   "Size": "30 in",
+   "Making Charge": "15%"
+  },
+  "price": {
+   "default": 30120,
+   "wh1": 30120
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-NK-012.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-NK-013",
+  "mpn": "OG-NK-013",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Twisted Rope Necklace",
+   "description": "<p>Three strands twisted into a rope, a modern piece that still feels traditional.</p><p>FEATURES<br>• Purity: 21K gold, 875 (87.5%)<br>• Approx. gold weight: 27.8 g<br>• Finish: Bright polish<br>• Size / length: 20 in<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 10% making charge</p>",
+   "status": "published",
+   "category": [
+    "NECKLACES"
+   ],
+   "purity": "21K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "21K Gold, Temple Jewellery, Malaysia, Necklaces",
+   "title_length": 21,
+   "description_length": 335,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 27.8,
+   "color": "Yellow Gold",
+   "Gold Kt": "21K",
+   "Purity": "875 (87.5%)",
+   "Finish": "Bright polish",
+   "Size": "20 in",
+   "Making Charge": "10%"
+  },
+  "price": {
+   "default": 13350,
+   "wh1": 13350
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-NK-013.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-NK-014",
+  "mpn": "OG-NK-014",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Vine Leaf Layered Necklace",
+   "description": "<p>Two layers of gold vine leaves joined at the sides by a single filigree clasp.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 43.1 g<br>• Finish: Two-tone polish<br>• Size / length: 22 in<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 13% making charge</p>",
+   "status": "published",
+   "category": [
+    "NECKLACES"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Necklaces",
+   "title_length": 26,
+   "description_length": 336,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 43.1,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Two-tone polish",
+   "Size": "22 in",
+   "Making Charge": "13%"
+  },
+  "price": {
+   "default": 22260,
+   "wh1": 22260
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-NK-014.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-CK-001",
+  "mpn": "OG-CK-001",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Lakshmi Temple Choker",
+   "description": "<p>A wide choker with a Lakshmi centrepiece and kemp-set side panels.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 42.6 g<br>• Finish: Antique with kemp stones<br>• Size / length: 14 in + adjustable<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 15% making charge</p>",
+   "status": "published",
+   "category": [
+    "NECKLACES"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Necklaces",
+   "title_length": 21,
+   "description_length": 346,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 42.6,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Antique with kemp stones",
+   "Size": "14 in + adjustable",
+   "Making Charge": "15%"
+  },
+  "price": {
+   "default": 22390,
+   "wh1": 22390
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-CK-001.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-CK-002",
+  "mpn": "OG-CK-002",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Kemp Floral Attigai Choker",
+   "description": "<p>An attigai choker of linked kemp flowers with a gold bead fringe.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 36.4 g<br>• Finish: Antique with kemp stones<br>• Size / length: 13 in + adjustable<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 16% making charge</p>",
+   "status": "published",
+   "category": [
+    "NECKLACES"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Necklaces",
+   "title_length": 26,
+   "description_length": 345,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 36.4,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Antique with kemp stones",
+   "Size": "13 in + adjustable",
+   "Making Charge": "16%"
+  },
+  "price": {
+   "default": 19300,
+   "wh1": 19300
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-CK-002.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-CK-003",
+  "mpn": "OG-CK-003",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Bridal Polki-Style Gold Choker",
+   "description": "<p>Uncut-look stones in a wide gold setting, finished with a drop of gold beads.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 48.9 g<br>• Finish: Antique with uncut-look stones<br>• Size / length: 14 in + adjustable<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 17% making charge</p>",
+   "status": "published",
+   "category": [
+    "NECKLACES"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Necklaces",
+   "title_length": 30,
+   "description_length": 363,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 48.9,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Antique with uncut-look stones",
+   "Size": "14 in + adjustable",
+   "Making Charge": "17%"
+  },
+  "price": {
+   "default": 26150,
+   "wh1": 26150
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-CK-003.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-CK-004",
+  "mpn": "OG-CK-004",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Mango Motif Gold Choker",
+   "description": "<p>Small mango motifs set side by side into a flexible, close-fitting choker.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 31.2 g<br>• Finish: Bright polish<br>• Size / length: 13 in + adjustable<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 14% making charge</p>",
+   "status": "published",
+   "category": [
+    "NECKLACES"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Necklaces",
+   "title_length": 23,
+   "description_length": 343,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 31.2,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Bright polish",
+   "Size": "13 in + adjustable",
+   "Making Charge": "14%"
+  },
+  "price": {
+   "default": 16260,
+   "wh1": 16260
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-CK-004.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-CK-005",
+  "mpn": "OG-CK-005",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Elephant Parade Choker",
+   "description": "<p>A procession of tiny gold elephants across a curved choker plate.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 39.5 g<br>• Finish: Antique matte<br>• Size / length: 14 in + adjustable<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 15% making charge</p>",
+   "status": "published",
+   "category": [
+    "NECKLACES"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Necklaces",
+   "title_length": 22,
+   "description_length": 334,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 39.5,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Antique matte",
+   "Size": "14 in + adjustable",
+   "Making Charge": "15%"
+  },
+  "price": {
+   "default": 20760,
+   "wh1": 20760
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-CK-005.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-BS-001",
+  "mpn": "OG-BS-001",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Bridal Temple Set: Haaram, Choker and Jhumkas",
+   "description": "<p>A full South-Indian bridal set: Lakshmi haaram, matching choker and a pair of temple jhumkas.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 142.5 g<br>• Finish: Antique with ruby-red stones<br>• Size / length: Haaram 30 in, choker 14 in<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 16% making charge</p>",
+   "status": "published",
+   "category": [
+    "NECKLACES"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Necklaces",
+   "title_length": 45,
+   "description_length": 386,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 142.5,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Antique with ruby-red stones",
+   "Size": "Haaram 30 in, choker 14 in",
+   "Making Charge": "16%"
+  },
+  "price": {
+   "default": 75550,
+   "wh1": 75550
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-BS-001.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-BS-002",
+  "mpn": "OG-BS-002",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Peacock Bridal Necklace and Earring Set",
+   "description": "<p>A peacock long necklace with matching peacock chandbali earrings.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 96.8 g<br>• Finish: Antique matte<br>• Size / length: Necklace 24 in<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 15% making charge</p>",
+   "status": "published",
+   "category": [
+    "NECKLACES"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Necklaces",
+   "title_length": 39,
+   "description_length": 330,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 96.8,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Antique matte",
+   "Size": "Necklace 24 in",
+   "Making Charge": "15%"
+  },
+  "price": {
+   "default": 50880,
+   "wh1": 50880
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-BS-002.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-BS-003",
+  "mpn": "OG-BS-003",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Kasu Mala Bridal Set with Jhumkas",
+   "description": "<p>A kasu mala coin necklace paired with coin-drop jhumkas.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 88.4 g<br>• Finish: Bright polish<br>• Size / length: Necklace 28 in<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 13% making charge</p>",
+   "status": "published",
+   "category": [
+    "NECKLACES"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Necklaces",
+   "title_length": 33,
+   "description_length": 321,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 88.4,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Bright polish",
+   "Size": "Necklace 28 in",
+   "Making Charge": "13%"
+  },
+  "price": {
+   "default": 45650,
+   "wh1": 45650
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-BS-003.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-ER-001",
+  "mpn": "OG-ER-001",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Lakshmi Temple Jhumkas",
+   "description": "<p>Bell jhumkas with a Lakshmi stud and a ring of gold-bead fringe.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 18.6 g<br>• Finish: Antique with kemp stones<br>• Size / length: 5.2 cm drop<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 16% making charge</p>",
+   "status": "published",
+   "category": [
+    "EARRINGS"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Earrings",
+   "title_length": 22,
+   "description_length": 337,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 18.6,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Antique with kemp stones",
+   "Size": "5.2 cm drop",
+   "Making Charge": "16%"
+  },
+  "price": {
+   "default": 9860,
+   "wh1": 9860
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-ER-001.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-ER-002",
+  "mpn": "OG-ER-002",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Peacock Chandbali Earrings",
+   "description": "<p>Crescent chandbalis with a peacock at the centre and seed-pearl drops.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 16.4 g<br>• Finish: Antique with pearl drops<br>• Size / length: 6 cm drop<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 16% making charge</p>",
+   "status": "published",
+   "category": [
+    "EARRINGS"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Earrings",
+   "title_length": 26,
+   "description_length": 341,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 16.4,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Antique with pearl drops",
+   "Size": "6 cm drop",
+   "Making Charge": "16%"
+  },
+  "price": {
+   "default": 8690,
+   "wh1": 8690
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-ER-002.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-ER-003",
+  "mpn": "OG-ER-003",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Grand Bridal Jhumkas with Ear Chain",
+   "description": "<p>Large three-tier jhumkas with a detachable maatal (ear chain).</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 27.9 g<br>• Finish: Antique with ruby-red stones<br>• Size / length: 7 cm drop<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 17% making charge</p>",
+   "status": "published",
+   "category": [
+    "EARRINGS"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Earrings",
+   "title_length": 35,
+   "description_length": 337,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 27.9,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Antique with ruby-red stones",
+   "Size": "7 cm drop",
+   "Making Charge": "17%"
+  },
+  "price": {
+   "default": 14920,
+   "wh1": 14920
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-ER-003.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-ER-004",
+  "mpn": "OG-ER-004",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Coin Drop Jhumkas",
+   "description": "<p>Jhumkas edged with tiny gold coins that move as you walk.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 14.2 g<br>• Finish: Bright polish<br>• Size / length: 4.8 cm drop<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 13% making charge</p>",
+   "status": "published",
+   "category": [
+    "EARRINGS"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Earrings",
+   "title_length": 17,
+   "description_length": 319,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 14.2,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Bright polish",
+   "Size": "4.8 cm drop",
+   "Making Charge": "13%"
+  },
+  "price": {
+   "default": 7330,
+   "wh1": 7330
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-ER-004.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-ER-005",
+  "mpn": "OG-ER-005",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Lotus Stud and Jhumka Earrings",
+   "description": "<p>A lotus stud above a dome jhumka, light enough for daily wear.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 13.1 g<br>• Finish: Antique matte<br>• Size / length: 4.5 cm drop<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 14% making charge</p>",
+   "status": "published",
+   "category": [
+    "EARRINGS"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Earrings",
+   "title_length": 30,
+   "description_length": 324,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 13.1,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Antique matte",
+   "Size": "4.5 cm drop",
+   "Making Charge": "14%"
+  },
+  "price": {
+   "default": 6830,
+   "wh1": 6830
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-ER-005.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-ER-006",
+  "mpn": "OG-ER-006",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Kemp Stone Chandbalis",
+   "description": "<p>Red and green kemp chandbalis with a bead border.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 15.8 g<br>• Finish: Antique with kemp stones<br>• Size / length: 5.5 cm drop<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 16% making charge</p>",
+   "status": "published",
+   "category": [
+    "EARRINGS"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Earrings",
+   "title_length": 21,
+   "description_length": 322,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 15.8,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Antique with kemp stones",
+   "Size": "5.5 cm drop",
+   "Making Charge": "16%"
+  },
+  "price": {
+   "default": 8380,
+   "wh1": 8380
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-ER-006.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-ER-007",
+  "mpn": "OG-ER-007",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Filigree Dome Jhumkas",
+   "description": "<p>Open filigree domes that look full but stay light.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 12.6 g<br>• Finish: Filigree<br>• Size / length: 4.6 cm drop<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 15% making charge</p>",
+   "status": "published",
+   "category": [
+    "EARRINGS"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Earrings",
+   "title_length": 21,
+   "description_length": 307,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 12.6,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Filigree",
+   "Size": "4.6 cm drop",
+   "Making Charge": "15%"
+  },
+  "price": {
+   "default": 6620,
+   "wh1": 6620
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-ER-007.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-ER-008",
+  "mpn": "OG-ER-008",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Annapakshi Drop Earrings",
+   "description": "<p>Annapakshi drops hanging from a round temple stud.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 12.9 g<br>• Finish: Antique matte<br>• Size / length: 5 cm drop<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 15% making charge</p>",
+   "status": "published",
+   "category": [
+    "EARRINGS"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Earrings",
+   "title_length": 24,
+   "description_length": 310,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 12.9,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Antique matte",
+   "Size": "5 cm drop",
+   "Making Charge": "15%"
+  },
+  "price": {
+   "default": 6780,
+   "wh1": 6780
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-ER-008.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-BG-001",
+  "mpn": "OG-BG-001",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Antique Temple Bangles (Pair)",
+   "description": "<p>A pair of broad antique bangles with deity panels and stone accents.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 38.4 g<br>• Finish: Antique with stones<br>• Size / length: Size 2.6<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 13% making charge</p>",
+   "status": "published",
+   "category": [
+    "BRACELETS"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Bracelets",
+   "title_length": 29,
+   "description_length": 333,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 38.4,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Antique with stones",
+   "Size": "Size 2.6",
+   "Making Charge": "13%"
+  },
+  "price": {
+   "default": 19830,
+   "wh1": 19830
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-BG-001.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-BG-002",
+  "mpn": "OG-BG-002",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Nakshi Work Bangles (Pair)",
+   "description": "<p>Hand-chased nakshi bangles with a beaded rim.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 32.7 g<br>• Finish: Nakshi hand-chased<br>• Size / length: Size 2.6<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 12% making charge</p>",
+   "status": "published",
+   "category": [
+    "BRACELETS"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Bracelets",
+   "title_length": 26,
+   "description_length": 309,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 32.7,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Nakshi hand-chased",
+   "Size": "Size 2.6",
+   "Making Charge": "12%"
+  },
+  "price": {
+   "default": 16740,
+   "wh1": 16740
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-BG-002.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-BG-003",
+  "mpn": "OG-BG-003",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Peacock Broad Bangles (Pair)",
+   "description": "<p>Wide bangles with peacocks in relief around the whole band.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 44.1 g<br>• Finish: Antique matte<br>• Size / length: Size 2.8<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 14% making charge</p>",
+   "status": "published",
+   "category": [
+    "BRACELETS"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Bracelets",
+   "title_length": 28,
+   "description_length": 318,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 44.1,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Antique matte",
+   "Size": "Size 2.8",
+   "Making Charge": "14%"
+  },
+  "price": {
+   "default": 22980,
+   "wh1": 22980
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-BG-003.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-BG-004",
+  "mpn": "OG-BG-004",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Kemp Stone Bridal Bangles (Pair)",
+   "description": "<p>Bridal bangles set with red kemp stones between gold flowers.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 41.6 g<br>• Finish: Antique with kemp stones<br>• Size / length: Size 2.6<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 15% making charge</p>",
+   "status": "published",
+   "category": [
+    "BRACELETS"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Bracelets",
+   "title_length": 32,
+   "description_length": 331,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 41.6,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Antique with kemp stones",
+   "Size": "Size 2.6",
+   "Making Charge": "15%"
+  },
+  "price": {
+   "default": 21860,
+   "wh1": 21860
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-BG-004.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-BG-005",
+  "mpn": "OG-BG-005",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Daily Wear Machine-Cut Bangles (Set of 4)",
+   "description": "<p>Four slim bangles with a diamond-cut finish that catches the light.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 30.2 g<br>• Finish: Machine-cut sparkle<br>• Size / length: Size 2.4<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 8% making charge</p>",
+   "status": "published",
+   "category": [
+    "BRACELETS"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Bracelets",
+   "title_length": 41,
+   "description_length": 331,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 30.2,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Machine-cut sparkle",
+   "Size": "Size 2.4",
+   "Making Charge": "8%"
+  },
+  "price": {
+   "default": 14910,
+   "wh1": 14910
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-BG-005.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-BG-006",
+  "mpn": "OG-BG-006",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Lotus Screw-Open Bangles (Pair)",
+   "description": "<p>Screw-open bangles with a lotus at each joint, easy to wear and remove.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 27.4 g<br>• Finish: Antique matte<br>• Size / length: Size 2.4<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 13% making charge</p>",
+   "status": "published",
+   "category": [
+    "BRACELETS"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Bracelets",
+   "title_length": 31,
+   "description_length": 330,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 27.4,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Antique matte",
+   "Size": "Size 2.4",
+   "Making Charge": "13%"
+  },
+  "price": {
+   "default": 14150,
+   "wh1": 14150
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-BG-006.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-KD-001",
+  "mpn": "OG-KD-001",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Lion Head Gold Kada",
+   "description": "<p>A heavy open kada with twin lion heads at the ends.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 34.8 g<br>• Finish: Bright polish<br>• Size / length: Size 2.8<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 12% making charge</p>",
+   "status": "published",
+   "category": [
+    "BRACELETS"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Bracelets",
+   "title_length": 19,
+   "description_length": 310,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 34.8,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Bright polish",
+   "Size": "Size 2.8",
+   "Making Charge": "12%"
+  },
+  "price": {
+   "default": 17810,
+   "wh1": 17810
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-KD-001.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-KD-002",
+  "mpn": "OG-KD-002",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Antique Lakshmi Kada",
+   "description": "<p>A single broad kada with a Lakshmi panel and floral borders.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 29.6 g<br>• Finish: Antique matte<br>• Size / length: Size 2.6<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 14% making charge</p>",
+   "status": "published",
+   "category": [
+    "BRACELETS"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Bracelets",
+   "title_length": 20,
+   "description_length": 319,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 29.6,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Antique matte",
+   "Size": "Size 2.6",
+   "Making Charge": "14%"
+  },
+  "price": {
+   "default": 15420,
+   "wh1": 15420
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-KD-002.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-KD-003",
+  "mpn": "OG-KD-003",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Men's Hammered Gold Kada",
+   "description": "<p>A solid hammered kada with a comfortable rounded inner edge.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 42.3 g<br>• Finish: Hammered<br>• Size / length: Size 2.10<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 10% making charge</p>",
+   "status": "published",
+   "category": [
+    "BRACELETS"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "male",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Bracelets",
+   "title_length": 24,
+   "description_length": 315,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 42.3,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Hammered",
+   "Size": "Size 2.10",
+   "Making Charge": "10%"
+  },
+  "price": {
+   "default": 21270,
+   "wh1": 21270
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-KD-003.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-KD-004",
+  "mpn": "OG-KD-004",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Twisted Rope Kada",
+   "description": "<p>A rope-twist kada with flat polished ends.</p><p>FEATURES<br>• Purity: 21K gold, 875 (87.5%)<br>• Approx. gold weight: 26.5 g<br>• Finish: Bright polish<br>• Size / length: Size 2.8<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 11% making charge</p>",
+   "status": "published",
+   "category": [
+    "BRACELETS"
+   ],
+   "purity": "21K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "21K Gold, Temple Jewellery, Malaysia, Bracelets",
+   "title_length": 17,
+   "description_length": 301,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 26.5,
+   "color": "Yellow Gold",
+   "Gold Kt": "21K",
+   "Purity": "875 (87.5%)",
+   "Finish": "Bright polish",
+   "Size": "Size 2.8",
+   "Making Charge": "11%"
+  },
+  "price": {
+   "default": 12840,
+   "wh1": 12840
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-KD-004.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-CH-001",
+  "mpn": "OG-CH-001",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Men's Gold Cuban Link Chain",
+   "description": "<p>A heavy Cuban link chain with a box clasp.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 39.6 g<br>• Finish: Bright polish<br>• Size / length: 22 in<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 8% making charge</p>",
+   "status": "published",
+   "category": [
+    "CHAINS"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "male",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Chains",
+   "title_length": 27,
+   "description_length": 297,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 39.6,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Bright polish",
+   "Size": "22 in",
+   "Making Charge": "8%"
+  },
+  "price": {
+   "default": 19550,
+   "wh1": 19550
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-CH-001.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-CH-002",
+  "mpn": "OG-CH-002",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Rope Chain",
+   "description": "<p>A classic rope chain, strong enough for a heavy pendant.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 24.8 g<br>• Finish: Bright polish<br>• Size / length: 24 in<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 8% making charge</p>",
+   "status": "published",
+   "category": [
+    "CHAINS"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Chains",
+   "title_length": 10,
+   "description_length": 311,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 24.8,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Bright polish",
+   "Size": "24 in",
+   "Making Charge": "8%"
+  },
+  "price": {
+   "default": 12240,
+   "wh1": 12240
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-CH-002.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-CH-003",
+  "mpn": "OG-CH-003",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Pure Gold Lakshmi Kasu Chain",
+   "description": "<p>A 999.9 pure gold chain with small Lakshmi kasu charms.</p><p>FEATURES<br>• Purity: 24K gold, 999.9 (99.99%)<br>• Approx. gold weight: 20.4 g<br>• Finish: Matte<br>• Size / length: 20 in<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 7% making charge</p>",
+   "status": "published",
+   "category": [
+    "CHAINS"
+   ],
+   "purity": "24K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "24K Gold, Temple Jewellery, Malaysia, Chains",
+   "title_length": 28,
+   "description_length": 305,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 20.4,
+   "color": "Yellow Gold",
+   "Gold Kt": "24K",
+   "Purity": "999.9 (99.99%)",
+   "Finish": "Matte",
+   "Size": "20 in",
+   "Making Charge": "7%"
+  },
+  "price": {
+   "default": 10890,
+   "wh1": 10890
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-CH-003.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-CH-004",
+  "mpn": "OG-CH-004",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Box Link Long Chain",
+   "description": "<p>A long box-link chain for layering or a long pendant.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 18.9 g<br>• Finish: Bright polish<br>• Size / length: 26 in<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 9% making charge</p>",
+   "status": "published",
+   "category": [
+    "CHAINS"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Chains",
+   "title_length": 19,
+   "description_length": 308,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 18.9,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Bright polish",
+   "Size": "26 in",
+   "Making Charge": "9%"
+  },
+  "price": {
+   "default": 9420,
+   "wh1": 9420
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-CH-004.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-PD-001",
+  "mpn": "OG-PD-001",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Pure Gold Lakshmi Coin Pendant",
+   "description": "<p>A 999.9 pure gold Lakshmi coin in a temple-style frame.</p><p>FEATURES<br>• Purity: 24K gold, 999.9 (99.99%)<br>• Approx. gold weight: 15.6 g<br>• Finish: Antique matte<br>• Size / length: 3.8 cm<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 9% making charge</p>",
+   "status": "published",
+   "category": [
+    "PENDANTS"
+   ],
+   "purity": "24K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "24K Gold, Temple Jewellery, Malaysia, Pendants",
+   "title_length": 30,
+   "description_length": 314,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 15.6,
+   "color": "Yellow Gold",
+   "Gold Kt": "24K",
+   "Purity": "999.9 (99.99%)",
+   "Finish": "Antique matte",
+   "Size": "3.8 cm",
+   "Making Charge": "9%"
+  },
+  "price": {
+   "default": 8480,
+   "wh1": 8480
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-PD-001.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-PD-002",
+  "mpn": "OG-PD-002",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Ganesha Temple Pendant",
+   "description": "<p>A Ganesha pendant set in a kemp-stone arch.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 12.4 g<br>• Finish: Antique with kemp stones<br>• Size / length: 4.2 cm<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 14% making charge</p>",
+   "status": "published",
+   "category": [
+    "PENDANTS"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Pendants",
+   "title_length": 22,
+   "description_length": 311,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 12.4,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Antique with kemp stones",
+   "Size": "4.2 cm",
+   "Making Charge": "14%"
+  },
+  "price": {
+   "default": 6460,
+   "wh1": 6460
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-PD-002.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-PD-003",
+  "mpn": "OG-PD-003",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Mango Pendant with Pearl Drops",
+   "description": "<p>A large mango pendant edged with seed pearls.</p><p>FEATURES<br>• Purity: 18K gold, 750 (75%)<br>• Approx. gold weight: 13.8 g<br>• Finish: Antique with pearl drops<br>• Size / length: 4.5 cm<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 15% making charge</p>",
+   "status": "published",
+   "category": [
+    "PENDANTS"
+   ],
+   "purity": "18K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "18K Gold, Temple Jewellery, Malaysia, Pendants",
+   "title_length": 30,
+   "description_length": 311,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 13.8,
+   "color": "Yellow Gold",
+   "Gold Kt": "18K",
+   "Purity": "750 (75%)",
+   "Finish": "Antique with pearl drops",
+   "Size": "4.5 cm",
+   "Making Charge": "15%"
+  },
+  "price": {
+   "default": 5940,
+   "wh1": 5940
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-PD-003.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-RG-001",
+  "mpn": "OG-RG-001",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Men's Heavy Signet Ring",
+   "description": "<p>A broad signet ring with a flat polished top, ready for engraving.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 13.2 g<br>• Finish: Bright polish<br>• Size / length: Size 22<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 12% making charge</p>",
+   "status": "published",
+   "category": [
+    "RINGS"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "male",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Rings",
+   "title_length": 23,
+   "description_length": 324,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 13.2,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Bright polish",
+   "Size": "Size 22",
+   "Making Charge": "12%"
+  },
+  "price": {
+   "default": 6760,
+   "wh1": 6760
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-RG-001.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-RG-002",
+  "mpn": "OG-RG-002",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Lakshmi Temple Cocktail Ring",
+   "description": "<p>A large temple ring with a Lakshmi face and ruby-red stones.</p><p>FEATURES<br>• Purity: 18K gold, 750 (75%)<br>• Approx. gold weight: 12.1 g<br>• Finish: Antique with ruby-red stones<br>• Size / length: Size 14 (adjustable)<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 16% making charge</p>",
+   "status": "published",
+   "category": [
+    "RINGS"
+   ],
+   "purity": "18K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "18K Gold, Temple Jewellery, Malaysia, Rings",
+   "title_length": 28,
+   "description_length": 344,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 12.1,
+   "color": "Yellow Gold",
+   "Gold Kt": "18K",
+   "Purity": "750 (75%)",
+   "Finish": "Antique with ruby-red stones",
+   "Size": "Size 14 (adjustable)",
+   "Making Charge": "16%"
+  },
+  "price": {
+   "default": 5250,
+   "wh1": 5250
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-RG-002.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ },
+ {
+  "sku": "OG-WB-001",
+  "mpn": "OG-WB-001",
+  "brand": "ONE GOLD",
+  "productType": "single",
+  "attributes": {
+   "title": "Bridal Vaddanam Waist Belt",
+   "description": "<p>A bridal vaddanam with a Lakshmi buckle and kemp-set panels.</p><p>FEATURES<br>• Purity: 22K gold, 916 (91.6%)<br>• Approx. gold weight: 118.6 g<br>• Finish: Antique with kemp stones<br>• Size / length: 32 in (adjustable)<br>• Colour: Yellow Gold<br>• Hallmarked and certified by OneGold Malaysia<br>• Price includes 16% making charge</p>",
+   "status": "published",
+   "category": [
+    "ANTIQUE"
+   ],
+   "purity": "22K",
+   "item_condition": "New",
+   "age_group": "adults",
+   "target_gender": "female",
+   "tags": "22K Gold, Temple Jewellery, Malaysia, Antique",
+   "title_length": 26,
+   "description_length": 341,
+   "variationAttributeKeys": [],
+   "variationOptionValuesByKey": {},
+   "variationsAttributes": {},
+   "variationsCount": 0,
+   "variantsCount": 0,
+   "variationChildCount": 0,
+   "warehouseAllowed": "true",
+   "dropshippingAllowed": "false",
+   "isAddOns": false,
+   "bundleAutoDiscount": false,
+   "freeShipping": "",
+   "kitProducts": [],
+   "shopify_collections": [],
+   "serialNumberCount": 0,
+   "serialNumberData": "false",
+   "isBackorderAllowed": [
+    "false"
+   ],
+   "lastModifiedType": "catalog",
+   "lastModifiedBy": "onegold-demo-seed",
+   "createdDate": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   },
+   "updatedOn": {
+    "$date": "2026-12-11T00:00:00.000Z"
+   }
+  },
+  "specifications": {
+   "weight": 118.6,
+   "color": "Yellow Gold",
+   "Gold Kt": "22K",
+   "Purity": "916 (91.6%)",
+   "Finish": "Antique with kemp stones",
+   "Size": "32 in (adjustable)",
+   "Making Charge": "16%"
+  },
+  "price": {
+   "default": 62880,
+   "wh1": 62880
+  },
+  "cost": {
+   "default": 0
+  },
+  "files": [
+   {
+    "url": "https://storage.googleapis.com/onechannel_client_uploads/b2l2np1msnlq6mb/onegold-temple/OG-WB-001.jpg",
+    "type": "image",
+    "label": null,
+    "date": {
+     "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sequence": {
+     "default": 0
+    }
+   }
+  ],
+  "totalqty": {
+   "wh1": 3
+  },
+  "totalqtySum": 3,
+  "currentStore": "wh1",
+  "locationqtys": [
+   {
+    "source": "wh1",
+    "value": 3,
+    "location": "store-default",
+    "supplier": "default"
+   }
+  ],
+  "products": [],
+  "bundlepackages": {},
+  "seo": {},
+  "productspecswithoutbox": {},
+  "labels": {},
+  "core": {},
+  "shipping": {},
+  "case_qty": {},
+  "partnumbers": {},
+  "alternateSkus": {
+   "wh1": [
+    ""
+   ]
+  },
+  "genericSku": {},
+  "needsSitemapSync": true,
+  "countedDocumented": {
+   "brandwisecount": true
+  },
+  "catalogIds": [
+   "6a7b05472c3b9a89e57db485"
+  ],
+  "seedBatch": "onegold-temple-2026-12-11"
+ }
+]
