@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import TradingChart, { buildPriceSeries, type ChartHover, type ChartMode } from '@/components/TradingChart';
 import type { SiteSection } from '@/lib/site-kit';
 import { labels, renderHomeSections, rows, trustRowsOf, tx, type HomeBlocks } from '@/sections/content';
@@ -41,13 +41,30 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth, s
   const [loanGrams, setLoanGrams] = useState(50);
   const [loanMonths, setLoanMonths] = useState(6);
 
-  const spot = DEMO_SPOT_PRICE_OUNCE;
+  // Review 12-17: the hero chart showed the fixed demo price under a "Live" badge. Use the
+  // same /api/gold-price feed as the header ticker; say "Indicative" while it is not live.
+  const [spotFeed, setSpotFeed] = useState<{ price: number; live: boolean }>({ price: DEMO_SPOT_PRICE_OUNCE, live: false });
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/gold-price', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (cancelled || !data || typeof data.price !== 'number' || !(data.price > 0)) return;
+        setSpotFeed({ price: data.price, live: Boolean(data.live) });
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  const spot = spotFeed.price;
+  const spotGram = spot / GRAMS_PER_TROY_OZ;
   // Malaysia trades gold by the gram; the header switch can change it to ounces.
   const weightUnit = getWeightUnit();
   const unit = unitLabel(weightUnit);
   const spotPerUnit = pricePerUnit(spot, weightUnit);
   const buyTotal = parseFloat(buyAmount || '0') * spotPerUnit;
-  const loanPrincipal = Math.round(loanGrams * DEMO_SPOT_PRICE_GRAM * 0.7);
+  const loanPrincipal = Math.round(loanGrams * spotGram * 0.7);
   const monthlyPayment = Math.round((loanPrincipal * (1 + 0.024 * loanMonths)) / loanMonths);
 
   const [chartMode, setChartMode] = useState<ChartMode>('line');
@@ -217,13 +234,17 @@ export default function HomePage({ setCurrentTab, setActiveWorkflow, openAuth, s
                     {chartHover ? (
                       <span className="text-[#6B7280]">· {chartHover.label}</span>
                     ) : (
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#2F9D70]">
-                        <span className="relative flex h-1.5 w-1.5">
-                          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#2F9D70] opacity-75" />
-                          <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#2F9D70]" />
+                      spotFeed.live ? (
+                        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#2F9D70]">
+                          <span className="relative flex h-1.5 w-1.5">
+                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#2F9D70] opacity-75" />
+                            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#2F9D70]" />
+                          </span>
+                          Live
                         </span>
-                        Live
-                      </span>
+                      ) : (
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#9CA3AF]">Indicative</span>
+                      )
                     )}
                   </p>
                   <div className="flex items-baseline gap-3">
